@@ -42,6 +42,8 @@ Our project adopted the Model View Controller(MVC) design pattern. The above MVC
 ### 2.2.1 Front Class Diagram
 
 ### 2.2.2 Backend Class Diagram
+<img width="1395" alt="스크린샷 2025-10-04 오전 1 46 38" src="https://github.com/user-attachments/assets/481386f4-d0c7-4043-ba83-ae7a3848c904" />
+
 
 ### 2.2.3 Entity Relationship Diagram (ERD)
 
