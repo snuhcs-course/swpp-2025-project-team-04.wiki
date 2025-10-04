@@ -1,1 +1,0 @@
-Daily Standup Meetings
