@@ -33,7 +33,7 @@
 ### 2.1.1. High-Level Architecture
 
 ### 2.1.2 Design Pattern
-<img width="1395" height="612" alt="Screenshot 2025-10-04 at 11 28 14 PM" src="https://github.com/user-attachments/assets/9383231e-a345-4364-b001-f8d75a79eac0" />
+<img width="1395" alt="Screenshot 2025-10-04 at 11 28 14 PM" src="https://github.com/user-attachments/assets/9383231e-a345-4364-b001-f8d75a79eac0" />
 
 Our project adopted the Model View Controller(MVC) design pattern. The above MVC diagram shows the holistic overview of all the main components that are  used in our LingoFit.
 
@@ -45,7 +45,7 @@ Our project adopted the Model View Controller(MVC) design pattern. The above MVC
 
 ### 2.2.3 Entity Relationship Diagram (ERD)
 
-<img width="1120" height="892" alt="junghoon_erd (3)" src="https://github.com/user-attachments/assets/5506b185-1104-43b7-b711-272549532d22" />
+<img width="1395" alt="junghoon_erd (3)" src="https://github.com/user-attachments/assets/5506b185-1104-43b7-b711-272549532d22" />
 
 The Entity-Relationship Diagram (ERD) defines the data structure and relationships for the backend system, ensuring support for all functional requirements, from personalized content to progress tracking.
 
