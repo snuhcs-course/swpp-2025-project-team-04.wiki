@@ -5,33 +5,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Implemented account deletion function
+    * 🏁 Today: Review the commit, PR template and branch naming suggestions from Jaewoong
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Organized Slack/Route
+    * 🏁 Today: Complete login implementation
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Started working on wireframe
+    * 🏁 Today: Continue working on wireframe
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Make pull request for member sign-up test code
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Researched audio streaming
+    * 🏁 Today: Add token type field
+    * ‼️ Blockers: None
 
 </details>
 
@@ -40,33 +40,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Review the commit, PR template and branch naming suggestions from Jaewoong
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Finished implementing login/signup (front)
+    * 🏁 Today: API testing
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Created wireframe (login, main page)
+    * 🏁 Today: Continue working on wireframe
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Participate in meeting
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Added token type field
+    * 🏁 Today: Backend research
+    * ‼️ Blockers: None
 
 </details>
 
@@ -75,33 +75,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Refining the ERD structure
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Push the work history
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting, worked on wireframe
+    * 🏁 Today: Divide frontend tasks
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Error handler refactoring
+    * ‼️ Blockers: None
 
 </details>
 
@@ -110,33 +110,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: ERD conceptualization
+    * 🏁 Today: Continue ERD conceptualization
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Divide frontend tasks
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Divide frontend tasks
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Research OpenAI TTS API
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Error handler refactoring
+    * 🏁 Today: ERD design
+    * ‼️ Blockers: None
 
 </details>
 
@@ -145,33 +145,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: ERD design, Elevenlabs research
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Pushed work history
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: work on documentation, Meeting
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: ERD design
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
 </details>
 
@@ -180,33 +180,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Work on documentation
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Work on user memory system
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Finish error handling implementation
+    * ‼️ Blockers: None
 
 </details>
 
@@ -215,33 +215,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Research speech creation pipeline
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on documentation
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Research user memory pipeline
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Finished error handling task
+    * 🏁 Today: Test Elevenlabs
+    * ‼️ Blockers: None
 
 </details>
 
@@ -250,33 +250,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Research speech creation pipeline
+    * 🏁 Today: Continue researching speech creation pipelin
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on wireframe, documentation
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on user memory pipeline
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Tested Elevenlabs
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
 </details>
 
@@ -285,33 +285,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Researched speech creation pipeline
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Worked on wireframe
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Work on user memory pipeline
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
 </details>
 
@@ -320,33 +320,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting, implemented on user/me
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
 </details>
 
@@ -355,33 +355,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Research TTS open-source models
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Connect frontend with user/me
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on documentation
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Test Elevenlabs
+    * ‼️ Blockers: None
 
 </details>
 
@@ -390,33 +390,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Read Zonos github
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Worked on documentation
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on design documents
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Research opensource
+    * ‼️ Blockers: None
 
 </details>
 
@@ -425,9 +425,9 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on design documents
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
@@ -437,21 +437,21 @@
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Finished requirements/specifications documentation
+    * 🏁 Today: Work on daily standup meetings documentation
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Draw class diagrams
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Research opensource
+    * 🏁 Today: Work on design documents
+    * ‼️ Blockers: None
 
 </details>
 
