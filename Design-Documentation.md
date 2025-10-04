@@ -31,6 +31,12 @@
 ## 2.1 System Architecture
 
 ### 2.1.1. High-Level Architecture
+<img width="1085" height="602" alt="스크린샷 2025-10-05 044355" src="https://github.com/user-attachments/assets/02182bb0-5856-406d-a97a-dad9aca1b4e1" />
+
+On the EC2 instance, there are two main components: an API server and a MySQL database.
+The API server is built using FastAPI inside a Docker container, and it will incorporate LangChain for the voice generation pipeline.
+For audio generation, two external APIs will be used: the ElevenLabs API for TTS, and the OpenAI text generation API for script creation.
+The generated audio will be stored in Amazon S3.
 
 ### 2.1.2 Design Pattern
 <img width="1395" alt="Screenshot 2025-10-04 at 11 28 14 PM" src="https://github.com/user-attachments/assets/9383231e-a345-4364-b001-f8d75a79eac0" />
@@ -56,3 +62,191 @@ The Entity-Relationship Diagram (ERD) defines the data structure and relationshi
 ### 2.3.1 Frontend
 
 ### 2.3.2 Backend
+
+###  API
+(This will be updated throughout the project period.)
+####  Endpoint list
+|Endpoint|Domain|Method|URL|
+|:---|:---|:---|:---|
+|Sign up|Auth|POST|`/auth/signup`|
+|Login|Auth|POST|`/auth/login`|
+|Access Token refresh|Auth|POST|`/auth/refresh/access`|
+|Account Deletion|Auth|DELETE|`/auth/delete-account`|
+|Get my profile data|User|GET|`/user/me`|
+|Update my Profile |User|POST|`/user/me`|
+Get Survey Questions|User|GET|`/user/questions`|
+Survey Submission|User|POST|`/user/survey`|
+Audio generation (TTS)|Audio|POST|`/audio`
+Get options of TTS |Audio|GET|`/audio/options`
+Difficulty Feedback|Audio|POST|`/audio/feedback`
+script Timestamp|Audio|GET|`/audio/timestamp`
+Get vocab data|Vocabulary|GET|`/vocab/{word}`
+Get my vocabulary List|Vocabulary|GET|`/vocab`
+Add Vocabulary|Vocabulary|POST|`/vocab`
+|Daily Streak|Stats|GET|`/stats/streak`|
+|Level Graph|Stats|GET|`/stats/level-graph`|
+|Listening Time|Stats|GET|`/stats/time`|
+
+#### Structured error response list
+We have structured the response body for exception cases in our FastAPI server. This ensures that all error responses follow a consistent format, making them predictable and easy to handle across clients.
+example
+```json
+{
+  "status_code": "status_code",
+  "custom_code": "CUSTOM_CODE_FOR_FRONTEND",
+  "detail": "detail of error custom_code"
+}
+```
+| status_code | custom_code             | detail                                                                               |
+| ----------- | ----------------------- | ------------------------------------------------------------------------------------ |
+| 400         | USERNAME_EXISTS         | Username already exists.                                                             |
+| 401         | INVALID_CREDENTIALS     | Invalid username or password                                                         |
+| 401         | AUTH_TOKEN_EXPIRED      | Authentication token has expired.                                                    |
+| 401         | INVALID_TOKEN           | Token is invalid                                                                     |
+| 401         | INVALID_TOKEN_TYPE      | Invalid token type                                                                   |
+| 401         | INVALID_AUTH_HEADER     | Invalid authorization header                                                         |
+| 404         | USER_NOT_FOUND          | The requested user does not exist.                                                   |
+| 422         | INVALID_USERNAME_FORMAT | Username must be 6~16 characters long and contain only letters and numbers           |
+| 422         | INVALID_PASSWORD_FORMAT | Password must be 8~32 characters long and include at least one letter and one number |
+| 500         | ACCOUNT_DELETION_FAILED | Server failed to delete account                                                             |
+
+
+
+#### Endpoint details
+
+**1. Auth**
+
+**1-1) Sign up**
+
+- Endpoint: **`/auth/signup`**
+- Type : `POST`
+- Request body
+    
+    ```json
+    {
+        "username": "string",
+        "password": "string"
+    }
+    ```
+    
+- Response body  (`200 OK`)
+        
+    ```json
+    {
+        "access_token": "string",
+        "refresh_token": "string"
+    }
+    ```
+
+- Error responses
+    - `USERNAME_EXISTS`
+
+**1-2) Login**
+
+- Endpoint: **`/auth/login`**
+- Type : `POST`
+- Request body
+    
+    ```json
+    {
+        "username": "string",
+        "password": "string"
+    }
+    ```
+    
+- Response body  (`200 OK`)
+        
+    ```json
+    {
+        "access_token": "string",
+        "refresh_token": "string"
+    }
+    ```
+
+- Error responses
+    - `INVALID_CREDENTIALS`
+    - `USER_NOT_FOUND`
+
+**1-3) Access token refresh**
+
+- Endpoint: **`/auth/refresh/access`**
+- Type : `POST`
+- Request body
+    
+    ```json
+    {
+        "refresh_token": "string"
+    }
+    ```
+    
+- Response body  (`200 OK`)
+        
+    ```json
+    {
+        "access_token": "string"
+    }
+    ```
+
+- Error responses
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+
+
+**1-4) Account deletion**
+
+- Endpoint: **`/auth/delete-account`**
+- Type : `DELETE`
+- Request header : `Authorization: bearer {token}`
+- Request body
+    
+    ```json
+    {}
+    ```
+    
+- Response body  (`200 OK`)
+        
+    ```json
+    {
+        "message": "string"
+    }
+    ```
+
+- Error responses
+    - `INVALID_AUTH_HEADER`
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+
+**2. User**
+
+**2-1) Get My Profile**
+
+- Endpoint: **`/user/me`**
+- Type : `GET`
+- Request header : `Authorization: bearer {token}`
+- Request body
+    
+    ```
+    {}
+    ```
+    
+- Response body  (`200 OK`)
+        
+    ```json
+    {
+        "id": 0,
+        "username": "string",
+        "nickname": "string"
+    }
+    ```
+
+- Error responses
+    - `INVALID_AUTH_HEADER`
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+
