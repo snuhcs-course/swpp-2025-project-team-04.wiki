@@ -140,4 +140,131 @@ These requirements define the criteria used to judge the operation of the system
 | **AI Content Quality** | The AI-generated audio must be **fully grammatically correct** and use **natural, human-like voice synthesis**. | Prevents confusion, poor habit formation, and learner frustration, ensuring high-quality input. |
 
 # 7. User Interface Requirements
+
+## 7.1 Overall UI Flow
+
+**UI Transition Sequence:**
 <img width="90%" alt="image" src="https://github.com/user-attachments/assets/38b9e682-3dd2-4009-bb41-79795991d799" />
+
+
+**Failure Handling Overview:**
+- If login/signup fails (e.g., invalid credentials, network issue):  
+  → Error message shown: *“Login failed. Please check your username or password.”*  
+- If AI audio generation fails:  
+  → Pop-up shown: *“Audio generation failed. Please try again.”* with retry button.  
+- If the internet connection drops during playback:  
+  → Playback pauses automatically with message *“Connection lost. Attempting to reconnect…”*  
+
+---
+
+## 7.2 Login / Signup Page
+
+### 7.2.1 Login Page
+- **Functionality:**  
+  Users log in with their username and password. Automatic login occurs after the first successful attempt.
+- **User Inputs:**  
+  - Text fields: `username`, `password`  
+  - Button: `Login`
+- **Failure Case:**  
+  - If credentials are incorrect, show: *“Incorrect username or password.”*  
+  - If server unreachable, show: *“Unable to connect. Please try again later.”*
+- **Transitions:**  
+  `Login Page → Home Screen` (on success)
+
+<img width="250" alt="Login Page" src="https://github.com/user-attachments/assets/eb881d7a-9b16-49b1-b69d-5dca12affaf7" />
+
+---
+
+### 7.2.2 Signup Page
+- **Functionality:**  
+  New users create an account with a unique username and password.
+- **User Inputs:**  
+  - Text fields: `username`, `password`, `confirm password`
+  - Button: `Sign Up`
+- **Failure Case:**  
+  - If username already exists, show: *“Username already taken.”*  
+  - If password confirmation fails, show: *“Passwords do not match.”*
+- **Transitions:**  
+  `Signup Page → Login Page → Home Screen`
+
+> _Feature not yet implemented._
+
+---
+
+## 7.3 Home Screen
+- **Functionality:**  
+  Main dashboard where users start daily AI listening sessions.  
+  Users can select preferred themes (based on onboarding survey) or use the “랜덤 생성하기” button for random theme/mood sessions.
+- **User Inputs:**  
+  - Theme selector (dropdown or buttons)  
+  - “랜덤 생성하기” button  
+  - “시작하기” button to begin session
+- **Transitions:**  
+  `Home Screen → Listening Screen` (when “시작하기” pressed)  
+  `Home Screen ↔ Vocabulary / Statistics / Profile` (via bottom tabs)
+- **Failure Case:**  
+  - If AI audio fails to generate, show: *“Audio generation failed. Please try again.”*
+
+<img width="250" alt="Home Screen" src="https://github.com/user-attachments/assets/e48ebc62-7202-433e-82c6-383daff2442c" />
+
+---
+
+## 7.4 Listening Screen
+- **Functionality:**  
+  Displays AI-generated audio and transcript. The currently read sentence is highlighted.  
+  Users can tap words to view definitions and save them to their vocabulary list.
+- **User Inputs:**  
+  - Tap word → show definition pop-up  
+  - Press “+” → save word  
+  - Control buttons: play / pause / skip / rewind
+- **Transitions:**  
+  `Listening Screen → Vocabulary Screen` (when user switches tab)  
+  `Listening Screen → Home Screen` (when session ends)
+- **Failure Case:**  
+  - If definition lookup fails, show: *“Unable to fetch word meaning. Please try again later.”*
+
+<img width="360" alt="Listening Screen" src="https://github.com/user-attachments/assets/0e522cb6-f3d2-457d-ad1d-63a946b1a545" />
+
+---
+
+## 7.5 Vocabulary Screen
+- **Functionality:**  
+  Displays all words saved by the user, with definitions and example sentences.  
+  Provides sorting and searching capabilities.
+- **User Inputs:**  
+  - Search bar (filter by keyword)  
+  - Sort buttons: “A–Z”, “Newest”, “Oldest”
+- **Transitions:**  
+  `Vocabulary Screen ↔ Listening / Home / Statistics / Profile`
+- **Failure Case:**  
+  - If vocabulary data fails to load, show: *“Error loading vocabulary. Please refresh.”*
+
+> _Feature not yet implemented._
+
+---
+
+## 7.6 Statistics Screen
+- **Functionality:**  
+  Displays learning progress, such as total study time, number of audios completed, and streak days.
+- **User Inputs:**  
+  - None (read-only display)
+- **Transitions:**  
+  `Statistics Screen ↔ Home / Vocabulary / Profile`
+- **Failure Case:**  
+  - If data unavailable, show: *“Unable to load statistics. Please reconnect.”*
+
+<img width="250" alt="Statistics Screen" src="https://github.com/user-attachments/assets/38126bee-e21f-416b-869a-8b3f1f96b5e0" />
+
+---
+
+## 7.7 Profile Screen
+- **Functionality:**  
+  Displays user information (name, level, preferences) and access to settings such as log out or re-take level test.
+- **User Inputs:**  
+  - Buttons: “Edit Profile”, “Log Out”, “Re-take Level Test”
+- **Transitions:**  
+  `Profile Screen ↔ Home / Vocabulary / Statistics`
+- **Failure Case:**  
+  - If profile data fails to load, show: *“Failed to fetch profile information.”*
+
+<img width="250" alt="Profile Screen" src="https://github.com/user-attachments/assets/646e12d0-6737-4c5e-9aac-e829a24eb397" />
