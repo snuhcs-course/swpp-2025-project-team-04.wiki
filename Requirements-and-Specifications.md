@@ -1,12 +1,13 @@
-# LingoFit Project Documentation: AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
+# LingoFit Project Documentation
+AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
 
 ---
 
 # 1. Document Revision History
 
-| Version | Date | Author | Description |
-| :--- | :--- | :--- | :--- |
-| **V 1.0** | 2025-10-05 | Minwoo Choi | Initial version |
+| Version | Date | Description |
+| :--- | :--- | :--- |
+| **V 1.0** | 2025-10-05 | Initial version |
 
 ---
 
