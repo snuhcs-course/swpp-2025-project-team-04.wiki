@@ -31,7 +31,8 @@
 ## 2.1 System Architecture
 
 ### 2.1.1. High-Level Architecture
-<img width="1395" alt="high_level_architecture" src="https://github.com/user-attachments/assets/02182bb0-5856-406d-a97a-dad9aca1b4e1" />
+<img width="2193" height="500" alt="아키텍처" src="https://github.com/user-attachments/assets/e142148d-5276-4046-aff9-aa3684cf81f8" />
+
 
 On the EC2 instance, there are two main components: an API server and a MySQL database.
 The API server is built using FastAPI inside a Docker container, and it will incorporate LangChain for the voice generation pipeline.
@@ -46,9 +47,11 @@ Our project adopted the Model View Controller(MVC) design pattern. The above MVC
 ## 2.2 Class Diagrams and Data Model
 
 ### 2.2.1 Front Class Diagram
+<img width="670" height="682" alt="image" src="https://github.com/user-attachments/assets/38222524-844a-44c2-8a54-caddd76bc3d1" />
 
 ### 2.2.2 Backend Class Diagram
-<img width="1395" alt="스크린샷 2025-10-04 오전 1 46 38" src="https://github.com/user-attachments/assets/481386f4-d0c7-4043-ba83-ae7a3848c904" />
+<img width="623" height="666" alt="image" src="https://github.com/user-attachments/assets/1a62e757-1aaf-4510-a797-a029ce4075b8" />
+
 
 
 ### 2.2.3 Entity Relationship Diagram (ERD)
@@ -58,10 +61,6 @@ Our project adopted the Model View Controller(MVC) design pattern. The above MVC
 The Entity-Relationship Diagram (ERD) defines the data structure and relationships for the backend system, ensuring support for all functional requirements, from personalized content to progress tracking.
 
 ## 2.3 Implementation Details
-
-### 2.3.1 Frontend
-
-### 2.3.2 Backend
 
 ###  API
 (This will be updated throughout the project period.)
