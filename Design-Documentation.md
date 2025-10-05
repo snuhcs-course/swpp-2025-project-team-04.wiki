@@ -31,7 +31,7 @@
 ## 2.1 System Architecture
 
 ### 2.1.1. High-Level Architecture
-<img width="1085" height="602" alt="스크린샷 2025-10-05 044355" src="https://github.com/user-attachments/assets/02182bb0-5856-406d-a97a-dad9aca1b4e1" />
+<img width="1395" alt="high_level_architecture" src="https://github.com/user-attachments/assets/02182bb0-5856-406d-a97a-dad9aca1b4e1" />
 
 On the EC2 instance, there are two main components: an API server and a MySQL database.
 The API server is built using FastAPI inside a Docker container, and it will incorporate LangChain for the voice generation pipeline.
