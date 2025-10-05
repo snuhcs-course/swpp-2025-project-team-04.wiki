@@ -31,21 +31,18 @@ By offering content that users can listen to daily and lightly (e.g., during com
 
 # 3. Customer Segments
 
-LingoFit targets individuals in South Korea seeking to improve their English listening skills through flexible, low-pressure methods.
-
 ### General Audience
 
-The general South Korean population seeking to improve English listening skills.
+The general audience is the South Korean population seeking to improve English listening skills through flexible, low-pressure methods.
 
 ### Specific Types
 
-#### 1. Students
-* **Need:** Foundational listening practice but lack dedicated study time.
-* **Use Case:** Utilizing the app during commutes, short breaks, or while doing light activities.
+#### 1. Casual Learner
+Casual Learners are individuals who need foundational listening practice but lack dedicated time for intensive study due to academic demands. They seek a low-pressure, flexible tool to use during commutes, short breaks, or other daily "downtime" to strengthen basic comprehension.
 
-#### 2. Professionals
-* **Need:** Improved English for career advancement or to prepare for international exams (e.g., TOEFL/IELTS).
-* **Use Case:** Requiring a low-commitment tool to practice industry-relevant listening after work hours.
+#### 2. Dedicated Learner
+Dedicated Learners are individuals committed to specific career advancement or preparing for international exams (TOEFL/IELTS). They require a highly relevant and effective tool for practicing industry-specific or high-level English listening after work, seeking high value from a low-commitment, focused practice session.
+
 
 ---
 # 4. Competitive Landscape
@@ -140,3 +137,6 @@ These requirements define the criteria used to judge the operation of the system
 | **Playback Responsiveness** | The time required to start or pause the audio playback (from user tap) must be instantaneous, with a maximum latency of **100 milliseconds**. | Supports passive, interruption-free listening, especially important during commutes or short breaks. |
 | **Vocabulary Pop-up Latency** | The definition pop-up (upon tapping a word in the transcript) must appear within **300 milliseconds**. | Ensures vocabulary clarification is fast and minimally intrusive to the learning flow. |
 | **AI Content Quality** | The AI-generated audio must be **fully grammatically correct** and use **natural, human-like voice synthesis**. | Prevents confusion, poor habit formation, and learner frustration, ensuring high-quality input. |
+
+# 7. User Interface Requirements
+<img width="90%" alt="image" src="https://github.com/user-attachments/assets/38b9e682-3dd2-4009-bb41-79795991d799" />
