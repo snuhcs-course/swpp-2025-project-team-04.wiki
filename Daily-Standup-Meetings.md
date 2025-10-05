@@ -431,9 +431,9 @@
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
@@ -460,33 +460,33 @@
   
   * Junghoon Kim
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting, work on ERD, design pattern
+    * 🏁 Today: Research opensource
+    * ‼️ Blockers: None
 
   * Jaewoong Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Work on documentation, connect user/me, make demo
+    * ‼️ Blockers: None
 
   * Minwoo Choi
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Completed daily standup meetings documentation
+    * 🏁 Today: Submit iteration 1
+    * ‼️ Blockers: None
 
   * Sejun Park
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Implement user memory test
+    * ‼️ Blockers: None
 
   * Suhyeon Oh
   
-    * ✅ Yesterday:
-    * 🏁 Today:
-    * ‼️ Blockers:
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
 
 </details>
 
