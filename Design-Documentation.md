@@ -31,7 +31,7 @@
 ## 2.1 System Architecture
 
 ### 2.1.1. High-Level Architecture
-<img width="2193" height="500" alt="아키텍처" src="https://github.com/user-attachments/assets/e142148d-5276-4046-aff9-aa3684cf81f8" />
+<img width="2000" height="450" alt="아키텍처" src="https://github.com/user-attachments/assets/e142148d-5276-4046-aff9-aa3684cf81f8" />
 
 
 On the EC2 instance, there are two main components: an API server and a MySQL database.
