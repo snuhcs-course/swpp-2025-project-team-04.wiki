@@ -81,10 +81,14 @@ Difficulty Feedback|Audio|POST|`/audio/feedback`
 script Timestamp|Audio|GET|`/audio/timestamp`
 Get vocab data|Vocabulary|GET|`/vocab/{word}`
 Get my vocabulary List|Vocabulary|GET|`/vocab`
-Add Vocabulary|Vocabulary|POST|`/vocab`
-|Daily Streak|Stats|GET|`/stats/streak`|
-|Level Graph|Stats|GET|`/stats/level-graph`|
-|Listening Time|Stats|GET|`/stats/time`|
+Add Vocabulary to list|Vocabulary|POST|`/vocab`
+Delete Vocabulary|Vocabulary|DELETE|`/vocab`
+|Daily Streak list|Stats|GET|`/stats/streak`|
+|Current Level stat|Stats|GET|`/stats/level-info`|
+|Total Listening Time|Stats|GET|`/stats/time`|
+|Achievements|Stats|GET|`/stats/achievements`|
+
+
 
 #### Structured error response list
 We have structured the response body for exception cases in our FastAPI server. This ensures that all error responses follow a consistent format, making them predictable and easy to handle across clients.
