@@ -8,6 +8,7 @@ AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
 | Version | Date | Description |
 | :--- | :--- | :--- |
 | **V 1.0** | 2025-10-05 | Initial version |
+| **V 1.1** | 2025-10-18 | Iter.2 User Interface Requirements fix |
 
 ---
 
@@ -142,10 +143,7 @@ These requirements define the criteria used to judge the operation of the system
 # 7. User Interface Requirements
 
 ## 7.1 Overall UI Flow
-
-**UI Transition Sequence:**
-<img width="90%" alt="image" src="https://github.com/user-attachments/assets/38b9e682-3dd2-4009-bb41-79795991d799" />
-
+<img width="858" height="702" alt="image" src="https://github.com/user-attachments/assets/c10940bc-dd71-43e1-8dfd-08a7d0ddba90" />
 
 **Failure Handling Overview:**
 - If login/signup fails (e.g., invalid credentials, network issue):  
@@ -191,16 +189,53 @@ These requirements define the criteria used to judge the operation of the system
 
 ---
 
-## 7.3 Home Screen
+## 7.3 Initial user survey
+
+### Survey Page 1 (Welcome & Instructions)
+- **Functionality:** Welcomes the user to the LingoFit application and presents a brief overview of the survey's purpose.
+- **User Inputs:** - Button: `계속하기` to proceed to the next survey page.
+- **Failure Case:** - None.
+- **Transitions:** `Login Page / Signup Page → Survey Page 1` / `Survey Page 1 → Survey Page 2`
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/6bca4249-dc67-4ede-8cb5-4d48c70beef0" />
+
+
+
+### Survey Page 2 (Listening Level Assessment)
+- **Functionality:** Assesses the user's self-reported **English listening skill level**. Users select one option from five levels.
+- **User Inputs:** - **Radio Buttons (5 options):** `초보자`, `기본 이해`, `일상 대화 가능`, `자연스러운 대화 가능`, `원어민 수준`
+  - Button: `다음`
+- **Failure Case:** - If no option is selected, show: *“레벨을 하나 선택해 주세요”*
+- **Transitions:** `Survey Page 2 → Survey Page 3`
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/3da219b0-f62a-4c51-ad1e-9fc04b7b5fac" />
+
+
+### Survey Page 3-7 (Actual Listening Test)
+- **Functionality:** Presents a short, mandatory **Listening Test** to objectively gauge comprehension. Users listen to audio and rate their understanding with a slider.
+- **User Inputs:** - Control buttons: **Play/Pause** for `Listening File 1`
+  - **Slider:** To select the percentage of understanding
+  - Button: `다음`
+- **Failure Case:** - If audio fails to load, show: *“오디오 로딩에 실패했습니다. 네트워크 연결 상태가 좋지 않습니다 확인 후 다시 시도해 주세요”*
+- **Transitions:** `Survey Page n → Survey Page n+1`
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/cf605c62-0637-4e89-ad76-47079d49d6b5" />
+
+
+### Survey Page 8 (Topic/Theme Preference)
+- **Functionality:** Gathers the user's **preferred topics or themes** for their listening sessions. Users can select multiple options.
+- **User Inputs:** - **Selection Chips (Multiple Choice):**
+  - Button:`완료`
+- **Failure Case:** - None.
+- **Transitions:** `Survey Page 8 → Home Screen` (after saving preferences)
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/88037675-e0a3-4598-b6f4-54e0ce484d1e" />
+
+---
+
+## 7.4 Home Screen
 - **Functionality:**  
-  Main dashboard where users start daily AI listening sessions.  
-  Users can select preferred themes (based on onboarding survey) or use the “랜덤 생성하기” button for random theme/mood sessions.
+  Welcomes the user to the LingoFit application
 - **User Inputs:**  
-  - Theme selector (dropdown or buttons)  
-  - “랜덤 생성하기” button  
-  - “시작하기” button to begin session
+  - “계속하기” button to proceed to the next survey page.
 - **Transitions:**  
-  `Home Screen → Listening Screen` (when “시작하기” pressed)  
+  `Login Page / Signup Page → Listening Screen` (when “시작하기” pressed)  
   `Home Screen ↔ Vocabulary / Statistics / Profile` (via bottom tabs)
 - **Failure Case:**  
   - If AI audio fails to generate, show: *“Audio generation failed. Please try again.”*
@@ -209,7 +244,7 @@ These requirements define the criteria used to judge the operation of the system
 
 ---
 
-## 7.4 Listening Screen
+## 7.5 Listening Screen
 - **Functionality:**  
   Displays AI-generated audio and transcript. The currently read sentence is highlighted.  
   Users can tap words to view definitions and save them to their vocabulary list.
@@ -227,7 +262,7 @@ These requirements define the criteria used to judge the operation of the system
 
 ---
 
-## 7.5 Vocabulary Screen
+## 7.6 Vocabulary Screen
 - **Functionality:**  
   Displays all words saved by the user, with definitions and example sentences.  
   Provides sorting and searching capabilities.
@@ -243,7 +278,7 @@ These requirements define the criteria used to judge the operation of the system
 
 ---
 
-## 7.6 Statistics Screen
+## 7.7 Statistics Screen
 - **Functionality:**  
   Displays learning progress, such as total study time, number of audios completed, and streak days.
 - **User Inputs:**  
@@ -257,7 +292,7 @@ These requirements define the criteria used to judge the operation of the system
 
 ---
 
-## 7.7 Profile Screen
+## 7.8 Profile Screen
 - **Functionality:**  
   Displays user information (name, level, preferences) and access to settings such as log out or re-take level test.
 - **User Inputs:**  
