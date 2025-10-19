@@ -102,6 +102,7 @@ Delete Vocabulary|Vocabulary|DELETE|`/vocab`
 |Current Level stat|Stats|GET|`/stats/level-info`|
 |Total Listening Time|Stats|GET|`/stats/time`|
 |Achievements|Stats|GET|`/stats/achievements`|
+|Initial level|Personalization|POST|`/level-test`|
 
 
 
