@@ -26,11 +26,26 @@
 
 ---
 
-# 2. System Design
+# 2. Git Branch Strategy
 
-## 2.1 System Architecture
+<img width="861" height="548" alt="swpp4 drawio" src="https://github.com/user-attachments/assets/2ccd3247-11ae-431e-a264-63d692248e01" />
 
-### 2.1.1. High-Level Architecture
+Our project follows a Git flow-inspired branching model to manage development and integration.
+* **Main**: The definitive production-ready branch. It is divided by iterations, representing stable releases.
+* **Dev**: The central development integration branch. All feature branches are merged here for integration testing before being considered for `main`.
+* **dev-ai**: The integration branch for all AI and script generation-related features.
+    * **ai/feat**: Small, independent, temporary branches for developing a single AI-related feature. Merged into `dev-ai`.
+* **dev-backend**: The integration branch for all backend-related features.
+    * **backend/feat**: Small, independent, temporary branches for developing a single backend feature. Merged into `dev-backend`.
+* **dev-frontend**: The integration branch for all frontend-related features.
+    * **frontend/feat**: Small, independent, temporary branches for developing a single frontend feature. Merged into `dev-frontend`.
+---
+
+# 3. System Design
+
+## 3.1 System Architecture
+
+### 3.1.1. High-Level Architecture
 <img width="2000" height="450" alt="아키텍처" src="https://github.com/user-attachments/assets/e142148d-5276-4046-aff9-aa3684cf81f8" />
 
 
@@ -39,28 +54,28 @@ The API server is built using FastAPI inside a Docker container, and it will inc
 For audio generation, two external APIs will be used: the ElevenLabs API for TTS, and the OpenAI text generation API for script creation.
 The generated audio will be stored in Amazon S3.
 
-### 2.1.2 Design Pattern
+### 3.1.2 Design Pattern
 <img width="1395" alt="Screenshot 2025-10-04 at 11 28 14 PM" src="https://github.com/user-attachments/assets/9383231e-a345-4364-b001-f8d75a79eac0" />
 
 Our project adopted the Model View Controller(MVC) design pattern. The above MVC diagram shows the holistic overview of all the main components that are  used in our LingoFit.
 
-## 2.2 Class Diagrams and Data Model
+## 3.2 Class Diagrams and Data Model
 
-### 2.2.1 Front Class Diagram
+### 3.2.1 Front Class Diagram
 <img width="670" height="682" alt="image" src="https://github.com/user-attachments/assets/38222524-844a-44c2-8a54-caddd76bc3d1" />
 
-### 2.2.2 Backend Class Diagram
+### 3.2.2 Backend Class Diagram
 <img width="623" height="666" alt="image" src="https://github.com/user-attachments/assets/1a62e757-1aaf-4510-a797-a029ce4075b8" />
 
 
 
-### 2.2.3 Entity Relationship Diagram (ERD)
+### 3.2.3 Entity Relationship Diagram (ERD)
 
 <img width="1395" alt="junghoon_erd (3)" src="https://github.com/user-attachments/assets/5506b185-1104-43b7-b711-272549532d22" />
 
 The Entity-Relationship Diagram (ERD) defines the data structure and relationships for the backend system, ensuring support for all functional requirements, from personalized content to progress tracking.
 
-## 2.3 Implementation Details
+## 3.3 Implementation Details
 
 ###  API
 (This will be updated throughout the project period.)
@@ -111,7 +126,9 @@ example
 | 404         | USER_NOT_FOUND          | The requested user does not exist.                                                   |
 | 422         | INVALID_USERNAME_FORMAT | Username must be 6~16 characters long and contain only letters and numbers           |
 | 422         | INVALID_PASSWORD_FORMAT | Password must be 8~32 characters long and include at least one letter and one number |
-| 500         | ACCOUNT_DELETION_FAILED | Server failed to delete account                                                             |
+| 500         | ACCOUNT_DELETION_FAILED | Server failed to delete account                                                      |
+| 503         | SCRIPT_GENERATION_FAILED | Failed to generate script from external API.                                        |
+| 503         | TTS_GENERATION_FAILED | Failed to generate audio from external API.                                            |
 
 
 
@@ -253,3 +270,43 @@ example
     - `INVALID_TOKEN_TYPE`
     - `USER_NOT_FOUND`
 
+**3. Audio**
+
+**3-1) Audio Generation**
+
+- Endpoint: **`/audio`**
+- Type : `POST`
+- Request header : `Authorization: bearer {token}`
+- Request body
+
+  ```json
+  {
+      "theme": "string",
+      "mood": "string",
+      "note": "string (e.g., 'US accent', 'female voice')"
+  }
+  ```
+    
+- Response body  (`200 OK`)
+
+```json
+  {
+      "audio_url": "string",
+      "timestamps": [
+          {
+              "word": "string",
+              "start_time": 0.0,
+              "end_time": 0.0
+          }
+      ]
+  }
+  ```
+
+- Error responses
+    - `INVALID_AUTH_HEADER`
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+    - `SCRIPT_GENERATION_FAILED`
+    - `TTS_GENERATION_FAILED`
