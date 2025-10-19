@@ -947,6 +947,41 @@
 
 </details>
 
+<details>
+  <summary>🗓️ 2025-10-19</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: design documentation update
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: design documentation update
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: design documentation update
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: design documentation update
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: design documentation update
+    * ‼️ Blockers: None
+
+</details>
+
 ## Iteration 3 (2025-10-20 ~ 2025-11-02)
 
 ## Iteration 4 (2025-11-03 ~ 2025-11-16)
