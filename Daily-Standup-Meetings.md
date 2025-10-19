@@ -492,6 +492,461 @@
 
 ## Iteration 2 (2025-10-06 ~ 2025-10-19)
 
+<details>
+  <summary>🗓️ 2025-10-06</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: signup refactoring
+    * 🏁 Today: test elevenlabs streaming
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: fix requirements and specifications
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: test memory logic
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: research workflow error
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-07</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Started open source TTS research
+    * 🏁 Today: Finish testing opensource TTS models, Meeting
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Make common components, Meeting
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting, improve wireframe
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: memory feat simple test
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: fix workflow
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-08</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Tested Higgs Audio V2 and Kokoro open source models, Meeting
+    * 🏁 Today: Update Schedule Google Spreadsheet (plan out my individual ToDo list for iteration 2-1)
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Set font and colors
+    * 🏁 Today: Make common components
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Front meeting
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: memory feat dev start
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: ai api server setup
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-09</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Plan out iteration 2-1, update schedule
+    * 🏁 Today: ElevenLabs Structured Output and TTD Streaming Research and Testing
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: frontend meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Front Meeting
+    * 🏁 Today: implement initial level logic (front)
+    * ‼️ Blockers: initial level logic model needed
+
+  * Sejun Park
+  
+    * ✅ Yesterday: initial level logic start
+    * 🏁 Today: implement initial level logic
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: ai api server setup
+    * 🏁 Today: ai api server setup
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-10</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: BACK: ElevenLabs Structured Output and TTD Streaming Research and Testing
+    * 🏁 Today: BACK: ElevenLabs Structured Output and TTD Streaming Research and Testing
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: implement initial level logic (front)
+    * ‼️ Blockers: initial level logic model needed
+
+  * Sejun Park
+  
+    * ✅ Yesterday: initial level logic start
+    * 🏁 Today: implement initial level logic
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: ai api server setup
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-11</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: BACK: ElevenLabs Structured Output and TTD Streaming Research and Testing
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: implement header and footer
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: implement initial level logic (front)
+    * 🏁 Today: implement initial level logic (front)
+    * ‼️ Blockers: initial level logic model needed
+
+  * Sejun Park
+  
+    * ✅ Yesterday: implement initial level logic
+    * 🏁 Today: complete initial level logic, implement user feedback loop logic
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: voxcpm streaming research
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-12</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: ElevenLabs Structured Output and TTD Streaming Research and Testing
+    * 🏁 Today: Implement ElevenLabs Voice_ID Management System
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implement header and footer
+    * 🏁 Today: Implement main page
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: finished implementing initial level logic (front)
+    * 🏁 Today: work on vocab page
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: complete initial level logic, implement user feedback loop logic
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: voxcpm streaming research
+    * 🏁 Today: voxcpm Streaming logic implementation
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-13</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: ElevenLabs Structured Output and TTD Streaming Research and Testing
+    * 🏁 Today: Implement ElevenLabs Voice_ID Management System
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implement main page
+    * 🏁 Today: Implement main page
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: work on vocab page
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: complete initial level test logic
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: voxcpm Streaming logic implementation
+    * 🏁 Today: voxcpm Streaming logic implementation
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-14</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Implement ElevenLabs Voice_ID Management System
+    * 🏁 Today: Finish Implementing ElevenLabs Voice_ID Management System and ElevenLabs audio generation API
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implement main page
+    * 🏁 Today: Implement main page
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: work on vocab page
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: voxcpm Streaming logic implementation
+    * 🏁 Today: PR merging
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-15</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Finish Implementing ElevenLabs Voice_ID Management System and ElevenLabs audio generation API
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implement main page
+    * 🏁 Today: Implement main page, Meeting
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: work on vocab page
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting, Initial level test logic PR
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: PR merging
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-16</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Fill out presentation slides
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implementing Home screen, audio screen
+    * 🏁 Today: Implementing basis audio screen, Preparing for TA meeting, Review levelinit PR
+    * ‼️ Blockers: Audio generate api
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: Fill out presentation slides
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: deploying voxcpm server, writing meeting template
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-17</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Fill out presentation slides
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implementing basis audio screen, Preparing for TA meeting, Review levelinit PR
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Worked on wireframe
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Initial level test logic PR
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: deploying voxcpm server, writing meeting template
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-10-18</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+</details>
+
 ## Iteration 3 (2025-10-20 ~ 2025-11-02)
 
 ## Iteration 4 (2025-11-03 ~ 2025-11-16)
