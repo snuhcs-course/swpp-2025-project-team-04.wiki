@@ -310,3 +310,46 @@ example
     - `USER_NOT_FOUND`
     - `SCRIPT_GENERATION_FAILED`
     - `TTS_GENERATION_FAILED`
+
+**4. Personalization**
+
+**4-1) Initial level**
+
+- Endpoint: **`/level-test`**
+- Type : `POST`
+- Request header : `Authorization: bearer {token}`
+- Request body
+
+  ```json
+{
+  "tests": [
+    {
+      "script_id": "string",
+      "understanding": 0-100
+    }
+  ]
+}
+  ```
+    
+- Response body  (`200 OK`)
+
+```json
+{
+  "level": "A1|A2|B1|B2|C1|C2",
+  "level_description": "string",
+  "scores": {
+    "level_score": 0-100,
+    "llm_confidence": 0-100
+  },
+  "rationale": "string",
+  "updated_at": "ISO8601 datetime"
+}
+  ```
+
+- Error responses
+    - `INVALID_AUTH_HEADER`
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+    - `LEVEL_TEST_SCRIPT_NOT_FOUND`
