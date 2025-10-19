@@ -353,3 +353,33 @@ example
     - `INVALID_TOKEN_TYPE`
     - `USER_NOT_FOUND`
     - `LEVEL_TEST_SCRIPT_NOT_FOUND`
+
+
+# 4. Testing Plan
+
+## 4.1 Unit & Integration Testing
+
+- **Backend (FastAPI):**  
+  Using **pytest** for unit and integration tests.  
+  - `pytest-asyncio` for async endpoint testing  
+  - `httpx` for simulating API requests  
+  - Focus: recommendation logic, user profile APIs, database operations
+
+- **Frontend (React Native):**  
+  Using **@testing-library/react-native** with **Jest** for component and screen testing.  
+  - Mock API calls using **msw** or **fetch-mock**  
+  - Focus: personalized feed rendering, playback and quiz interactions, navigation flow
+
+---
+
+## 4.2 Acceptance Testing
+
+Acceptance testing will verify core user stories:
+
+1. Personalized podcast recommendations  
+2. Listening history tracking  
+3. Vocabulary extraction and review  
+4. Daily episode suggestions  
+5. Learning progress dashboard  
+
+Both **manual** and **automated** end-to-end tests will ensure the app meets user expectations.
