@@ -321,29 +321,29 @@ example
 - Request body
 
   ```json
-{
-  "tests": [
-    {
-      "script_id": "string",
-      "understanding": 0-100
-    }
-  ]
-}
+  {
+    "tests": [
+      {
+        "script_id": "string",
+        "understanding": 0-100
+      }
+    ]
+  }
   ```
     
 - Response body  (`200 OK`)
 
-```json
-{
-  "level": "A1|A2|B1|B2|C1|C2",
-  "level_description": "string",
-  "scores": {
-    "level_score": 0-100,
-    "llm_confidence": 0-100
-  },
-  "rationale": "string",
-  "updated_at": "ISO8601 datetime"
-}
+  ```json
+  {
+    "level": "A1|A2|B1|B2|C1|C2",
+    "level_description": "string",
+    "scores": {
+      "level_score": 0-100,
+      "llm_confidence": 0-100
+    },
+    "rationale": "string",
+    "updated_at": "ISO8601 datetime"
+  }
   ```
 
 - Error responses
