@@ -46,34 +46,72 @@ Our project follows a Git flow-inspired branching model to manage development an
 ## 3.1 System Architecture
 
 ### 3.1.1. High-Level Architecture
-<img width="2000" height="450" alt="아키텍처" src="https://github.com/user-attachments/assets/e142148d-5276-4046-aff9-aa3684cf81f8" />
+<img width="860" alt="high-level architecture" src="https://github.com/user-attachments/assets/397cbc1e-ad8e-4d43-82fd-6352fba62744" />
 
 
-On the EC2 instance, there are two main components: an API server and a MySQL database.
-The API server is built using FastAPI inside a Docker container, and it will incorporate LangChain for the voice generation pipeline.
-For audio generation, two external APIs will be used: the ElevenLabs API for TTS, and the OpenAI text generation API for script creation.
-The generated audio will be stored in Amazon S3.
+On the EC2 instance, there are two main components: an API server and a MySQL database. The API server is built using FastAPI inside a Docker container. For audio generation, two external APIs are used: the ElevenLabs API for TTS, and the OpenAI text generation API for both script creation and contextual word generation for the vocabulary feature. The generated audio files are stored in Amazon S3.
 
-### 3.1.2 Design Pattern
-<img width="1395" alt="Screenshot 2025-10-04 at 11 28 14 PM" src="https://github.com/user-attachments/assets/9383231e-a345-4364-b001-f8d75a79eac0" />
+### 3.1.2 CI&CD
+<img width="860" alt="cicd" src="https://github.com/user-attachments/assets/0d6e8410-f47d-469e-b2d4-1d455d7d8a4f" />
+
+
+We automated the entire testing and deployment process using GitHub Actions.
+When a pull request is created or merged into the dev-backend branch, the CI workflow is triggered automatically to run unit and integration tests using pytest, ensuring code reliability before deployment.
+
+For the CD pipeline, the workflow connects to the Amazon EC2 instance via SSH, pulls the latest code from GitHub, and builds a new Docker image. The updated image is then deployed as a FastAPI container, enabling seamless backend updates without manual intervention.
+
+This CI/CD setup ensures continuous testing, integration, and automated deployment for the backend server hosted at `52.78.135.45:3000.`
+
+### 3.1.3 Design Pattern
+<img width="860" alt="Screenshot 2025-10-04 at 11 28 14 PM" src="https://github.com/user-attachments/assets/9383231e-a345-4364-b001-f8d75a79eac0" />
 
 Our project adopted the Model View Controller(MVC) design pattern. The above MVC diagram shows the holistic overview of all the main components that are  used in our LingoFit.
 
 ## 3.2 Class Diagrams and Data Model
 
 ### 3.2.1 Front Class Diagram
-<img width="670" height="682" alt="image" src="https://github.com/user-attachments/assets/38222524-844a-44c2-8a54-caddd76bc3d1" />
+<img width="660" height="682" alt="image" src="https://github.com/user-attachments/assets/38222524-844a-44c2-8a54-caddd76bc3d1" />
 
 ### 3.2.2 Backend Class Diagram
-<img width="623" height="666" alt="image" src="https://github.com/user-attachments/assets/1a62e757-1aaf-4510-a797-a029ce4075b8" />
+<img width="660" height="666" alt="image" src="https://github.com/user-attachments/assets/1a62e757-1aaf-4510-a797-a029ce4075b8" />
 
 
 
-### 3.2.3 Entity Relationship Diagram (ERD)
+### 3.2.3 Entity Relationship Diagram (ERD) and Entity Explanation
 
-<img width="1395" alt="junghoon_erd (3)" src="https://github.com/user-attachments/assets/5506b185-1104-43b7-b711-272549532d22" />
+<img width="1060" alt="junghoon_erd (3)" src="https://github.com/user-attachments/assets/02dc8a8a-bb1f-4643-972f-7cd0465683a5" />
 
-The Entity-Relationship Diagram (ERD) defines the data structure and relationships for the backend system, ensuring support for all functional requirements, from personalized content to progress tracking.
+🧑 **User**
+Stores user account information, authentication data, and CEFR level metadata.
+Each record represents an individual user with login credentials, nickname, and current CEFR proficiency level.
+Also tracks level score, confidence score from the LLM, and timestamps for level updates or initial test completion.
+
+🎧 **GeneratedContent**
+Contains metadata for AI-generated learning materials such as scripts and audio files.
+Each record links to a user, topic, mood, and optional interaction.
+It stores both the generated text and audio URL, along with raw API responses and contextual vocabulary data in JSON format.
+
+📜 **LevelTestScript**
+Represents CEFR-aligned test scripts used for level evaluation.
+Each script corresponds to a specific CEFR target level and contains the transcript text used for listening or reading assessments.
+
+📊 **UserLevelHistory**
+Logs the historical progression of a user’s CEFR level evaluations.
+Each entry records the level determined, model confidence, score, and understanding statistics for performance tracking over time.
+
+📚 **VocabEntry**
+Stores user-specific vocabulary items collected or generated through AI content.
+Includes words, example sentences, meanings, and optional TTS audio references, enabling personalized vocabulary learning.
+
+🎭 **Moods**
+Defines available emotional tones or moods (e.g., calm, joyful, serious) that can be associated with generated content.
+
+🗂️ **Topics**
+Represents thematic categories such as travel, work, or daily life.
+
+🎙️ **UserAudioInteractions**
+Tracks users’ listening or interaction history with generated audio content.
+Includes difficulty feedback and timestamps to analyze engagement and comprehension trends.
 
 ## 3.3 Implementation Details
 
@@ -88,16 +126,12 @@ The Entity-Relationship Diagram (ERD) defines the data structure and relationshi
 |Account Deletion|Auth|DELETE|`/auth/delete-account`|
 |Get my profile data|User|GET|`/user/me`|
 |Update my Profile |User|POST|`/user/me`|
-Get Survey Questions|User|GET|`/user/questions`|
-Survey Submission|User|POST|`/user/survey`|
-Audio generation (TTS)|Audio|POST|`/audio`
-Get options of TTS |Audio|GET|`/audio/options`
-Difficulty Feedback|Audio|POST|`/audio/feedback`
-script Timestamp|Audio|GET|`/audio/timestamp`
-Get vocab data|Vocabulary|GET|`/vocab/{word}`
-Get my vocabulary List|Vocabulary|GET|`/vocab`
-Add Vocabulary to list|Vocabulary|POST|`/vocab`
-Delete Vocabulary|Vocabulary|DELETE|`/vocab`
+Get Initial Survey Audios|Survey|GET|`/api/v1/initial-survey/{level}/{number}`|
+Generate audio content (ElevenLabs) | Audio | POST | `/audio/generate`
+Search word meaning in sentence (tab click) | Vocabulary | GET | `/vocabs/{generated_content_id}/sentences/{index}?word={word}`
+Add selected word to vocabulary list | Vocabulary | POST | `/vocabs/{generated_content_id}/sentences/{index}`
+Get user’s vocabulary list | Vocabulary | GET | `/vocabs/me`
+Delete Vocabulary|Vocabulary|DELETE|`/vocab/me`
 |Daily Streak list|Stats|GET|`/stats/streak`|
 |Current Level stat|Stats|GET|`/stats/level-info`|
 |Total Listening Time|Stats|GET|`/stats/time`|
@@ -275,33 +309,38 @@ example
 
 **3-1) Audio Generation**
 
-- Endpoint: **`/audio`**
+- Endpoint: **`/audio/generate`**
 - Type : `POST`
 - Request header : `Authorization: bearer {token}`
 - Request body
 
-  ```json
+```json
   {
       "theme": "string",
       "mood": "string",
-      "note": "string (e.g., 'US accent', 'female voice')"
   }
-  ```
+```
     
 - Response body  (`200 OK`)
 
+
 ```json
-  {
-      "audio_url": "string",
-      "timestamps": [
-          {
-              "word": "string",
-              "start_time": 0.0,
-              "end_time": 0.0
-          }
-      ]
-  }
-  ```
+{
+  "generated_content_id": "int",
+  "title": "string",
+  "audio_url": "string",
+  "sentences": [
+    {
+      "id": "int",
+      "start_time": "float",
+      "text": "string"
+    }
+  ]
+}
+
+```
+
+
 
 - Error responses
     - `INVALID_AUTH_HEADER`
@@ -356,20 +395,120 @@ example
     - `LEVEL_TEST_SCRIPT_NOT_FOUND`
 
 
+**5. Vocabulary**
+
+**5-1) search contextual word's meaning**
+
+- Endpoint: **`/vocabs/{generated_content_id}/sentences/{index}?word={word}`**
+- Type : `GET`
+- Request header : `Authorization: bearer {token}` 
+- Response body  (`200 OK`)
+
+```json
+ {
+    "word": "string",
+    "part of speech": "string",
+    "meaning": "string"
+}
+```
+
+- Error responses
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+    - `SENTENCE_INDEX_OUT_OF_RANGE`
+    - `WORD_NOT_FOUND_IN_SENTENCE`
+    - `OPEN_AI_API_ERROR`
+
+
+ 
+**5-2) add vocab**
+
+- Endpoint: **`/vocabs/{generated_content_id}/sentences/{index}`**
+- Type : `POST`
+- Request header : `Authorization: bearer {token}`
+- Request body
+```json
+{
+  "word": "string"
+}
+```
+
+  
+- Response (`201 OK`)
+
+
+- Error responses
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+    - `GENERATED_CONTENT_NOT_FOUND`
+    - `SENTENCE_INDEX_OUT_OF_RANGE`
+    - `WORD_NOT_FOUND_IN_SENTENCE`
+    - `WORD_ALREADY_EXISTS`
+    - `VOCAB_SAVE_FAILED`
+
+
+**5-3) get vocab list**
+
+- Endpoint: **`/vocabs/me`**
+- Type : `GET`
+- Request header : `Authorization: bearer {token}`
+- Response body  (`200 OK`)
+
+```json
+[
+  {
+    "id": "int",
+    "word": "string",
+    "example_sentence": "string",
+    "example_sentence_url": "string",
+    "pos": "string",
+    "meaning": "string"
+  } 
+]
+```
+
+- Error responses
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+    - `NO_VOCAB_ENTRIES_FOUND`
+    - `DATABASE_CONNECTION_ERROR`
+
+
+
+
+
+
+
 # 4. Testing Plan
 
 ## 4.1 Unit & Integration Testing
 
-- **Backend (FastAPI):**  
-  Using **pytest** for unit and integration tests.  
-  - `pytest-asyncio` for async endpoint testing  
-  - `httpx` for simulating API requests  
-  - Focus: recommendation logic, user profile APIs, database operations
+**Backend (FastAPI):**  
+- **Test Strategy**
+    - Our project adopts a structured testing strategy with a clear separation between `unit tests` and `integration tests`, ensuring both isolated reliability and end-to-end system validation. Unit tests, located under tests/unit, focus on verifying individual components without external dependencies—for example, testing authentication logic or TTS text-processing functions independently. In contrast, integration tests under tests/integration validate complete workflows that span multiple modules, such as the authentication sequence from signup to token refresh, involving database interactions, token management, and HTTP endpoints. This organization ensures that each module functions correctly on its own while also confirming that all parts of the backend operate seamlessly together in real-world scenarios.
+- **Testing tools and main library**
+    - Using `pytest` for unit and integration tests.  
+    - `pytest-asyncio` for async endpoint testing  
+    - `httpx` for simulating API requests  
+- **Test Focus**
+    - level management logic, and Content Generation Pipeline and related Util functions
+- **coverage goal**
+    - We aim to achieve over **90% code coverage** across all backend modules to ensure robust code quality and maintainability.
+Using pytest’s built-in coverage tools, we measure coverage at both the file and function level, identifying untested lines and improving test completeness (currently 71%). To automate this process and provide continuous visibility, we integrated **Codecov**, a third-party coverage tracking service, directly into our GitHub workflow.
 
-- **Frontend (React Native):**  
-  Using **@testing-library/react-native** with **Jest** for component and screen testing.  
-  - Mock API calls using **msw** or **fetch-mock**  
-  - Focus: personalized feed rendering, playback and quiz interactions, navigation flow
+
+
+
+**Frontend (React Native):**  
+- Using **@testing-library/react-native** with **Jest** for component and screen testing.  
+    - Mock API calls using **msw** or **fetch-mock**  
+    - Focus: personalized feed rendering, playback and quiz interactions, navigation flow
 
 ---
 
