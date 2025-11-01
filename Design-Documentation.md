@@ -350,9 +350,9 @@ example
     - `SCRIPT_GENERATION_FAILED`
     - `TTS_GENERATION_FAILED`
 
-** 4. Level Management **
+**4. Level Management**
 
-** 4-1) Initial Level Evaluation **
+**4-1) Initial Level Evaluation**
 - **Endpoint:** `POST /level-management/level-test`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
@@ -395,7 +395,7 @@ example
 
 ---
 
-** 4-2) Session Feedback Evaluation **
+**4-2) Session Feedback Evaluation**
 - **Endpoint:** `POST /level-management/session-feedback`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
@@ -437,7 +437,7 @@ example
 
 ---
 
-** 4-3) Manual Level Assignment **
+**4-3) Manual Level Assignment**
 - **Endpoint:** `POST /level-management/manual-level`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
@@ -550,9 +550,9 @@ example
     - `DATABASE_CONNECTION_ERROR`
 
 
-** 6. Stats **
+**6. Stats**
 
-** 6-1) User Statistics **
+**6-1) User Statistics**
 - **Endpoint:** `GET /stats`  
 - **Type:** `GET`  
 - **Request Header:** `Authorization: Bearer {token}`  
