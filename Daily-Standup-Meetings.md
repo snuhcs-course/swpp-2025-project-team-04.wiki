@@ -984,6 +984,473 @@
 
 ## Iteration 3 (2025-10-20 ~ 2025-11-02)
 
+<details>
+  <summary>🗓️ 2025-10-20</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: design documentation update
+    * 🏁 Today: Write Tuesday meeting log
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: design documentation update
+    * 🏁 Today: PR merge
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: design documentation update
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Merge PR, Submit iter-2 demo
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-21</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-22</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Write meeting plan
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on stats page
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-23</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Wrote meeting plan
+    * 🏁 Today: Implement Testing, TA presentation prep, Meeting
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting, initial level logic PR merge
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Implement initial survey page routing and component, Implement audio page, Meeting
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-24</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Implement Testing, TA presentation prep, Meeting
+    * 🏁 Today: Finish script generation feature
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: merge initial level logic branch
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: TA presentation prep, Meeting
+    * 🏁 Today: initial survey page, post listening feedback page
+    * ‼️ Blockers: audiofiles from
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implement initial survey page routing and component, Implement audio page, Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-25</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Script generation feature
+    * 🏁 Today: audio generate endpoint, meeting
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: merge initial level logic branch
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: timestamp parsing logic implementation
+    * 🏁 Today: survey endpoint implementation, Meeting
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: initial survey backend api connect
+    * 🏁 Today: initial survey page, login/signup page UI fix, post listening feedback page
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Implement audio page and connect with backend, Meeting
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-26</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: audio generate endpoint, meeting
+    * 🏁 Today: fill the presentation slide
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: fill the presentation slide
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: survey endpoint implementation, Meeting
+    * 🏁 Today: fill the presentation slide
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Meeting, initial survey page UI fix
+    * 🏁 Today: initial survey page, login/signup page UI fix, post listening feedback page
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implement audio page and connect with backend, Meeting
+    * 🏁 Today: Connecting Audio API, Improving UIs, Recording demo video
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-27</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: fill the presentation slides
+    * 🏁 Today: write presentation script
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: fill the presentation slide
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: fill the presentation slide
+    * 🏁 Today: vocab database/api research
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: initial survey page, login/signup page UI fix, post listening feedback page, PPT prep
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Connecting Audio API, Improving UIs, Recording demo video
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-28</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: write presentation script
+    * 🏁 Today: practice presentation
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: research level test logic evaluation
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: vocab database/api research
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: frontend testing logic implementation
+    * 🏁 Today: review audio PR
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Review Testing PR, write a issue about native build (if needed)
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-29</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: practice presentation
+    * 🏁 Today: meeting prep, meeting
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: research level test logic evaluation
+    * 🏁 Today: meeting
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Meeting, s3 setting
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: added tests for frontend
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Review Testing PR
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-30</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: meeting, meeting prep
+    * 🏁 Today: update teammates with todos, fix authentication problem
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-10-31</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: meeting, meeting prep
+    * 🏁 Today: update teammates with todos, fix authentication problem
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+
+  <summary>🗓️ 2025-11-01</summary>
+  
+  * Junghoon Kim
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Meeting, refactor test code, implement stats api
+    * 🏁 Today: improve UI
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: Meeting, vocab logic
+    * 🏁 Today: iter3 design documentation, sentence parallelization development
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Meeting, stats page
+    * 🏁 Today: stats page, documentation
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Meeting, Implement vocab feature on audio screen
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
 ## Iteration 4 (2025-11-03 ~ 2025-11-16)
 
 ## Iteration 5 (2025-11-17 ~ 2025-11-30)
