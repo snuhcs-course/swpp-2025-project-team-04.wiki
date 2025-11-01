@@ -132,11 +132,10 @@ Search word meaning in sentence (tab click) | Vocabulary | GET | `/vocabs/{gener
 Add selected word to vocabulary list | Vocabulary | POST | `/vocabs/{generated_content_id}/sentences/{index}`
 Get user’s vocabulary list | Vocabulary | GET | `/vocabs/me`
 Delete Vocabulary|Vocabulary|DELETE|`/vocab/me`
-|Daily Streak list|Stats|GET|`/stats/streak`|
-|Current Level stat|Stats|GET|`/stats/level-info`|
-|Total Listening Time|Stats|GET|`/stats/time`|
-|Achievements|Stats|GET|`/stats/achievements`|
-|Initial level|Personalization|POST|`/level-test`|
+|Get My Stats|Stats|GET|`/stats`|
+|Initial level|Level Management|POST|`/level-test`|
+|Initial level with out Test|Level Management|POST|`/manual-level`|
+|Update level|Level Management|POST|`/session-feedback`|
 
 
 
@@ -351,28 +350,29 @@ example
     - `SCRIPT_GENERATION_FAILED`
     - `TTS_GENERATION_FAILED`
 
-**4. Personalization**
+## 4. Level Management
 
-**4-1) Initial level**
-
-- Endpoint: **`/level-test`**
-- Type : `POST`
-- Request header : `Authorization: bearer {token}`
-- Request body
-
+### 4-1) Initial Level Evaluation
+- **Endpoint:** `POST /level-management/level-test`  
+- **Type:** `POST`  
+- **Request Header:** `Authorization: Bearer {token}`  
+- **Request Body:**
   ```json
   {
     "tests": [
       {
-        "script_id": "string",
+        "script_id": "string | optional",
+        "generated_content_id": "string | optional",
         "understanding": 0-100
       }
     ]
   }
   ```
-    
-- Response body  (`200 OK`)
+  - Each item must include **either** `script_id` **or** `generated_content_id`.  
+  - Both provided or both omitted → **validation error**.  
+  - Up to **15 items** can be included.  
 
+- **Response Body (`200 OK`):**
   ```json
   {
     "level": "A1|A2|B1|B2|C1|C2",
@@ -385,14 +385,84 @@ example
     "updated_at": "ISO8601 datetime"
   }
   ```
+- **Error Responses:**  
+  - `INVALID_AUTH_HEADER`  
+  - `AUTH_TOKEN_EXPIRED`  
+  - `INVALID_TOKEN`  
+  - `INVALID_TOKEN_TYPE`  
+  - `USER_NOT_FOUND`  
+  - `LEVEL_TEST_SCRIPT_NOT_FOUND`  
 
-- Error responses
-    - `INVALID_AUTH_HEADER`
-    - `AUTH_TOKEN_EXPIRED`
-    - `INVALID_TOKEN`
-    - `INVALID_TOKEN_TYPE`
-    - `USER_NOT_FOUND`
-    - `LEVEL_TEST_SCRIPT_NOT_FOUND`
+---
+
+### 4-2) Session Feedback Evaluation
+- **Endpoint:** `POST /level-management/session-feedback`  
+- **Type:** `POST`  
+- **Request Header:** `Authorization: Bearer {token}`  
+- **Request Body:**
+  ```json
+  {
+    "tests": [
+      {
+        "script_id": "string | optional",
+        "generated_content_id": "string | optional",
+        "understanding": 0-100
+      }
+    ]
+  }
+  ```
+  - Same validation rules as `/level-test`.  
+  - If `generated_content_id` is provided but not found → **GENERATED_CONTENT_NOT_FOUND**.  
+- **Response Body (`200 OK`):**
+  ```json
+  {
+    "level": "A1|A2|B1|B2|C1|C2",
+    "level_description": "string",
+    "scores": {
+      "level_score": 0-100,
+      "llm_confidence": 0-100
+    },
+    "rationale": "string",
+    "updated_at": "ISO8601 datetime"
+  }
+  ```
+- **Error Responses:**  
+  - `INVALID_AUTH_HEADER`  
+  - `AUTH_TOKEN_EXPIRED`  
+  - `INVALID_TOKEN`  
+  - `INVALID_TOKEN_TYPE`  
+  - `USER_NOT_FOUND`  
+  - `LEVEL_TEST_SCRIPT_NOT_FOUND`  
+  - `GENERATED_CONTENT_NOT_FOUND`  
+
+---
+
+### 4-3) Manual Level Assignment
+- **Endpoint:** `POST /level-management/manual-level`  
+- **Type:** `POST`  
+- **Request Header:** `Authorization: Bearer {token}`  
+- **Request Body:**
+  ```json
+  {
+    "level": "A1|A2|B1|B2|C1|C2"
+  }
+  ```
+- **Response Body (`200 OK`):**
+  ```json
+  {
+    "level": "A1|A2|B1|B2|C1|C2",
+    "level_description": "string",
+    "updated_at": "ISO8601 datetime"
+  }
+  ```
+- **Error Responses:**  
+  - `INVALID_AUTH_HEADER`  
+  - `AUTH_TOKEN_EXPIRED`  
+  - `INVALID_TOKEN`  
+  - `INVALID_TOKEN_TYPE`  
+  - `USER_NOT_FOUND`  
+
+---
 
 
 **5. Vocabulary**
@@ -480,7 +550,46 @@ example
     - `DATABASE_CONNECTION_ERROR`
 
 
+## 6. Stats
 
+### 6-1) User Statistics
+- **Endpoint:** `GET /stats`  
+- **Type:** `GET`  
+- **Request Header:** `Authorization: Bearer {token}`  
+- **Request Body:** *None*  
+- **Response Body (`200 OK`):**
+  ```json
+  {
+    "streak": {
+      "daily_minutes": [0, 0, 0, 0, 0, 0, 0],
+      "weekly_total_minutes": 0,
+      "consecutive_days": 0
+    },
+    "current_level": {
+      "level": "A1|A2|B1|B2|C1|C2",
+      "level_score": 0-100,
+      "llm_confidence": 0-100,
+      "updated_at": "ISO8601 datetime"
+    },
+    "total_time_spent_minutes": 0,
+    "achievements": [
+      {
+        "code": "STRING",
+        "name": "string",
+        "description": "string",
+        "category": "milestone|streak|skill|etc",
+        "achieved": true,
+        "achieved_at": "ISO8601 datetime | null"
+      }
+    ]
+  }
+  ```
+- **Error Responses:**  
+  - `INVALID_AUTH_HEADER`  
+  - `AUTH_TOKEN_EXPIRED`  
+  - `INVALID_TOKEN`  
+  - `INVALID_TOKEN_TYPE`  
+  - `USER_NOT_FOUND`
 
 
 
