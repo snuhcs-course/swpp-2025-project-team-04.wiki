@@ -502,6 +502,7 @@ example
     - We aim to achieve over **90% code coverage** across all backend modules to ensure robust code quality and maintainability.
 Using pytest’s built-in coverage tools, we measure coverage at both the file and function level, identifying untested lines and improving test completeness (currently 71%). To automate this process and provide continuous visibility, we integrated **Codecov**, a third-party coverage tracking service, directly into our GitHub workflow.
 
+<img width="805" height="804" alt="image" src="https://github.com/user-attachments/assets/a0938a35-1291-4686-b679-0a6f7b204e55" />
 
 
 
