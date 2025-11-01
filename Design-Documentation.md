@@ -22,7 +22,9 @@
 
 | Version | Date | Description |
 | :---: | :---: | :--- |
-| V 1.0 | 2025-10-05 | Initial version of the design documentation. |
+| **V 1.0** | 2025-10-05 | Initial version of the design documentation. |
+| **V 1.1** | 2025-10-18 | Iter.2 User Interface Requirements fix |
+| **V 1.1** | 2025-11-02 | Iter.3 User Interface Requirements fix |
 
 ---
 
