@@ -9,7 +9,7 @@ AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
 | :--- | :--- | :--- |
 | **V 1.0** | 2025-10-05 | Initial version |
 | **V 1.1** | 2025-10-18 | Iter.2 User Interface Requirements fix |
-
+| **V 1.2** | 2025-10-18 | Iter.3 User Interface Requirements fix |
 ---
 
 # 2. Project Abstract
@@ -143,7 +143,7 @@ These requirements define the criteria used to judge the operation of the system
 # 7. User Interface Requirements
 
 ## 7.1 Overall UI Flow
-<img width="858" height="702" alt="image" src="https://github.com/user-attachments/assets/c10940bc-dd71-43e1-8dfd-08a7d0ddba90" />
+<img width="531" height="714" alt="image" src="https://github.com/user-attachments/assets/876d82c2-c68b-4ea0-b450-14a7d105de1e" />
 
 **Failure Handling Overview:**
 - If login/signup fails (e.g., invalid credentials, network issue):  
@@ -169,7 +169,7 @@ These requirements define the criteria used to judge the operation of the system
 - **Transitions:**  
   `Login Page → Home Screen` (on success)
 
-<img width="250" alt="Login Page" src="https://github.com/user-attachments/assets/eb881d7a-9b16-49b1-b69d-5dca12affaf7" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/9e152b1a-5aef-4eda-bc9a-6234e2d7fcce" />
 
 ---
 
@@ -185,7 +185,7 @@ These requirements define the criteria used to judge the operation of the system
 - **Transitions:**  
   `Signup Page → Login Page → Home Screen`
 
-> _Feature not yet implemented._
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/a2066c12-6034-4f11-9987-f380e4b6b162" />
 
 ---
 
@@ -196,7 +196,7 @@ These requirements define the criteria used to judge the operation of the system
 - **User Inputs:** - Button: `계속하기` to proceed to the next survey page.
 - **Failure Case:** - None.
 - **Transitions:** `Login Page / Signup Page → Survey Page 1` / `Survey Page 1 → Survey Page 2`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/6bca4249-dc67-4ede-8cb5-4d48c70beef0" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/695f0c5d-a56e-48a5-a13f-49a3c0736066" />
 
 
 
@@ -206,27 +206,24 @@ These requirements define the criteria used to judge the operation of the system
   - Button: `다음`
 - **Failure Case:** - If no option is selected, show: *“레벨을 하나 선택해 주세요”*
 - **Transitions:** `Survey Page 2 → Survey Page 3`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/3da219b0-f62a-4c51-ad1e-9fc04b7b5fac" />
+<img width="250 "alt="image" src="https://github.com/user-attachments/assets/1853bf54-b684-4d5a-86f9-4fe21c060f54" />
 
-
-### Survey Page 3-7 (Actual Listening Test)
+### Survey Page 4-8 (Actual Listening Test)
 - **Functionality:** Presents a short, mandatory **Listening Test** to objectively gauge comprehension. Users listen to audio and rate their understanding with a slider.
 - **User Inputs:** - Control buttons: **Play/Pause** for `Listening File 1`
   - **Slider:** To select the percentage of understanding
   - Button: `다음`
 - **Failure Case:** - If audio fails to load, show: *“오디오 로딩에 실패했습니다. 네트워크 연결 상태가 좋지 않습니다 확인 후 다시 시도해 주세요”*
 - **Transitions:** `Survey Page n → Survey Page n+1`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/cf605c62-0637-4e89-ad76-47079d49d6b5" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/db648cba-3152-430f-87b5-2524153a1f60" />
 
-
-### Survey Page 8 (Topic/Theme Preference)
+### Survey Page 9 (Topic/Theme Preference)
 - **Functionality:** Gathers the user's **preferred topics or themes** for their listening sessions. Users can select multiple options.
 - **User Inputs:** - **Selection Chips (Multiple Choice):**
   - Button:`완료`
 - **Failure Case:** - None.
 - **Transitions:** `Survey Page 8 → Home Screen` (after saving preferences)
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/88037675-e0a3-4598-b6f4-54e0ce484d1e" />
-
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/084e6d52-fd70-4e6a-9d64-45979b69946c" />
 ---
 
 ## 7.4 Home Screen
@@ -240,8 +237,7 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If AI audio fails to generate, show: *“Audio generation failed. Please try again.”*
 
-<img width="250" alt="Home Screen" src="https://github.com/user-attachments/assets/e48ebc62-7202-433e-82c6-383daff2442c" />
-
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/f84a447b-b577-4da7-b98c-be1a53c9e0a1" />
 ---
 
 ## 7.5 Listening Screen
@@ -258,8 +254,7 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If definition lookup fails, show: *“Unable to fetch word meaning. Please try again later.”*
 
-<img width="360" alt="Listening Screen" src="https://github.com/user-attachments/assets/0e522cb6-f3d2-457d-ad1d-63a946b1a545" />
-
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/e8407be9-75f5-40b6-9da0-367376265752" />
 ---
 
 ## 7.6 Vocabulary Screen
@@ -274,7 +269,7 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If vocabulary data fails to load, show: *“Error loading vocabulary. Please refresh.”*
 
-> _Feature not yet implemented._
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/92be4c06-b89a-48ff-8c3d-db32e568d64c" />
 
 ---
 
@@ -288,8 +283,7 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If data unavailable, show: *“Unable to load statistics. Please reconnect.”*
 
-<img width="250" alt="Statistics Screen" src="https://github.com/user-attachments/assets/38126bee-e21f-416b-869a-8b3f1f96b5e0" />
-
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/6500f63d-7650-4554-8f07-1c342a3a22fe" />
 ---
 
 ## 7.8 Profile Screen
@@ -302,4 +296,4 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If profile data fails to load, show: *“Failed to fetch profile information.”*
 
-<img width="250" alt="Profile Screen" src="https://github.com/user-attachments/assets/646e12d0-6737-4c5e-9aac-e829a24eb397" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/153b76bb-4e4f-4ef8-968c-0e7de8ca183a" />
