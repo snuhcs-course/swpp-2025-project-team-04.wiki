@@ -603,6 +603,10 @@ example
 **Backend (FastAPI):**  
 - **Test Strategy**
     - Our project adopts a structured testing strategy with a clear separation between `unit tests` and `integration tests`, ensuring both isolated reliability and end-to-end system validation. Unit tests, located under tests/unit, focus on verifying individual components without external dependencies—for example, testing authentication logic or TTS text-processing functions independently. In contrast, integration tests under tests/integration validate complete workflows that span multiple modules, such as the authentication sequence from signup to token refresh, involving database interactions, token management, and HTTP endpoints. This organization ensures that each module functions correctly on its own while also confirming that all parts of the backend operate seamlessly together in real-world scenarios.
+
+<img width="1263" height="571" alt="스크린샷 2025-11-02 오후 10 04 30" src="https://github.com/user-attachments/assets/ee806226-e4e0-4d65-8f6c-cc1f8e20c179" />
+
+
 - **Testing tools and main library**
     - Using `pytest` for unit and integration tests.  
     - `pytest-asyncio` for async endpoint testing  
