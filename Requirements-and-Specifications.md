@@ -1,4 +1,4 @@
-# LingoFit Project Documentation
+![alt](url)# LingoFit Project Documentation
 AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
 
 ---
