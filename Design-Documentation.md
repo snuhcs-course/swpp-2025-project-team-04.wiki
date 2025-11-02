@@ -618,9 +618,33 @@ Using pytest’s built-in coverage tools, we measure coverage at both the file a
 
 
 **Frontend (React Native):**  
-- Using **@testing-library/react-native** with **Jest** for component and screen testing.  
-    - Mock API calls using **msw** or **fetch-mock**  
-    - Focus: personalized feed rendering, playback and quiz interactions, navigation flow
+- **Test Strategy**
+    - Our project adopts a component-driven testing strategy with a focus on UI reliability and user interaction validation. Tests are organized under component-specific __tests__ directories (e.g. components/audio/__tests__, components/home/__tests__), following React Testing Library best practices to test components from the user's perspective. Currently, unit tests verify individual UI components in isolation—for example, testing button click handlers, slider value changes, and audio playback controls independently. As we expand coverage, we plan to add integration tests for complete user flows, such as the initial survey workflow (level selection → audio testing → topic selection) and the audio generation pipeline (theme/mood selection → API call → player navigation), involving API interactions via react-query hooks, state management, and screen navigation through expo-router.
+
+- **Testing tools and main library**
+  - Jest with jest-expo preset for running tests in React Native
+  environment
+  - React Testing Library (@testing-library/react-native) for
+  component testing with user-centric queries
+  - @testing-library/jest-native for additional React Native-specific
+   matchers
+  - React Test Renderer for snapshot testing capabilities
+  - jest-expo transformers for handling Expo-specific modules and
+  assets
+
+- **Test Focus**
+  - UI Components: Button interactions, chip selectors, sliders,
+  audio controls
+  - User Interactions: Click handlers, form inputs, navigation flows,
+   disabled states
+  - Component Rendering: Correct props handling, conditional
+  rendering, style applications
+  - Accessibility: Text labels, button states, user feedback elements
+
+- **coverage goal**
+  - We aim to achieve over 80-90% code coverage across all frontend modules to ensure robust code quality and maintainability. Using Jest's built-in coverage tools, we measure coverage at both statement, branch, function, and line levels, identifying untested code paths and improving test completeness (currently 20%). To automate this process and provide continuous visibility, we integrated Codecov, a third-party coverage tracking service, directly into our GitHub Actions workflow. Coverage reports are generated on every push to main and dev-frontend branches, as well as on all pull requests targeting these branches, ensuring that code quality standards are maintained throughout development.
+
+<img width="805" height="805" alt="image" src="https://github.com/user-attachments/assets/d5d20c0d-d9a1-4a7c-a1b6-57957da87791" />
 
 ---
 
