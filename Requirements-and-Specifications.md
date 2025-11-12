@@ -10,6 +10,7 @@ AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
 | **V 1.0** | 2025-10-05 | Initial version |
 | **V 1.1** | 2025-10-18 | Iter.2 User Interface Requirements fix |
 | **V 1.2** | 2025-10-18 | Iter.3 User Interface Requirements fix |
+| **V 1.3** | 2025-10-18 | Iter.4 User Interface Requirements fix |
 ---
 
 # 2. Project Abstract
@@ -143,7 +144,7 @@ These requirements define the criteria used to judge the operation of the system
 # 7. User Interface Requirements
 
 ## 7.1 Overall UI Flow
-<img width="531" height="714" alt="image" src="https://github.com/user-attachments/assets/876d82c2-c68b-4ea0-b450-14a7d105de1e" />
+<img width="596" height="766" alt="image" src="https://github.com/user-attachments/assets/b20543fd-8b16-4e63-b067-f6bbe2ccfc82" />
 
 **Failure Handling Overview:**
 - If login/signup fails (e.g., invalid credentials, network issue):  
@@ -169,7 +170,7 @@ These requirements define the criteria used to judge the operation of the system
 - **Transitions:**  
   `Login Page → Home Screen` (on success)
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/9e152b1a-5aef-4eda-bc9a-6234e2d7fcce" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/8d1f2ebd-c612-4cef-88aa-cd45cccc4736" />
 
 ---
 
@@ -185,7 +186,7 @@ These requirements define the criteria used to judge the operation of the system
 - **Transitions:**  
   `Signup Page → Login Page → Home Screen`
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/a2066c12-6034-4f11-9987-f380e4b6b162" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/dc7311fa-faf4-4ee0-9d00-7a56994f4513" />
 
 ---
 
@@ -196,9 +197,7 @@ These requirements define the criteria used to judge the operation of the system
 - **User Inputs:** - Button: `계속하기` to proceed to the next survey page.
 - **Failure Case:** - None.
 - **Transitions:** `Login Page / Signup Page → Survey Page 1` / `Survey Page 1 → Survey Page 2`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/695f0c5d-a56e-48a5-a13f-49a3c0736066" />
-
-
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/f785df94-a94f-444e-89a2-b26e717c9806" />
 
 ### Survey Page 2 (Listening Level Assessment)
 - **Functionality:** Assesses the user's self-reported **English listening skill level**. Users select one option from five levels.
@@ -206,7 +205,11 @@ These requirements define the criteria used to judge the operation of the system
   - Button: `다음`
 - **Failure Case:** - If no option is selected, show: *“레벨을 하나 선택해 주세요”*
 - **Transitions:** `Survey Page 2 → Survey Page 3`
-<img width="250 "alt="image" src="https://github.com/user-attachments/assets/1853bf54-b684-4d5a-86f9-4fe21c060f54" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/2fadd989-e37a-4aa8-a051-7a1cb7ef01cf" />
+
+### Survey Page 2 (Test yes/no page)
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/b7a377df-f508-4f6f-a1fc-56f20687bcfe" />
+
 
 ### Survey Page 4-8 (Actual Listening Test)
 - **Functionality:** Presents a short, mandatory **Listening Test** to objectively gauge comprehension. Users listen to audio and rate their understanding with a slider.
@@ -215,7 +218,8 @@ These requirements define the criteria used to judge the operation of the system
   - Button: `다음`
 - **Failure Case:** - If audio fails to load, show: *“오디오 로딩에 실패했습니다. 네트워크 연결 상태가 좋지 않습니다 확인 후 다시 시도해 주세요”*
 - **Transitions:** `Survey Page n → Survey Page n+1`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/db648cba-3152-430f-87b5-2524153a1f60" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/ecb482b1-fb52-47bb-92bf-89be4ff777a3" />
+
 
 ### Survey Page 9 (Topic/Theme Preference)
 - **Functionality:** Gathers the user's **preferred topics or themes** for their listening sessions. Users can select multiple options.
@@ -223,7 +227,8 @@ These requirements define the criteria used to judge the operation of the system
   - Button:`완료`
 - **Failure Case:** - None.
 - **Transitions:** `Survey Page 8 → Home Screen` (after saving preferences)
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/084e6d52-fd70-4e6a-9d64-45979b69946c" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/414fece6-033e-475c-bb6d-737baa2aa922" />
+
 ---
 
 ## 7.4 Home Screen
@@ -237,10 +242,12 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If AI audio fails to generate, show: *“Audio generation failed. Please try again.”*
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/f84a447b-b577-4da7-b98c-be1a53c9e0a1" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/22423dc3-ed63-4c57-94d8-4bc0bfd2289a" />
 ---
 
 ## 7.5 Listening Screen
+
+### Main listening screen
 - **Functionality:**  
   Displays AI-generated audio and transcript. The currently read sentence is highlighted.  
   Users can tap words to view definitions and save them to their vocabulary list.
@@ -254,10 +261,37 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If definition lookup fails, show: *“Unable to fetch word meaning. Please try again later.”*
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/e8407be9-75f5-40b6-9da0-367376265752" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/4dc05c9d-42eb-4374-9a05-32010ea3bb00" />
 ---
 
-## 7.6 Vocabulary Screen
+### Main listening screen - word pressed
+
+## 7.5 Listening Screen
+
+### Main listening screen
+- **Functionality:**  
+  Displays AI-generated audio and transcript. The currently read sentence is highlighted.  
+  Users can tap words to view definitions and save them to their vocabulary list.
+- **User Inputs:**  
+  - Tap word → show definition pop-up  
+  - Press “+” → save word  
+  - Control buttons: play / pause / skip / rewind
+- **Transitions:**  
+  `Listening Screen → Vocabulary Screen` (when user switches tab)  
+  `Listening Screen → Home Screen` (when session ends)
+- **Failure Case:**  
+  - If definition lookup fails, show: *“Unable to fetch word meaning. Please try again later.”*
+
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/0995db22-f79f-4b45-90c3-8290ee6e685c" />
+
+---
+
+## 7.6 Feedback screen
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/7d018ede-d3b3-4897-bc68-585280f290f4" />
+
+---
+
+## 7.7 Vocabulary Screen
 - **Functionality:**  
   Displays all words saved by the user, with definitions and example sentences.  
   Provides sorting and searching capabilities.
@@ -269,11 +303,13 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If vocabulary data fails to load, show: *“Error loading vocabulary. Please refresh.”*
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/92be4c06-b89a-48ff-8c3d-db32e568d64c" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/4f8e47fa-85c9-49d7-a673-ed5e8b702260" />
+
 
 ---
 
-## 7.7 Statistics Screen
+## 7.8 Statistics Screen
+### Main statistics screen
 - **Functionality:**  
   Displays learning progress, such as total study time, number of audios completed, and streak days.
 - **User Inputs:**  
@@ -283,10 +319,17 @@ These requirements define the criteria used to judge the operation of the system
 - **Failure Case:**  
   - If data unavailable, show: *“Unable to load statistics. Please reconnect.”*
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/6500f63d-7650-4554-8f07-1c342a3a22fe" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/72089a39-57d3-4aac-90ae-f7b8c5eaa791" />
+
+
+### Main statistics screen - badge pressed
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/af9339d7-8a26-49b9-9fcc-73dd4d5710e4" />
+
+
 ---
 
 ## 7.8 Profile Screen
+### Main profile screen
 - **Functionality:**  
   Displays user information (name, level, preferences) and access to settings such as log out or re-take level test.
 - **User Inputs:**  
@@ -295,5 +338,14 @@ These requirements define the criteria used to judge the operation of the system
   `Profile Screen ↔ Home / Vocabulary / Statistics`
 - **Failure Case:**  
   - If profile data fails to load, show: *“Failed to fetch profile information.”*
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/03bba8cc-8581-478b-b3c3-ecf0a5e917b7" />
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/153b76bb-4e4f-4ef8-968c-0e7de8ca183a" />
+### Main profile screen - change password
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/d4ff7484-ee38-44f5-9ba8-f1cc0215cdaf" />
+
+### Main profile screen - logout
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/9c60af34-b0e6-4cc1-8e50-935e3134f37c" />
+
+### Main profile screen - delete account
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/346bd4cd-8f26-4b95-8d30-e4faad155e38" />
+
