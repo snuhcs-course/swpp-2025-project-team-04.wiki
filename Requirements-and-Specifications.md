@@ -1,4 +1,4 @@
-![alt](url)# LingoFit Project Documentation
+# LingoFit Project Documentation
 AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
 
 ---
@@ -194,7 +194,7 @@ These requirements define the criteria used to judge the operation of the system
 
 ### Survey Page 1 (Welcome & Instructions)
 - **Functionality:** Welcomes the user to the LingoFit application and presents a brief overview of the survey's purpose.
-- **User Inputs:** - Button: `계속하기` to proceed to the next survey page.
+- **User Inputs:** - Button: `시작하기` to proceed to the next survey page.
 - **Failure Case:** - None.
 - **Transitions:** `Login Page / Signup Page → Survey Page 1` / `Survey Page 1 → Survey Page 2`
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/f785df94-a94f-444e-89a2-b26e717c9806" />
@@ -207,13 +207,22 @@ These requirements define the criteria used to judge the operation of the system
 - **Transitions:** `Survey Page 2 → Survey Page 3`
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/2fadd989-e37a-4aa8-a051-7a1cb7ef01cf" />
 
-### Survey Page 2 (Test yes/no page)
+### Survey Page 3 (Listening Test Consent)
+- **Functionality:**  
+  Asks the user whether they wish to take a short **listening test** to better assess their level.
+- **User Inputs:**  
+  - **Buttons:** `테스트 진행하기`, `건너뛰기`
+- **Failure Case:**  
+  - None.
+- **Transitions:**  
+  - If `테스트 진행하기`: `Survey Page 3 → Survey Page 4` (begin test)  
+  - If `건너뛰기`: `Survey Page 3 → Survey Page 9` (skip to topic preference)
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/b7a377df-f508-4f6f-a1fc-56f20687bcfe" />
 
 
 ### Survey Page 4-8 (Actual Listening Test)
 - **Functionality:** Presents a short, mandatory **Listening Test** to objectively gauge comprehension. Users listen to audio and rate their understanding with a slider.
-- **User Inputs:** - Control buttons: **Play/Pause** for `Listening File 1`
+- **User Inputs:** - Control buttons: **Play/Pause** for `오디오 1`
   - **Slider:** To select the percentage of understanding
   - Button: `다음`
 - **Failure Case:** - If audio fails to load, show: *“오디오 로딩에 실패했습니다. 네트워크 연결 상태가 좋지 않습니다 확인 후 다시 시도해 주세요”*
@@ -226,18 +235,19 @@ These requirements define the criteria used to judge the operation of the system
 - **User Inputs:** - **Selection Chips (Multiple Choice):**
   - Button:`완료`
 - **Failure Case:** - None.
-- **Transitions:** `Survey Page 8 → Home Screen` (after saving preferences)
+- **Transitions:** `Survey Page 9 → Home Screen` (after saving preferences)
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/414fece6-033e-475c-bb6d-737baa2aa922" />
 
 ---
 
 ## 7.4 Home Screen
 - **Functionality:**  
-  Welcomes the user to the LingoFit application
+  Welcomes the user to the LingoFit application and provides entry to main features.
 - **User Inputs:**  
-  - “계속하기” button to proceed to the next survey page.
+  - Button: `나만의 오디오 만들기` to proceed to the Listening Screen.
+  - Bottom navigation tabs: `Vocabulary`, `Statistics`, `Profile`
 - **Transitions:**  
-  `Login Page / Signup Page → Listening Screen` (when “시작하기” pressed)  
+  `Home Screen → Listening Screen` (when “나만의 오디오 만들기” pressed)  
   `Home Screen ↔ Vocabulary / Statistics / Profile` (via bottom tabs)
 - **Failure Case:**  
   - If AI audio fails to generate, show: *“Audio generation failed. Please try again.”*
@@ -254,39 +264,43 @@ These requirements define the criteria used to judge the operation of the system
 - **User Inputs:**  
   - Tap word → show definition pop-up  
   - Press “+” → save word  
-  - Control buttons: play / pause / skip / rewind
+  - Control buttons: play / pause
 - **Transitions:**  
-  `Listening Screen → Vocabulary Screen` (when user switches tab)  
-  `Listening Screen → Home Screen` (when session ends)
+  `Listening Screen → Feedback Screen` (when session ends)
 - **Failure Case:**  
   - If definition lookup fails, show: *“Unable to fetch word meaning. Please try again later.”*
+
 
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/4dc05c9d-42eb-4374-9a05-32010ea3bb00" />
 ---
 
 ### Main listening screen - word pressed
-
-## 7.5 Listening Screen
-
-### Main listening screen
 - **Functionality:**  
-  Displays AI-generated audio and transcript. The currently read sentence is highlighted.  
-  Users can tap words to view definitions and save them to their vocabulary list.
+  Displays a pop-up with the selected word’s meaning and translation.  
+  Users can save the word directly to their vocabulary.
 - **User Inputs:**  
-  - Tap word → show definition pop-up  
-  - Press “+” → save word  
-  - Control buttons: play / pause / skip / rewind
+  - Button: `단어 저장` (Save Word)  
 - **Transitions:**  
-  `Listening Screen → Vocabulary Screen` (when user switches tab)  
-  `Listening Screen → Home Screen` (when session ends)
+  - `Pop-up → Listening Screen` (on close)
 - **Failure Case:**  
-  - If definition lookup fails, show: *“Unable to fetch word meaning. Please try again later.”*
+  - If dictionary data unavailable, show: *“Word details unavailable. Please try again later.”*
 
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/0995db22-f79f-4b45-90c3-8290ee6e685c" />
 
 ---
 
 ## 7.6 Feedback screen
+- **Functionality:**  
+  Collects user feedback on the listening session to improve AI recommendations. Users rate the audio difficulty.
+- **User Inputs:**  
+  - Rate difficulty (1 of 5 options)  
+  - Button: `제출하기` (Submit)
+- **Transitions:**  
+  `Feedback Screen → Home Screen` (after submission)  
+  `Feedback Screen → Listening Screen` (if user revisits session)
+- **Failure Case:**  
+  - If feedback submission fails, show: *“Failed to submit feedback. Please try again.”*
+
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/7d018ede-d3b3-4897-bc68-585280f290f4" />
 
 ---
@@ -311,7 +325,7 @@ These requirements define the criteria used to judge the operation of the system
 ## 7.8 Statistics Screen
 ### Main statistics screen
 - **Functionality:**  
-  Displays learning progress, such as total study time, number of audios completed, and streak days.
+  Displays learning progress, such as level, total study time and streak days.
 - **User Inputs:**  
   - None (read-only display)
 - **Transitions:**  
@@ -323,6 +337,14 @@ These requirements define the criteria used to judge the operation of the system
 
 
 ### Main statistics screen - badge pressed
+- **Functionality:**  
+  When the user taps a badge, detailed information about the achievement appears (e.g., date earned, criteria).
+- **User Inputs:**  
+  - Button: `닫기` (Close)
+- **Transitions:**  
+  `Badge Detail → Statistics Screen`
+- **Failure Case:**  
+  - None.
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/af9339d7-8a26-49b9-9fcc-73dd4d5710e4" />
 
 
@@ -331,21 +353,50 @@ These requirements define the criteria used to judge the operation of the system
 ## 7.8 Profile Screen
 ### Main profile screen
 - **Functionality:**  
-  Displays user information (name, level, preferences) and access to settings such as log out or re-take level test.
+  Displays user information (username, name) and access to settings such as change password, log out and delete account.
 - **User Inputs:**  
-  - Buttons: “Edit Profile”, “Log Out”, “Re-take Level Test”
+  - Buttons: “Change Password”, “Log Out”, “Delete Account”
 - **Transitions:**  
   `Profile Screen ↔ Home / Vocabulary / Statistics`
 - **Failure Case:**  
   - If profile data fails to load, show: *“Failed to fetch profile information.”*
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/03bba8cc-8581-478b-b3c3-ecf0a5e917b7" />
 
-### Main profile screen - change password
+### Main Profile Screen – Change Password
+- **Functionality:**  
+  Allows the user to change their current password.
+- **User Inputs:**  
+  - Text fields: `Current Password`, `New Password`, `Confirm Password`  
+  - Button: `Change Password`
+- **Failure Case:**  
+  - If current password is incorrect, show: *“Incorrect current password.”*  
+  - If new passwords don’t match, show: *“Passwords do not match.”*
+- **Transitions:**  
+  `Change Password → Profile Screen`
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/d4ff7484-ee38-44f5-9ba8-f1cc0215cdaf" />
 
-### Main profile screen - logout
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/9c60af34-b0e6-4cc1-8e50-935e3134f37c" />
+### Main Profile Screen – Logout
+- **Functionality:**  
+  Logs the user out of the application and clears local session data.
+- **User Inputs:**  
+  - Confirmation pop-up: “현재 기기에서 로그아웃 하시겠어요?”  
+  - Buttons: `로그아웃`, `취소`
+- **Failure Case:**  
+  - If logout fails, show: *“Logout failed. Please try again.”*
+- **Transitions:**  
+  `Profile Screen → Login Page`
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/7f3b9303-ebca-4c2f-926b-19d782d80315" />
 
-### Main profile screen - delete account
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/346bd4cd-8f26-4b95-8d30-e4faad155e38" />
+
+### Main Profile Screen – Delete Account
+- **Functionality:**  
+  Permanently deletes the user’s account and all associated data after confirmation.
+- **User Inputs:**  
+  - Confirmation pop-up: “계정을 삭제하시겠어요?”  
+  - Buttons: `계정 삭제`, `취소`
+- **Failure Case:**  
+  - If deletion fails, show: *“Failed to delete account. Please try again later.”*
+- **Transitions:**  
+  `Profile Screen → Signup Page` (after successful deletion)
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/4764c729-e4dc-4911-99c1-e4b8df3b3afe" />
 
