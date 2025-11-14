@@ -1453,4 +1453,358 @@
 
 ## Iteration 4 (2025-11-03 ~ 2025-11-16)
 
+<details>
+  <summary>🗓️ 2025-11-03</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Frontend setup, audio generation loading screen
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Documentation
+    * 🏁 Today: Improve UI
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: sentence parallelization development
+    * 🏁 Today: backend QA
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Documentation
+    * 🏁 Today: badges backend integration (stats), UI change
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implement vocab feature, Record demo video, update docs
+    * 🏁 Today: Implement vocab feature, Write build issue
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-04</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Frontend setup, audio generation loading screen
+    * 🏁 Today: audio generation loading screen
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Improve UI
+    * 🏁 Today: add password change API
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: backend QA
+    * 🏁 Today: backend QA
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Implement vocab feature, Write build issue
+    * 🏁 Today: Fix audio library error(~ing)
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-05</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: fix frontend build issue, started backend loading screen api
+    * 🏁 Today: finish full loading screen
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: add password change API
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: frontend profile page
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: fix frontend build issue
+    * 🏁 Today: stats page fix
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Fix audio library error(failed)
+    * 🏁 Today: Improve overall UI/UX, Add vocab feature, etc
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-06</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: finished loading bar feature, created icon, implemented splash screen
+    * 🏁 Today: write testing for loading bar and audio generation, Integrated QA (on-device)
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: fix Stats API
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: backend bug fix
+    * 🏁 Today: integrated QA
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: stats page fix
+    * 🏁 Today: Integrated QA (on-device)
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Improve overall UI/UX, Add vocab feature, etc
+    * 🏁 Today: Fix reported bugs for HE
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-07</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Integrated QA
+    * 🏁 Today: meeting
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: fix Stats API
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: integrated QA
+    * 🏁 Today: level management system brainstorming
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: integrated QA
+    * 🏁 Today: Meeting
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Fix reported bugs for HE
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-08</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Meeting, level management research
+    * 🏁 Today: Level Management Research
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Meeting
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: level management system brainstorming
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: Meeting, level management research
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Write rntp issue
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-09</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: Level management research
+    * 🏁 Today: Migrate ec2 server to gpu
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Implement audio history API
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: behavior driven level management analysis
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on documentation and fix issue
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Write rntp issue
+    * 🏁 Today: Improve audio page reaction speed
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-10</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: level management difficulty research
+    * 🏁 Today: server setup
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Implement audio history API
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: behavior driven level management analysis
+    * 🏁 Today: behavior driven level management analysis
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on documentation and fix issue
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Improve audio page reaction speed
+    * 🏁 Today: Batching vocabs
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-11</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: level management meeting
+    * 🏁 Today: migrating server from ec2 to gpu server
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: Implement audio history API
+    * 🏁 Today: fix auth logic
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: behavior driven level management analysis
+    * 🏁 Today: level system code refactoring
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on documentation and fix issue
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: Batching vocabs
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-12</summary>
+
+  * Junghoon Kim
+  
+    * ✅ Yesterday: migrating server from ec2 to gpu server
+    * 🏁 Today: migrating server from ec2 to gpu server
+    * ‼️ Blockers: None
+
+  * Sejun Park
+  
+    * ✅ Yesterday: fix auth logic
+    * 🏁 Today: achieved test coverage 90%
+    * ‼️ Blockers: None
+
+  * Suhyeon Oh
+  
+    * ✅ Yesterday: level system code refactoring
+    * 🏁 Today: level system code refactoring
+    * ‼️ Blockers: None
+
+  * Minwoo Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: Work on documentation
+    * ‼️ Blockers: None
+
+  * Jaewoong Choi
+  
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+
+
+
+
 ## Iteration 5 (2025-11-17 ~ 2025-11-30)
