@@ -678,26 +678,50 @@ LingoFit uses a "success range" based on these findings to generate audio at a s
 ### 4.2.2 Level Update Logic
 #### Four Interaction Logs and Two Explicit Feedback Inputs
 As described earlier in Section 1 (Motivation & Requirements), our system adopts a user modeling approach based on implicit behavior logs that naturally arise during audio-learning sessions. To accomplish this, we collect four types of behavioral interaction logs and combine them with two explicit inputs—user-reported difficulty regarding speech rate and overall comprehension. These six inputs are treated as a single vector and serve directly as the input to our level-update feedback logic.
-#### 1) Pause and Rewind
+#### Pause and Rewind
 
   A pause refers to the action of stopping audio playback during listening, whereas a rewind indicates moving the playback bar backward to listen to a segment again. Merkt et al. (2022) demonstrated that pauses in online learning environments typically occur when learners perceive a segment as difficult to understand. In other words, pausing behavior naturally increases when learners experience cognitive load or feel the need to process information more deeply.
   In addition, Ozcelik (2021) conducted an experiment in which learners listened to a four-minute CEFR B1-level BBC audio clip and completed related tasks over a total of 26 minutes. During approximately 19 minutes of this period, learners were free to use pause, rewind, and fast-forward controls. On average, individual learners performed 10.6 rewinds, 7.0 pauses, and 1.7 fast-forwards—about 19 self-control actions in total. This corresponds to roughly one action per minute, meaning that pause and rewind behaviors each occur approximately 0.5 times per minute under typical learning conditions.
   Based on these findings, we use this average behavioral pattern as a baseline to evaluate user difficulty. By measuring whether a learner performs pause or rewind actions significantly more or less frequently than the expected baseline, we infer how challenging the content was for that learner.
 
-#### 2) Vocabulary Lookup and Vocabulary Save
+#### Vocabulary Lookup and Vocabulary Save
 
 A vocabulary lookup occurs when a learner taps a word during the audio session to check its meaning. This action indicates that the learner does not immediately recognize the word and therefore reflects lexical difficulty. Lookup frequency serves as a useful signal for estimating how often the learner encounters unfamiliar vocabulary.
   Prior research in applied linguistics shows that learners generally need to understand **about 95% of the words** in a script to achieve adequate comprehension (Nation, 2006). This threshold is widely used as a baseline for determining whether a text or audio clip is accessible to learners. Thus, deviations from this baseline—observedl through increased lookup behavior—can be interpreted as meaningful evidence of lexical challenge in the given content.
   Vocabulary save actions represent an even stronger indication of difficulty. Saving a word to a personal vocabulary list suggests not only that the learner did not know the word, but also that they have identified it as requiring future study. For this reason, save events are treated as high-confidence signals of lexical difficulty, stronger than simple lookups.
   By analyzing the frequency and distribution of lookup and save actions, the system can better infer the learner’s lexical struggle within the content and integrate these signals into level-updating logic.
 
-3)
-4)
+#### Understanding Feedback and Speech-Rate Feedback
+  Understanding feedback is a self-assessed measure in which the learner evaluates how well they understood the audio content after completing the session. This feedback directly reflects the learner’s perceived difficulty and overall comprehension, making it an important explicit indicator of their subjective experience.
+  Speech-rate feedback captures whether the learner felt that the speaker’s pace was too fast, appropriate, or too slow. Because speech rate is one of the most influential factors affecting listening difficulty, this feedback serves as a reliable signal of the learner’s auditory load and how manageable the pacing was for them.
+  Both of these feedback types are **explicit inputs**, intentionally provided by the learner, and therefore serve as high-confidence signals that complement the implicit behavior logs—such as pause, rewind, lookup, and save—collected during the session. When combined with these behavioral indicators, understanding and speech-rate feedback play a crucial role in forming a more precise picture of the learner’s actual experience and perceived difficulty  of the content.
 
 
+#### Main level Update(Feedback) Logic
+This section describes the algorithm we implemented to update a user's lexical, syntactic, and speed levels after each listening session.
+We implemented the level update mechanism using the following algorithm:
 
 
+<img width="688" height="482" alt="image" src="https://github.com/user-attachments/assets/0052107e-ba54-4211-aa66-9a1362c9bfab" />
 
+Figure 2. Level Update by Session Feedback
+
+In the level-update algorithm, two predefined constants play an essential role in transforming raw session feedback into stable and interpretable level adjustments. 
+  The first is the **DEFAULT_WEIGHT_MATRIX**, which is implemented as a fixed 6×3 matrix. Its six input dimensions correspond to the behavioral and explicit signals collected in each session—pause count, rewind count, vocabulary lookups, vocabulary saves, self-rated understanding difficulty, and self-rated speed difficulty. Each column of the matrix represents one of the three internal level dimensions (lexical, syntactic, and speed), and each entry w_ij  encodes how strongly the i-th input signal should influence the j-th level. In other words, the matrix determines how the six feedback channels are combined to produce meaningful adjustments across the three CEFR-aligned skill components.
+
+  The second constant is **DEFAULT_CLIP_RANGES**, which defines the allowable range for a single session’s level change. We set this range to [–8, +8] for all three level dimensions. The purpose of this bound is to prevent sudden spikes or drops in a user’s level due to a single session with unusually high or low interaction counts. By enforcing this cap, the system ensures that level progression remains smooth and pedagogically reasonable, reflecting gradual learning rather than volatile fluctuations.
+
+**Step 1**: Normalize Feedback Inputs
+All raw feedback values are converted into normalized scores: pause/rewind counts are normalized by content duration. vocabulary lookup/save counts are normalized by content vocabulary statistics. understanding and speed difficulty are normalized from user self-ratings. These normalized factors form six comparable input features.
+
+**Step 2**: Construct Input Vector
+The normalized values are aggregated into a vector which serves as the complete representation of session feedback.
+
+**Step 3**: Compute Level Deltas
+The algorithm multiplies the input vector with the weight matrix and applies the clip range, producing the updates for lexical, syntactic, and speed levels.
+
+**Step 4**: Apply and Finalize Updates
+Each level is updated and clipped to the global range [0, 300], ensuring long-term stability. The updated user profile is then committed to the database, completing the session-based level adjustment.
 
 
 
