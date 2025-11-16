@@ -2,22 +2,6 @@
 
 ---
 
-## Table of Contents
-
-1. [Document Revision History](#1-document-revision-history)  
-2. [System Design](#2-system-design)  
-    2.1. [System Architecture](#21-system-architecture)  
-    &nbsp;&nbsp;&nbsp;&nbsp;2.1.1. [High-Level Architecture](#211-high-level-architecture)  
-    &nbsp;&nbsp;&nbsp;&nbsp;2.1.2. [Design Pattern](#212-design-pattern)  
-    2.2. [Class Diagrams and Data Model](#22-class-diagrams-and-data-model)  
-    &nbsp;&nbsp;&nbsp;&nbsp;2.2.1. [Front Class Diagram](#221-front-class-diagram)  
-    &nbsp;&nbsp;&nbsp;&nbsp;2.2.2. [Backend Class Diagram](#222-backend-class-diagram)  
-    &nbsp;&nbsp;&nbsp;&nbsp;2.2.3. [Entity Relationship Diagram (ERD)](#223-entity-relationship-diagram-erd)  
-    2.3. [Implementation Details](#23-implementation-details)  
-    &nbsp;&nbsp;&nbsp;&nbsp;2.3.1. [Frontend](#231-frontend)  
-    &nbsp;&nbsp;&nbsp;&nbsp;2.3.2. [Backend](#232-backend)
----
-
 # 1. Document Revision History
 
 | Version | Date | Description |
@@ -590,10 +574,24 @@ example
 
 
 
+# 4. Level Management System
 
-# 4. Testing Plan
 
-## 4.1 Unit & Integration Testing
+## 4.1 Motivation and Requirements
+
+## 4.2 Explanation
+### 4.2.1 Three Key Indicators for Level Management
+
+### 4.2.2 Level Update Logic
+
+### 4.2.3 Content Generation Based on Learner Level
+
+## 4.3 Analysis of Effectiveness 
+
+
+# 5. Testing Plan
+
+## 5.1 Unit & Integration Testing
 
 **Backend (FastAPI):**  
 - **Test Strategy**
