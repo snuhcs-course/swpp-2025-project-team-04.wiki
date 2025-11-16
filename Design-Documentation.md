@@ -696,8 +696,6 @@ How the three user proficiency metrics (**Lexical Difficulty**, **Syntactic Comp
 3. **TTS Generation**: Speed level → playback speed multiplier → audio generation speed
 4. **Output**: Personalized audio content matching user's three-dimensional proficiency profile
 
-#### 1. Script Generation
-
 **1.1 Voice Selection**
 
 **Code Location**: `AudioService._select_voice_algorithmically()`
@@ -735,22 +733,49 @@ An extensive prompt is used to generate a script that is tailored for the user u
 This prompt is a highly engineered, multi-component instruction designed to control AI output with precision. Its key components are:
 
 1. Role, Context, and Constraints
-The prompt begins by setting a clear role (You are a scriptwriter) and a specific task (Generate a script for an audio narration). It immediately establishes non-negotiable constraints and contextual variables:
+The prompt begins by setting a clear **role** (`You are a scriptwriter`) and a specific **task** (`Generate a script for an audio narration`). It immediately establishes non-negotiable constraints and contextual variables:
 
-Length: A target word count ({TARGET_SCRIPT_WORDS}) corresponding to 1-2 minutes.
+```text
+You are a scriptwriter. Generate a script for an audio narration.
+The script must be between 1 and 2 minutes long (around {TARGET_SCRIPT_WORDS} words).
+The narration will be read by a single speaker: {voice_detail}.
 
-Context: Dynamic inputs for {theme}, {mood}, and speaker {voice_detail}.
+Theme: {theme}
+Mood: {mood}
+```
 
-User Profile: It receives two distinct target levels: {lexical_cefr_str} for vocabulary and {syntactic_cefr_str} for sentence structure.
+It also receives the two distinct target levels from the user's profile:
+
+```text
+User's Current English Profile:
+- Lexical Level: {lexical_cefr_str} (for vocabulary)
+- Syntactic Level: {syntactic_cefr_str} (for sentence structure)
+```
 
 2. Master Generation Principles (Ground Truth)
 This is the core of the prompt. It commands the model to follow a specific, data-driven methodology rather than just its general knowledge.
 
 Principle 1: Lexical Difficulty ("Closest Profile Match")
 
-The model is forbidden from interpolating. It must strictly adhere to a "Ground Truth" table mapping CEFR levels to exact word-type percentages (e.g., a B1 script must contain 41.7% A1 words, 20.1% A2 words, etc.).
+The model is forbidden from interpolating. It must strictly adhere to a "Ground Truth" table mapping CEFR levels to exact word-type percentages.
 
 This rule is explicitly tied to the user's {lexical_cefr_str} level.
+
+```text
+**1. Lexical Difficulty: "Closest Profile Match"**
+        Your primary goal is to match the vocabulary distribution of the **Target Lexical Level ({lexical_cefr_str})**.
+        You MUST strictly follow the lexical profile for **{lexical_cefr_str}** from the table below. Do not interpolate; match this row precisely.
+
+        **Ground Truth (Lexical Profile for Content Words)**
+        | CEFR Level | A1 Word % | A2 Word % | B1 Word % | B2 Word % |
+        | :--- | :--- | :--- | :--- | :--- |
+        | **A1** | 66.3% | 15.2% | 4.8% | 1.3% |
+        | **A2** | 54.6% | 18.2% | 10.1% | 3.2% |
+        | **B1** | 41.7% | 20.1% | 15.5% | 5.9% |
+        | **B2** | 31.9% | 19.1% | 17.8% | 7.9% |
+        | **C1** | 23.7% | 16.9% | 17.3% | 8.5% |
+        | **C2** | 16.5% | 15.2% | 16.3% | 6.8% |
+```
 
 Principle 2: Syntactic Complexity ("ASL Target")
 
@@ -758,7 +783,22 @@ The model is instructed to target a specific "Success Range" for Average Sentenc
 
 This rule is tied to the user's {syntactic_cefr_str} level.
 
-The prompt intelligently notes that for B2-C2 levels, this metric is less important than the lexical profile.
+```text
+**2. Syntactic Complexity: "ASL Target"**
+        Your second goal is to control the Average Sentence Length (ASL).
+        You MUST target the ASL "Success Range" for the **Target Syntactic Level ({syntactic_cefr_str})**.
+
+        **Ground Truth (ASL Range)**
+        | CEFR Level | ASL "Success Range" | (Reference Avg.) |
+        | :--- | :--- | :--- |
+        | **A1** | 6.7 ~ 8.7 words | (7.7) |
+        | **A2** | 9.9 ~ 11.9 words | (10.9) |
+        | **B1** | 13.7 ~ 16.7 words | (15.2) |
+        | **B2** | 16.5 ~ 19.5 words | (18.0) |
+        | **C1** | 17.5 ~ 20.5 words | (19.0) |
+        | **C2** | 17.7 ~ 20.7 words | (19.2) |
+        (Note: For B2-C2 levels, complexity is defined more by the **Lexical Profile** (Metric 1) than by ASL, as their ASL values naturally converge.)
+```
 
 Principle 3: Qualitative CEFR Descriptors
 
@@ -766,21 +806,57 @@ The prompt recognizes that high-level proficiency (C1/C2) is not just quantitati
 
 It must also incorporate qualitative features from a provided list. For example, if the user's level is C1, the model is forced to include idiomatic expressions and implied relationships, directly referencing the official CEFR descriptors.
 
+```text
+**3. Qualitative CEFR Descriptors**
+        For C1 and C2 levels, relying *only* on the quantitative tables is insufficient. 
+        You MUST *also* incorporate the qualitative features corresponding to **both** of the user's target levels ({lexical_cefr_str} and {syntactic_cefr_str}).
+        For example, if the lexical level is C1, you MUST include idiomatic expressions. If the syntactic level is B2, you MUST ensure arguments are complex but on a familiar topic.
+
+        * **A1:** Follow language which is very slow and carefully articulated, with long pauses. Recognize concrete information (e.g., places, times) delivered slowly and clearly.
+        * **A2:** Understand enough to meet needs of a concrete type. Understand phrases and expressions related to areas of most immediate priority (e.g., personal information, shopping, local geography).
+        * **B1:** Understand straightforward factual information about common or job-related topics. Understand the main points in clear standard language, including short narratives.
+        * **B2:** Understand standard language, live or broadcast. Understand the main ideas of complex abstract topics, including technical discussions. Follow extended discourse and complex arguments if the topic is reasonably familiar.
+        * **C1:** Understand enough to follow extended discourse on abstract and complex topics. **Recognize a wide range of idiomatic expressions and colloquialisms.** Follow extended discourse even when it is not clearly structured and **when relationships are only implied and not signalled explicitly.**
+        * **C2:** Understand with ease virtually any kind of language, whether live or broadcast, **delivered at fast natural speed.**
+```
+
 3. Lexical Calibration (Few-Shot Examples)
 To ensure the model's internal understanding of word difficulty aligns with the system's specific wordlist, the prompt provides extensive few-shot examples.
 
 Purpose: It explicitly states this is to calibrate your internal knowledge.
 
-Data: It provides long lists of "representative examples" for each level (e.g., A1: bicycle, pizza; C2: kinetically, colloquium). This grounds the model's generation in the system's specific vocabulary standard.
+Data: It provides long lists of "representative examples" for each level to ground the model's generation.
+
+```text
+*** LEXICAL CALIBRATION (FEW-SHOT EXAMPLES) ***
+        To help you calibrate your internal knowledge to our specific wordlist, here are representative examples of content words at each level.
+
+        * **A1 Examples:** play, bicycle, poor, news, pizza, cream, shopping, around, five, cover, reporter, card, picture, excited, judge, science, snow, more, street, button, buy, well, case, mouth, no, glass, late, black, happy, Wednesday, hotel, all right, grass, outside, umbrella, history, spot, Thursday, cold, taxi
+        * **A2 Examples:** difficulty, pal, trust, car park, mosque, frightening, competition, appearance, scale, angel, claim, cross, ruin, search, fantastic, ourselves, normal, fence, talent, high, exhibition, north, fault, appreciate, superlative, mysterious, shampoo, possible, few, hey, entertainment, view, pride, spaceship, around, journey, IT, grandson, clerk, aged
+        * **B1 Examples:** timely, laughter, interact, weakness, forehead, refusal, nutritious, dump, historian, strain, board, sunrise, compose, stream, tragic, net, through, incredible, complete, currently, unexpected, toothpaste, nervousness, anyhow, facility, monitor, substitute, direct, twist, southeast, analysis, tremendous, publisher, adviser/advisor, jug, continuous, remainder, transport, roadside, experience
+        * **B2 Examples:** faint, reinforce, fatal, fine, upgrade, elemental, flash, mother-in-law, inch, gently, tolerant, royalty, weakly, grim, sufficiently, observer, conductor, innovation, remaining, cherry, martial art, imperative, flash, lest, transitive, editorial, exclusion, nervously, soliloquy, win, disappearance, trivial, retard, bumper, hyphen, cuff, cubism, cascade, disrupt, inspector
+        * **C1 Examples:** rudimentary, facilitation, vegetation, preacher, detriment, blankness, reenact, sacrifice, inexplicable, prolific, contextual, aimlessly, dither, conditionally, revere, render, bribery, premise, fanatic, provocative, prophet, exuberant, insensitively, carrier, isolated, formulate, overdraft, pertinent, somersault, quirky, jersey, rustle, anthropology, dismay, violet, absolute, commercially, stoke, commission, maneuver/manoeuvre
+        * **C2 Examples:** kinetically, philanthropic, angsty, facsimile, colloquium, flit, agility, infernally, extant, wistful, posterity, ferocity, ingrate, circuit, thicket, consternation, all-encompassing, enabler, maelstrom, testimonial, daunt, stringently, avian, adversely, blurb, diffuse, annex, drudgery, formidably, solitariness, tetchy, reverb, salivary, tactic, incipient, hazard, incumbent, bona fide, lassitude, extracurricular
+```
 
 4. Strict Output Formatting
 The prompt concludes with rigid formatting rules to ensure the output is machine-parsable and ready for use.
 
-Title: Must start with TITLE: [Your Title Here].
+* Title: Must start with TITLE: [Your Title Here].
 
-Sentence-per-Line: The most critical rule: Every single sentence MUST be a new line. This allows the system to easily split the script for processing.
+* Sentence-per-Line: A critical rule (Every single sentence MUST be a new line.) allows the system to easily split the script for processing.
 
-Exclusion: It explicitly forbids any non-dialogue text like speaker names (Narrator:) or scene directions.
+* Exclusion: It explicitly forbids any non-dialogue text.
+
+```text
+*** IMPORTANT FORMATTING RULES ***
+1. Start with a title on the first line formatted as: TITLE: [Your Title Here]
+2. Add one blank line after the title.
+3. (Special Point 3) Every single sentence MUST be a new line.
+A sentence ends with a period, question mark, or exclamation mark.
+4. Do NOT include speaker names (e.g., "Narrator:"), scene directions, 
+or any text other than the dialogue itself.
+```
 
 ## 2. Text-To-Speech
 
