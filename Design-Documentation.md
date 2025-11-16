@@ -585,19 +585,19 @@ The Level Management System is a framework designed to continuously evaluate and
 In the initial version of the system, we delegated level evaluation entirely to an LLM. After each piece of content, the user provided an understanding score from 0 to 100, and we passed this information to the LLM to determine their updated CEFR-based level. However, this approach revealed several limitations. First, the LLM’s decision-making lacked transparency and consistency. Given limited context, the model often produced non-deterministic results, making it difficult to validate or explain why the level was updated in a particular way.
   Second, using a single CEFR score obscured the multi-dimensional nature of listening difficulty. Vocabulary complexity, sentence structure, and speech rate all influence comprehension, but collapsing these factors into a single number removed essential information. As a result, cases with very different underlying challenges were treated as equivalent. These issues motivated us to design a more linguistically grounded, heuristic-based algorithm
 
-## 4.1.3 Requirements for the Level Management System
+### 4.1.3 Requirements for the Level Management System
 To accommodate casual learners, the system must minimize forced interactions. Requiring quizzes or comprehension tests would introduce friction and reduce usability. Therefore, level updates should rely primarily on naturally occurring signals during content consumption.
 At the same time, personalization must be precise enough for learners to feel that the content matches their actual ability. This requires the system to treat different sources of difficulty independently rather than relying on a single aggregated score.
 
-## 4.1.4 Our Solution: Implicit User Modeling with Linguistic Heuristics
+### 4.1.4 Our Solution: Implicit User Modeling with Linguistic Heuristics
   To address these challenges, we turned to principles from Human–Computer Interaction, particularly the concept of user modeling. User modeling refers to the process of building an internal representation of a user’s knowledge, preferences, goals, and abilities so that the system can adapt to them.
   HCI literature distinguishes two approaches: explicit modeling, where users directly provide information through tests or surveys, and implicit modeling, where the system infers user characteristics from natural interactions. 
 
 
 
-Figure 1. Knowledge-based HCI framework, adapted from Fischer (2001).
 <img width="500"  alt="image" src="https://github.com/user-attachments/assets/bc2c17c7-e318-458f-bc09-1469c7cd9b44" />
 
+Figure 1. Knowledge-based HCI framework, adapted from Fischer (2001).
 
 
 Fischer (2001) illustrates that user modeling operates through both explicit and implicit communication channels. Explicit information is consciously provided by the user, whereas implicit signals arise naturally from interaction and often reveal more authentic patterns of knowledge and difficulty. This perspective emphasizes that effective user modeling cannot rely solely on explicit inputs. Instead, implicit interaction logs play a central role in building richer and more adaptive representations of the user. Because explicit assessments would burden casual learners, we adopt an these implicit approach.
@@ -660,6 +660,30 @@ LingoFit uses a "success range" based on these findings to generate audio at a s
 | C2 | 180+ (1.2) |
 
 ### 4.2.2 Level Update Logic
+#### Four Interaction Logs and Two Explicit Feedback Inputs
+As described earlier in Section 1 (Motivation & Requirements), our system adopts a user modeling approach based on implicit behavior logs that naturally arise during audio-learning sessions. To accomplish this, we collect four types of behavioral interaction logs and combine them with two explicit inputs—user-reported difficulty regarding speech rate and overall comprehension. These six inputs are treated as a single vector and serve directly as the input to our level-update feedback logic.
+#### 1) Pause and Rewind
+
+  A pause refers to the action of stopping audio playback during listening, whereas a rewind indicates moving the playback bar backward to listen to a segment again. Merkt et al. (2022) demonstrated that pauses in online learning environments typically occur when learners perceive a segment as difficult to understand. In other words, pausing behavior naturally increases when learners experience cognitive load or feel the need to process information more deeply.
+  In addition, Ozcelik (2021) conducted an experiment in which learners listened to a four-minute CEFR B1-level BBC audio clip and completed related tasks over a total of 26 minutes. During approximately 19 minutes of this period, learners were free to use pause, rewind, and fast-forward controls. On average, individual learners performed 10.6 rewinds, 7.0 pauses, and 1.7 fast-forwards—about 19 self-control actions in total. This corresponds to roughly one action per minute, meaning that pause and rewind behaviors each occur approximately 0.5 times per minute under typical learning conditions.
+  Based on these findings, we use this average behavioral pattern as a baseline to evaluate user difficulty. By measuring whether a learner performs pause or rewind actions significantly more or less frequently than the expected baseline, we infer how challenging the content was for that learner.
+
+#### 2) Vocabulary Lookup and Vocabulary Save
+
+A vocabulary lookup occurs when a learner taps a word during the audio session to check its meaning. This action indicates that the learner does not immediately recognize the word and therefore reflects lexical difficulty. Lookup frequency serves as a useful signal for estimating how often the learner encounters unfamiliar vocabulary.
+  Prior research in applied linguistics shows that learners generally need to understand **about 95% of the words** in a script to achieve adequate comprehension (Nation, 2006). This threshold is widely used as a baseline for determining whether a text or audio clip is accessible to learners. Thus, deviations from this baseline—observedl through increased lookup behavior—can be interpreted as meaningful evidence of lexical challenge in the given content.
+  Vocabulary save actions represent an even stronger indication of difficulty. Saving a word to a personal vocabulary list suggests not only that the learner did not know the word, but also that they have identified it as requiring future study. For this reason, save events are treated as high-confidence signals of lexical difficulty, stronger than simple lookups.
+  By analyzing the frequency and distribution of lookup and save actions, the system can better infer the learner’s lexical struggle within the content and integrate these signals into level-updating logic.
+
+3)
+4)
+
+
+
+
+
+
+
 
 ### 4.2.3 Content Generation Based on Learner Level
 
@@ -873,4 +897,6 @@ Both **manual** and **automated** end-to-end tests will ensure the app meets use
 [5] Ozcelik, E. (2021). Clickstream Data Analysis in Listening Comprehension Tasks: Pause, Rewind, and Fast-forward Behaviors of Language Learners. Journal of Educational Technology & Society, 24(3), 15–30.
 
 [6] Fischer, G. (2001). User Modeling in Human–Computer Interaction. User Modeling and User-Adapted Interaction, 11(1), 65–86.
+
+[7] Nation, P. (2006). How large a vocabulary is needed for reading and listening? The Canadian Modern Language Review, 63(1), 59–82.
 
