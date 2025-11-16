@@ -663,6 +663,132 @@ LingoFit uses a "success range" based on these findings to generate audio at a s
 
 ### 4.2.3 Content Generation Based on Learner Level
 
+How the three user proficiency metrics (**Lexical Difficulty**, **Syntactic Complexity**, and **Auditory Difficulty**) are integrated throughout the audio generation pipeline.
+
+**Audio Generation Pipeline Flow Overview**
+
+1. **Voice Selection**: Weighted combination (30% lexical + 20% syntactic + 50% speed) → CEFR level → voice accent/style
+2. **Script Generation**: Separate lexical and syntactic levels → targeted vocabulary and grammar complexity
+3. **TTS Generation**: Speed level → playback speed multiplier → audio generation speed
+4. **Output**: Personalized audio content matching user's three-dimensional proficiency profile
+
+#### 1. Script Generation
+
+**1.1 Voice Selection**
+
+**Code Location**: `AudioService._select_voice_algorithmically()`
+
+The voice selection algorithm uses a weighted combination of all three levels to determine the appropriate voice complexity:
+
+```python
+# Convert user levels to float and handle legacy None values
+lexical_level = float(user.lexical_level) if user.lexical_level is not None else 50.0
+syntactic_level = float(user.syntactic_level) if user.syntactic_level is not None else 50.0  
+speed_level = float(user.speed_level) if user.speed_level is not None else 50.0
+
+# Weighted scoring for voice selection
+weighted_score = round(
+    (lexical_level * 0.3) +    # 30% lexical weight
+    (syntactic_level * 0.2) +  # 20% syntactic weight
+    (speed_level * 0.5),       # 50% speed weight (primary factor)
+    1
+)
+```
+
+**Rationale**: 
+- Speed level has the highest weight (50%) as it most directly impacts voice accent/style difficulty
+- Lexical level (30%) affects vocabulary complexity in voice selection
+- Syntactic level (20%) has lower impact on voice characteristics
+
+The weighted score is converted to a CEFR level using `get_cefr_level_from_score()` and mapped to appropriate voice accent/style combinations via `LEVEL_CHALLENGE_MAP`.
+
+**1.2 Script Generation**
+
+**Code Location**: `AudioService._generate_script()`
+
+An extensive prompt is used to generate a script that is tailored for the user using the two metrics lexical and syntactic:
+
+This prompt is a highly engineered, multi-component instruction designed to control AI output with precision. Its key components are:
+
+1. Role, Context, and Constraints
+The prompt begins by setting a clear role (You are a scriptwriter) and a specific task (Generate a script for an audio narration). It immediately establishes non-negotiable constraints and contextual variables:
+
+Length: A target word count ({TARGET_SCRIPT_WORDS}) corresponding to 1-2 minutes.
+
+Context: Dynamic inputs for {theme}, {mood}, and speaker {voice_detail}.
+
+User Profile: It receives two distinct target levels: {lexical_cefr_str} for vocabulary and {syntactic_cefr_str} for sentence structure.
+
+2. Master Generation Principles (Ground Truth)
+This is the core of the prompt. It commands the model to follow a specific, data-driven methodology rather than just its general knowledge.
+
+Principle 1: Lexical Difficulty ("Closest Profile Match")
+
+The model is forbidden from interpolating. It must strictly adhere to a "Ground Truth" table mapping CEFR levels to exact word-type percentages (e.g., a B1 script must contain 41.7% A1 words, 20.1% A2 words, etc.).
+
+This rule is explicitly tied to the user's {lexical_cefr_str} level.
+
+Principle 2: Syntactic Complexity ("ASL Target")
+
+The model is instructed to target a specific "Success Range" for Average Sentence Length (ASL).
+
+This rule is tied to the user's {syntactic_cefr_str} level.
+
+The prompt intelligently notes that for B2-C2 levels, this metric is less important than the lexical profile.
+
+Principle 3: Qualitative CEFR Descriptors
+
+The prompt recognizes that high-level proficiency (C1/C2) is not just quantitative.
+
+It must also incorporate qualitative features from a provided list. For example, if the user's level is C1, the model is forced to include idiomatic expressions and implied relationships, directly referencing the official CEFR descriptors.
+
+3. Lexical Calibration (Few-Shot Examples)
+To ensure the model's internal understanding of word difficulty aligns with the system's specific wordlist, the prompt provides extensive few-shot examples.
+
+Purpose: It explicitly states this is to calibrate your internal knowledge.
+
+Data: It provides long lists of "representative examples" for each level (e.g., A1: bicycle, pizza; C2: kinetically, colloquium). This grounds the model's generation in the system's specific vocabulary standard.
+
+4. Strict Output Formatting
+The prompt concludes with rigid formatting rules to ensure the output is machine-parsable and ready for use.
+
+Title: Must start with TITLE: [Your Title Here].
+
+Sentence-per-Line: The most critical rule: Every single sentence MUST be a new line. This allows the system to easily split the script for processing.
+
+Exclusion: It explicitly forbids any non-dialogue text like speaker names (Narrator:) or scene directions.
+
+## 2. Text-To-Speech
+
+**Code Location**: `AudioService._generate_audio_with_timestamps()`
+
+The TTS generation incorporates the **speed level** to control audio playback speed:
+
+```python
+# Handle legacy users and convert Decimal to float
+speed_level = float(user.speed_level) if user.speed_level is not None else 50.0
+
+# Calculate target speed multiplier
+target_speed = get_speed_from_level_score(speed_level)
+```
+
+**Speed Mapping**:
+The `get_speed_from_level_score()` function maps user speed levels to playback multipliers:
+
+- **A1 (0-25)**: 0.75x - 0.80x (slower speech)
+- **A2 (25-50)**: 0.80x - 0.90x 
+- **B1 (50-100)**: 0.90x - 1.00x (normal speech)
+- **B2 (100-150)**: 1.00x - 1.08x
+- **C1 (150-200)**: 1.08x - 1.12x
+- **C2 (200+)**: 1.12x - 1.13x (faster speech)
+
+**Auditory Difficulty Factors**:
+- Lower speed levels → slower, clearer speech for beginners
+- Higher speed levels → faster, more natural speech pace for advanced learners
+- Speed adjustment is applied during ElevenLabs TTS generation
+
+This three-level approach enables more precise content adaptation compared to the previous single CEFR level system, allowing for nuanced personalization based on distinct language learning competencies.
+
 ## 4.3 Analysis of Effectiveness 
 
 
