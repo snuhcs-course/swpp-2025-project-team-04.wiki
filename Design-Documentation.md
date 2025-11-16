@@ -136,9 +136,9 @@ Add selected word to vocabulary list | Vocabulary | POST | `/vocabs/{generated_c
 Get user’s vocabulary list | Vocabulary | GET | `/vocabs/me`
 Delete Vocabulary|Vocabulary|DELETE|`/vocab/me`
 |Get My Stats|Stats|GET|`/stats`|
-|Initial level|Level Management|POST|`/level-test`|
-|Initial level with out Test|Level Management|POST|`/manual-level`|
-|Update level|Level Management|POST|`/session-feedback`|
+|Initial level|Level System|POST|`/manual-level`|
+|Initial level with out Test|Level System|POST|`/level-test`|
+|Update level|Level System|POST|`/session-feedback`|
 
 
 
@@ -356,7 +356,7 @@ example
 **4. Level Management**
 
 **4-1) Initial Level Evaluation**
-- **Endpoint:** `POST /level-management/level-test`  
+- **Endpoint:** `POST /level-system/level-test`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
 - **Request Body:**
@@ -376,18 +376,13 @@ example
   - Up to **15 items** can be included.  
 
 - **Response Body (`200 OK`):**
-  ```json
-  {
-    "level": "A1|A2|B1|B2|C1|C2",
-    "level_description": "string",
-    "scores": {
-      "level_score": 0-100,
-      "llm_confidence": 0-100
-    },
-    "rationale": "string",
-    "updated_at": "ISO8601 datetime"
-  }
-  ```
+
+```json
+   {
+    "success" : "boolean"
+   }
+```
+
 - **Error Responses:**  
   - `INVALID_AUTH_HEADER`  
   - `AUTH_TOKEN_EXPIRED`  
@@ -399,36 +394,34 @@ example
 ---
 
 **4-2) Session Feedback Evaluation**
-- **Endpoint:** `POST /level-management/session-feedback`  
+- **Endpoint:** `POST /level-system/session-feedback`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
 - **Request Body:**
-  ```json
-  {
-    "tests": [
-      {
-        "script_id": "string | optional",
-        "generated_content_id": "string | optional",
-        "understanding": 0-100
-      }
-    ]
-  }
-  ```
+```json
+{
+  "generated_content_id": "int", 
+  "pause_cnt": "int",
+  "rewind_cnt": "int",
+  "vocab_lookup_cnt": "int",
+  "vocab_save_cnt": "int",
+  "understanding_difficulty": "int",
+  "speed_difficulty": "int"
+}
+```
+
   - Same validation rules as `/level-test`.  
   - If `generated_content_id` is provided but not found → **GENERATED_CONTENT_NOT_FOUND**.  
+
 - **Response Body (`200 OK`):**
-  ```json
-  {
-    "level": "A1|A2|B1|B2|C1|C2",
-    "level_description": "string",
-    "scores": {
-      "level_score": 0-100,
-      "llm_confidence": 0-100
-    },
-    "rationale": "string",
-    "updated_at": "ISO8601 datetime"
-  }
-  ```
+```json
+ {
+  "lexical_level_delta": "int",
+  "syntactic_level_delta": "int",
+  "speed_level_delta": "int"
+}
+```
+
 - **Error Responses:**  
   - `INVALID_AUTH_HEADER`  
   - `AUTH_TOKEN_EXPIRED`  
@@ -441,7 +434,7 @@ example
 ---
 
 **4-3) Manual Level Assignment**
-- **Endpoint:** `POST /level-management/manual-level`  
+- **Endpoint:** `POST /level-system/manual-level`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
 - **Request Body:**
@@ -451,13 +444,11 @@ example
   }
   ```
 - **Response Body (`200 OK`):**
-  ```json
-  {
-    "level": "A1|A2|B1|B2|C1|C2",
-    "level_description": "string",
-    "updated_at": "ISO8601 datetime"
-  }
-  ```
+```json
+   {
+    "success" : "boolean"
+   }
+```
 - **Error Responses:**  
   - `INVALID_AUTH_HEADER`  
   - `AUTH_TOKEN_EXPIRED`  
