@@ -1803,6 +1803,100 @@
 
 </details>
 
+<details>
+  <summary>🗓️ 2025-11-13</summary>
+
+  * **Junghoon Kim**
+    * ✅ Yesterday: gpu server serving
+    * 🏁 Today: fill TA meeting slides, prompt upgrade, add kaggle CEFR vocab list
+    * ‼️ Blockers: None
+
+  * **Sejun Park**
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * **Suhyeon Oh**
+    * ✅ Yesterday: level system code refactoring
+    * 🏁 Today: fill TA meeting slides
+    * ‼️ Blockers: None
+
+  * **Minwoo Choi**
+    * ✅ Yesterday: Work on documentation
+    * 🏁 Today: fix react-native-track-player issue
+    * ‼️ Blockers: None
+
+  * **Jaewoong Choi**
+    * ✅ Yesterday: None
+    * 🏁 Today: fill TA meeting slides
+    * ‼️ Blockers: None
+
+</details>
+
+<details>
+  <summary>🗓️ 2025-11-14</summary>
+
+  * **Junghoon Kim**
+    * ✅ Yesterday: fill TA meeting slides, prompt upgrade, add kaggle CEFR vocab list
+    * 🏁 Today: Meeting, level-system dev
+    * ‼️ Blockers: None
+
+  * **Sejun Park**
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * **Suhyeon Oh**
+    * ✅ Yesterday: fill TA meeting slides
+    * 🏁 Today: Meeting, level-system dev
+    * ‼️ Blockers: None
+
+  * **Minwoo Choi**
+    * ✅ Yesterday: fix react-native-track-player issue
+    * 🏁 Today: change init survey UI
+    * ‼️ Blockers: None
+
+  * **Jaewoong Choi**
+    * ✅ Yesterday: fill TA meeting slides
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+
+<details>
+  <summary>🗓️ 2025-11-15</summary>
+
+  * **Junghoon Kim**
+    * ✅ Yesterday: Meeting, level system dev
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+  * **Sejun Park**
+    * ✅ Yesterday: None
+    * 🏁 Today: Renewal STATS API
+    * ‼️ Blockers: None
+
+  * **Suhyeon Oh**
+    * ✅ Yesterday: Meeting, level-system dev
+    * 🏁 Today: Initial survey, level to speed, behavior log
+    * ‼️ Blockers: None
+
+  * **Minwoo Choi**
+    * ✅ Yesterday: notification bar (background) logic fix
+    * 🏁 Today: feedback page fix (new options)
+    * ‼️ Blockers: None
+
+  * **Jaewoong Choi**
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
+
+
+
+
 
 
 
