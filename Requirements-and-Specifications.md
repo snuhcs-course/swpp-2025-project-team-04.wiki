@@ -9,8 +9,8 @@ AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
 | :--- | :--- | :--- |
 | **V 1.0** | 2025-10-05 | Initial version |
 | **V 1.1** | 2025-10-18 | Iter.2 User Interface Requirements fix |
-| **V 1.2** | 2025-10-18 | Iter.3 User Interface Requirements fix |
-| **V 1.3** | 2025-10-18 | Iter.4 User Interface Requirements fix |
+| **V 1.2** | 2025-11-02 | Iter.3 User Interface Requirements fix |
+| **V 1.3** | 2025-11-16 | Iter.4 User Interface Requirements fix |
 ---
 
 # 2. Project Abstract
