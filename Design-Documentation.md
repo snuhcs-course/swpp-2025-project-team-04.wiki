@@ -113,12 +113,12 @@ Includes difficulty feedback and timestamps to analyze engagement and comprehens
 |Account Deletion|Auth|DELETE|`/auth/delete-account`|
 |Get my profile data|User|GET|`/user/me`|
 |Update my Profile |User|POST|`/user/me`|
-Get Initial Survey Audios|Survey|GET|`/api/v1/initial-survey/{level}/{number}`|
-Generate audio content (ElevenLabs) | Audio | POST | `/audio/generate`
-Search word meaning in sentence (tab click) | Vocabulary | GET | `/vocabs/{generated_content_id}/sentences/{index}?word={word}`
-Add selected word to vocabulary list | Vocabulary | POST | `/vocabs/{generated_content_id}/sentences/{index}`
-Get user’s vocabulary list | Vocabulary | GET | `/vocabs/me`
-Delete Vocabulary|Vocabulary|DELETE|`/vocab/me`
+|Get Initial Survey Audios|Survey|GET|`/api/v1/initial-survey/{level}/{number}`|
+|Generate audio content (ElevenLabs)|Audio|POST|`/audio/generate`|
+|Search word meaning in sentence (tab click)|Vocabulary|GET|`/vocabs/{generated_content_id}/sentences/{index}?word={word}`|
+|Add selected word to vocabulary list|Vocabulary|POST|`/vocabs/{generated_content_id}/sentences/{index}`|
+|Get user's vocabulary list|Vocabulary|GET|`/vocabs/me`|
+|Delete Vocabulary|Vocabulary|DELETE|`/vocab/me`|
 |Get My Stats|Stats|GET|`/stats`|
 |Initial level|Level System|POST|`/manual-level`|
 |Initial level with out Test|Level System|POST|`/level-test`|
@@ -145,11 +145,20 @@ example
 | 401         | INVALID_TOKEN_TYPE      | Invalid token type                                                                   |
 | 401         | INVALID_AUTH_HEADER     | Invalid authorization header                                                         |
 | 404         | USER_NOT_FOUND          | The requested user does not exist.                                                   |
+| 404         | GENERATED_CONTENT_NOT_FOUND | The requested generated content does not exist.                                   |
+| 404         | LEVEL_TEST_SCRIPT_NOT_FOUND | The requested level test script does not exist.                                   |
+| 404         | SENTENCE_INDEX_OUT_OF_RANGE | The sentence index is out of range.                                               |
+| 404         | WORD_NOT_FOUND_IN_SENTENCE | The word was not found in the sentence.                                            |
+| 404         | NO_VOCAB_ENTRIES_FOUND  | No vocabulary entries found for user.                                                |
 | 422         | INVALID_USERNAME_FORMAT | Username must be 6~16 characters long and contain only letters and numbers           |
 | 422         | INVALID_PASSWORD_FORMAT | Password must be 8~32 characters long and include at least one letter and one number |
+| 422         | WORD_ALREADY_EXISTS     | Word already exists in vocabulary list.                                              |
 | 500         | ACCOUNT_DELETION_FAILED | Server failed to delete account                                                      |
-| 503         | SCRIPT_GENERATION_FAILED | Failed to generate script from external API.                                        |
-| 503         | TTS_GENERATION_FAILED | Failed to generate audio from external API.                                            |
+| 500         | VOCAB_SAVE_FAILED       | Failed to save vocabulary entry                                                      |
+| 500         | DATABASE_CONNECTION_ERROR | Database connection error occurred                                                  |
+| 503         | SCRIPT_GENERATION_FAILED | Failed to generate script from external API.                                        |
+| 503         | TTS_GENERATION_FAILED | Failed to generate audio from external API.                                            |
+| 503         | OPEN_AI_API_ERROR       | OpenAI API error occurred                                                            |
 
 
 
@@ -157,7 +166,7 @@ example
 
 **1. Auth**
 
-**1-1) Sign up**
+**1-1) Sign up**
 
 - Endpoint: **`/auth/signup`**
 - Type : `POST`
@@ -263,7 +272,7 @@ example
 
 **2. User**
 
-**2-1) Get My Profile**
+**2-1) Get My Profile**
 
 - Endpoint: **`/user/me`**
 - Type : `GET`
@@ -280,7 +289,10 @@ example
     {
         "id": 0,
         "username": "string",
-        "nickname": "string"
+        "nickname": "string",
+        "lexical_level": "float | null",
+        "syntactic_level": "float | null",
+        "speed_level": "float | null"
     }
     ```
 
@@ -303,11 +315,11 @@ example
 ```json
   {
       "theme": "string",
-      "mood": "string",
+      "mood": "string"
   }
 ```
-    
-- Response body  (`200 OK`)
+    
+- Response body  (`200 OK`)
 
 
 ```json
@@ -326,21 +338,19 @@ example
 
 ```
 
-
-
 - Error responses
-    - `INVALID_AUTH_HEADER`
-    - `AUTH_TOKEN_EXPIRED`
-    - `INVALID_TOKEN`
-    - `INVALID_TOKEN_TYPE`
-    - `USER_NOT_FOUND`
-    - `SCRIPT_GENERATION_FAILED`
-    - `TTS_GENERATION_FAILED`
+    - `INVALID_AUTH_HEADER`
+    - `AUTH_TOKEN_EXPIRED`
+    - `INVALID_TOKEN`
+    - `INVALID_TOKEN_TYPE`
+    - `USER_NOT_FOUND`
+    - `SCRIPT_GENERATION_FAILED`
+    - `TTS_GENERATION_FAILED`
 
 **4. Level Management**
 
 **4-1) Initial Level Evaluation**
-- **Endpoint:** `POST /level-system/level-test`  
+- **Endpoint:** `/level-test`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
 - **Request Body:**
@@ -350,7 +360,7 @@ example
       {
         "script_id": "string | optional",
         "generated_content_id": "string | optional",
-        "understanding": 0-100
+        "understanding": "0-100"
       }
     ]
   }
@@ -362,9 +372,12 @@ example
 - **Response Body (`200 OK`):**
 
 ```json
-   {
-    "success" : "boolean"
-   }
+{
+    "success": "boolean",
+    "lexical_level": "float",
+    "syntactic_level": "float",
+    "speed_level": "float"
+}
 ```
 
 - **Error Responses:**  
@@ -378,7 +391,7 @@ example
 ---
 
 **4-2) Session Feedback Evaluation**
-- **Endpoint:** `POST /level-system/session-feedback`  
+- **Endpoint:** `/session-feedback`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
 - **Request Body:**
@@ -399,10 +412,10 @@ example
 
 - **Response Body (`200 OK`):**
 ```json
- {
-  "lexical_level_delta": "int",
-  "syntactic_level_delta": "int",
-  "speed_level_delta": "int"
+{
+  "lexical_level_delta": "float",
+  "syntactic_level_delta": "float",
+  "speed_level_delta": "float"
 }
 ```
 
@@ -418,7 +431,7 @@ example
 ---
 
 **4-3) Manual Level Assignment**
-- **Endpoint:** `POST /level-system/manual-level`  
+- **Endpoint:** `/manual-level`  
 - **Type:** `POST`  
 - **Request Header:** `Authorization: Bearer {token}`  
 - **Request Body:**
@@ -429,9 +442,12 @@ example
   ```
 - **Response Body (`200 OK`):**
 ```json
-   {
-    "success" : "boolean"
-   }
+{
+    "success": "boolean",
+    "lexical_level": "float",
+    "syntactic_level": "float",
+    "speed_level": "float"
+}
 ```
 - **Error Responses:**  
   - `INVALID_AUTH_HEADER`  
@@ -449,13 +465,13 @@ example
 
 - Endpoint: **`/vocabs/{generated_content_id}/sentences/{index}?word={word}`**
 - Type : `GET`
-- Request header : `Authorization: bearer {token}` 
-- Response body  (`200 OK`)
+- Request header : `Authorization: bearer {token}` 
+- Response body  (`200 OK`)
 
 ```json
  {
     "word": "string",
-    "part of speech": "string",
+    "part_of_speech": "string",
     "meaning": "string"
 }
 ```
@@ -483,7 +499,7 @@ example
 }
 ```
 
-  
+  
 - Response (`201 OK`)
 
 
@@ -504,7 +520,7 @@ example
 - Endpoint: **`/vocabs/me`**
 - Type : `GET`
 - Request header : `Authorization: bearer {token}`
-- Response body  (`200 OK`)
+- Response body  (`200 OK`)
 
 ```json
 [
@@ -531,7 +547,7 @@ example
 **6. Stats**
 
 **6-1) User Statistics**
-- **Endpoint:** `GET /stats`  
+- **Endpoint:** `/stats`  
 - **Type:** `GET`  
 - **Request Header:** `Authorization: Bearer {token}`  
 - **Request Body:** *None*  
@@ -542,14 +558,14 @@ example
       "consecutive_days": 3,
       "weekly_total_minutes": 135,
       "daily_minutes": [
-        {"date": "2024-05-01", "minutes": 0},
-        … 7일 치 …
+        {"date": "2024-05-01", "minutes": 0}
       ]
     },
     "current_level": {
       "lexical": {"cefr_level": "B1", "score": 80.0},
       "syntactic": {"cefr_level": "A2", "score": 35.0},
       "auditory": {"cefr_level": "A1", "score": 10.0},
+      "overall_cefr_level": {"cefr_level": "A2", "score": 41.7}
       "updated_at": "2024-05-02T00:00:00+00:00"
     },
     "total_time_spent_minutes": 600,
