@@ -578,7 +578,24 @@ example
 
 
 ## 4.1 Motivation and Requirements
+### 4.1.1 What is the Level Management System?
+The Level Management System is a framework designed to continuously evaluate and update a user’s English listening ability. This system forms the foundation of our personalized content pipeline. Only by understanding the user’s current proficiency, we can generate audio content that matches their level. Because our target users are casual learners who prefer light, low-effort daily listening experiences, maintaining an accurate proficiency level is essential for providing content that feels neither too easy nor too difficult.
 
+### 4.1.2 Naïve Approach and Its Limitations
+In the initial version of the system, we delegated level evaluation entirely to an LLM. After each piece of content, the user provided an understanding score from 0 to 100, and we passed this information to the LLM to determine their updated CEFR-based level. However, this approach revealed several limitations. First, the LLM’s decision-making lacked transparency and consistency. Given limited context, the model often produced non-deterministic results, making it difficult to validate or explain why the level was updated in a particular way.
+  Second, using a single CEFR score obscured the multi-dimensional nature of listening difficulty. Vocabulary complexity, sentence structure, and speech rate all influence comprehension, but collapsing these factors into a single number removed essential information. As a result, cases with very different underlying challenges were treated as equivalent. These issues motivated us to design a more linguistically grounded, heuristic-based algorithm
+
+## 4.1.3 Requirements for the Level Management System
+To accommodate casual learners, the system must minimize forced interactions. Requiring quizzes or comprehension tests would introduce friction and reduce usability. Therefore, level updates should rely primarily on naturally occurring signals during content consumption.
+At the same time, personalization must be precise enough for learners to feel that the content matches their actual ability. This requires the system to treat different sources of difficulty independently rather than relying on a single aggregated score.
+
+## 4.1.4 Our Solution: Implicit User Modeling with Linguistic Heuristics
+  To address these challenges, we turned to principles from Human–Computer Interaction, particularly the concept of user modeling. User modeling refers to the process of building an internal representation of a user’s knowledge, preferences, goals, and abilities so that the system can adapt to them.
+  HCI literature distinguishes two approaches: explicit modeling, where users directly provide information through tests or surveys, and implicit modeling, where the system infers user characteristics from natural interactions. Because explicit assessments would burden casual learners, we adopt an implicit approach.
+  In our system, behaviors such as pause and rewind usage, dictionary lookups, adding words to a personal vocabulary list, and optional feedback on comprehension or speech-rate difficulty function as implicit indicators of how challenging the content was. These natural interactions provide continuous, lightweight information about user difficulty without requiring any disruptive actions.
+  By interpreting these signals, the system maintains three distinct dimensions of listening difficulty—lexical, syntactic, and auditory. Managing these dimensions separately allows the system to understand why a user struggled with specific content and to deliver more accurate personalized audio in the future.
+
+ 
 ## 4.2 Explanation
 ### 4.2.1 Three Key Indicators for Level Management
 
@@ -645,7 +662,7 @@ Using pytest’s built-in coverage tools, we measure coverage at both the file a
 
 ---
 
-## 4.2 Acceptance Testing
+## 5.2 Acceptance Testing
 
 Acceptance testing will verify core user stories:
 
