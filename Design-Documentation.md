@@ -740,3 +740,11 @@ Both **manual** and **automated** end-to-end tests will ensure the app meets use
 [2] Arase, Y., Uchida, S., & Kajiwara, T. (2022). *CEFR-Based Sentence Difficulty Annotation and Assessment*.
 
 [3] Hidayati, Y., & Suharyadi, S. (2023). *The Speech Rate and Vocabulary Profile of TED-Ed Videos as Extensive Listening Materials for EFL Learners*. LLT Journal, 26(2), 483-495.
+
+
+[4] Merkt, M., Weigand, S., Heier, A., & Schwan, S. (2022). Pushing the button: Why do learners pause online videos? Computers in Human Behavior, 128, 107–148.
+
+[5] Ozcelik, E. (2021). Clickstream Data Analysis in Listening Comprehension Tasks: Pause, Rewind, and Fast-forward Behaviors of Language Learners. Journal of Educational Technology & Society, 24(3), 15–30.
+
+[6] Fischer, G. (2001). User Modeling in Human–Computer Interaction. User Modeling and User-Adapted Interaction, 11(1), 65–86.
+
