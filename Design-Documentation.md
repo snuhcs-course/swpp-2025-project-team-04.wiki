@@ -555,28 +555,31 @@ example
   ```json
   {
     "streak": {
-      "daily_minutes": [0, 0, 0, 0, 0, 0, 0],
-      "weekly_total_minutes": 0,
-      "consecutive_days": 0
+      "consecutive_days": 3,
+      "weekly_total_minutes": 135,
+      "daily_minutes": [
+        {"date": "2024-05-01", "minutes": 0},
+        … 7일 치 …
+      ]
     },
     "current_level": {
-      "level": "A1|A2|B1|B2|C1|C2",
-      "level_score": 0-100,
-      "llm_confidence": 0-100,
-      "updated_at": "ISO8601 datetime"
+      "lexical": {"cefr_level": "B1", "score": 80.0},
+      "syntactic": {"cefr_level": "A2", "score": 35.0},
+      "auditory": {"cefr_level": "A1", "score": 10.0},
+      "updated_at": "2024-05-02T00:00:00+00:00"
     },
-    "total_time_spent_minutes": 0,
+    "total_time_spent_minutes": 600,
     "achievements": [
       {
-        "code": "STRING",
-        "name": "string",
-        "description": "string",
-        "category": "milestone|streak|skill|etc",
+        "code": "FIRST_SESSION",
+        "name": "첫 학습 달성",
+        "description": "첫 학습 세션을 완료했습니다.",
+        "category": "milestone",
         "achieved": true,
-        "achieved_at": "ISO8601 datetime | null"
+        "achieved_at": "2024-05-02T00:00:00+00:00"
       }
     ]
-  }
+   }
   ```
 - **Error Responses:**  
   - `INVALID_AUTH_HEADER`  
