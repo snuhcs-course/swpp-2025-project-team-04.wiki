@@ -597,7 +597,57 @@ At the same time, personalization must be precise enough for learners to feel th
 
  
 ## 4.2 Explanation
-### 4.2.1 Three Key Indicators for Level Management
+### 4.2.1 How LingoFit Measures Listening Difficulty
+**The "Why": Our Guiding Philosophy**
+
+The CEFR standards are highly trustworthy for describing a user's language ability, but they lack the **concrete, quantitative measurements** needed for a dynamic and reliable system (especially when working with AI). To accurately assess and adapt to a user's level, LingoFit required absolute and powerful metrics.
+
+We found that the **DLI-FLC (Defense Language Institute Foreign Language Center)** focuses its studies on this exact matter. In their "Guide to Measuring Listening," they highlight several critical factors for measuring listening difficulty **[1]**.
+
+While we could not implement all factors due to time limitations, we selected the three most impactful metrics as our core:
+
+1. **Lexical Difficulty**
+    1. This refers to the **challenge of the vocabulary** used in a text or speech. High lexical difficulty means the words are rare, specialized, or very diverse (a wide range of different words), making it harder for a reader or listener to understand.
+2. **Syntactic Complexity**
+    1. This describes the **complexity of the sentence structures**. High syntactic complexity involves long, intricate sentences with multiple clauses (e.g., "The man, who was tired from a long day, decided to skip the event, which he later regretted"). Simple sentences (e.g., "The tired man skipped the event.") have low syntactic complexity.
+3. **Auditory Difficulty**
+    1. This is the challenge a person faces in **understanding and processing sounds, especially spoken language**. It's not about hearing loss but about how the brain interprets sounds. This can include difficulty understanding speech in noisy environments, following multi-step verbal instructions, or telling the difference between similar-sounding words.
+
+LingoFit evaluates a user's English level across these three independent axes and uses them with different weights to generate perfectly tailored audio content.
+
+**2. The "What": Defining Our Three Metrics**
+
+Here are is how LingoFit measures each metric:
+
+- **Lexical Difficulty:** We measure this by mapping every word in a script to its CEFR level and then calculating the **statistical distribution of all CEFR levels** (e.g., 54% A1, 18% A2, 10% B1) within that script.
+- **Syntactic Complexity:** We measure this by calculating the **Average Sentence Length (ASL)** of the script.
+- **Auditory Difficulty:** We measure this by calculating the narrator's **speech rate in Words Per Minute (WPM)**.
+
+**3. The "How": Our Application & Ground Truth**
+
+We quantify each metric using the following logic, which is based on established academic research rather than simple intuition.
+
+1. Lexical & Syntactic Logic
+
+For our "ground truth," we adopted the findings of a large-scale study that analyzed over 17,000 sentences to find the average **CEFR word distribution** and **ASL** for each CEFR level **[2]**.
+<img width="334" height="230" alt="Screenshot 2025-11-16 at 8 41 06 PM" src="https://github.com/user-attachments/assets/b3253727-f436-4da8-86e8-067c56fb2432" />
+
+When LingoFit generates a script, it aims to match these data-driven profiles.
+
+2. Auditory Logic
+
+For our "ground truth," we referenced research on the speech rate of authentic materials. This research identified the **natural English speech rate (120-180 WPM)** and the **average rate of TED Talks (147.4 WPM)** as key benchmarks **[3]**.
+
+LingoFit uses a "success range" based on these findings to generate audio at a speed that is appropriate for the user's level.
+
+| Level | WPM |
+|---|---|
+| A1 | 110-130 (0.7) |
+| A2 | 120-140 (0.85) |
+| B1 | 130-150 (1.0) |
+| B2 | 150-175 (1.1) |
+| C1 | 175-190 (1.2) |
+| C2 | 180+ (1.2) |
 
 ### 4.2.2 Level Update Logic
 
@@ -673,3 +723,10 @@ Acceptance testing will verify core user stories:
 5. Learning progress dashboard  
 
 Both **manual** and **automated** end-to-end tests will ensure the app meets user expectations.
+
+# 6. References
+[1] Defense Language Institute Foreign Language Center (DLI-FLC). (n.d.). *DLI-FLC Guide to Measuring Listening*. Retrieved from https://www.govtilr.org/Publications/DLI-FLC%20Guide%20to%20Measuring%20Listening.pdf
+
+[2] Arase, Y., Uchida, S., & Kajiwara, T. (2022). *CEFR-Based Sentence Difficulty Annotation and Assessment*.
+
+[3] Hidayati, Y., & Suharyadi, S. (2023). *The Speech Rate and Vocabulary Profile of TED-Ed Videos as Extensive Listening Materials for EFL Learners*. LLT Journal, 26(2), 483-495.
