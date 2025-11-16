@@ -598,7 +598,7 @@ At the same time, personalization must be precise enough for learners to feel th
  
 ## 4.2 Explanation
 ### 4.2.1 How LingoFit Measures Listening Difficulty
-**The "Why": Our Guiding Philosophy**
+**1. The "Why": Our Guiding Philosophy**
 
 The CEFR standards are highly trustworthy for describing a user's language ability, but they lack the **concrete, quantitative measurements** needed for a dynamic and reliable system (especially when working with AI). To accurately assess and adapt to a user's level, LingoFit required absolute and powerful metrics.
 
@@ -630,6 +630,7 @@ We quantify each metric using the following logic, which is based on established
 1. Lexical & Syntactic Logic
 
 For our "ground truth," we adopted the findings of a large-scale study that analyzed over 17,000 sentences to find the average **CEFR word distribution** and **ASL** for each CEFR level **[2]**.
+
 <img width="334" height="230" alt="Screenshot 2025-11-16 at 8 41 06 PM" src="https://github.com/user-attachments/assets/b3253727-f436-4da8-86e8-067c56fb2432" />
 
 When LingoFit generates a script, it aims to match these data-driven profiles.
