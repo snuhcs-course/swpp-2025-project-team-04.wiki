@@ -1894,10 +1894,35 @@
 
 </details>
 
+<details>
+  <summary>🗓️ 2025-11-16</summary>
 
+  * **Junghoon Kim**
+    * ✅ Yesterday: none
+    * 🏁 Today: meeting, audio generation pipeline update, front stats page, write wiki
+    * ‼️ Blockers: None
 
+  * **Sejun Park**
+    * ✅ Yesterday: None
+    * 🏁 Today: test-coverage PR, wiki update
+    * ‼️ Blockers: None
 
+  * **Suhyeon Oh**
+    * ✅ Yesterday: Initial survey, level to speed, behavior log
+    * 🏁 Today: level management test
+    * ‼️ Blockers: None
 
+  * **Minwoo Choi**
+    * ✅ Yesterday: feedback page
+    * 🏁 Today: feedback page, init survey backend integration
+    * ‼️ Blockers: None
+
+  * **Jaewoong Choi**
+    * ✅ Yesterday: None
+    * 🏁 Today: None
+    * ‼️ Blockers: None
+
+</details>
 
 
 
