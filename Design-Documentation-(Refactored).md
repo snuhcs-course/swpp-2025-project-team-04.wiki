@@ -192,6 +192,6 @@ Acceptance testing validates the core user stories:
 4. Daily episode suggestions.
 5. Learning progress dashboard.
 
-## 7. Technical Retrospective (Failure Report)
+## 7. Failure Report
 
 *(Place Holder. 조교님 instruction: 기술적으로 노력한 게 많은데 못 쓰게 된 팀들은 Failure report를 따로 작성해서, 직접 구현한 파이프라인이 뭐가 잘됐고 실제 적용한 기술과 뭐가 다른지를 자세히 써주시면 좋습니다.)*
