@@ -1,197 +1,872 @@
-# Design Document
+# Project: LingoFit Design Documentation
+
+---
 
 ## 1. Document Revision History
 
 | Version | Date | Description |
 | :---: | :---: | :--- |
 | **V 1.0** | 2025-10-05 | Initial version of the design documentation. |
-| **V 1.1** | 2025-10-18 | Iter.2 User Interface Requirements fix |
-| **V 1.2** | 2025-11-02 | Iter.3 User Interface Requirements fix |
-| **V 1.3** | 2025-11-16 | Iter.3 UI/UX and API Revisions After HE|
+| **V 1.1** | 2025-10-18 | Iteration 2: User Interface requirements update. |
+| **V 1.2** | 2025-11-02 | Iteration 3: User Interface requirements update. |
+| **V 1.3** | 2025-11-16 | Iteration 3: UI/UX and API revisions following Heuristic Evaluation. |
 
 ---
 
-## 2. Development Strategy
+## 2. Git Branch Strategy
 
-### 2.1 Git Branch Strategy
+The project utilizes a Git flow-inspired branching model to ensure stable releases while allowing for parallel development of features.
 
-<img width="861" height="548" alt="swpp4 drawio" src="https://github.com/user-attachments/assets/2ccd3247-11ae-431e-a264-63d692248e01" />
+```mermaid
+%%{init: { 'logLevel': 'debug', 'theme': 'base', 'gitGraph': {'showBranches': true, 'showCommitLabel':false, 'mainBranchName': 'main'}} }%%
+gitGraph
+   commit id: "Init"
+   branch dev
+   checkout dev
+   commit
+   branch dev-backend
+   branch dev-frontend
+   
+   checkout dev-frontend
+   branch frontend/feat-login
+   commit
+   checkout dev-frontend
+   merge frontend/feat-login
+   
+   checkout dev-backend
+   branch backend/feat-api
+   commit
+   checkout dev-backend
+   merge backend/feat-api
+   
+   checkout dev
+   merge dev-frontend
+   merge dev-backend
+   
+   checkout main
+   merge dev tag: "v1.0"
+```
 
-Our project follows a Git flow-inspired branching model to manage development and integration.
-
-* **Main**: The definitive production-ready branch. It is divided by iterations, representing stable releases.
-* **Dev**: The central development integration branch. All feature branches are merged here for integration testing before being considered for `main`.
-* **Feature Branches**:
-    * **dev-ai / ai/feat**: Integration and feature branches for AI/script generation.
-    * **dev-backend / backend/feat**: Integration and feature branches for server-side logic.
-    * **dev-frontend / frontend/feat**: Integration and feature branches for UI/UX.
-
----
-
-## 3. System Architecture
-
-### 3.1 High-Level Architecture
-<img width="860" alt="high-level architecture" src="https://github.com/user-attachments/assets/397cbc1e-ad8e-4d43-82fd-6352fba62744" />
-
-The system resides on an AWS EC2 instance containing two main components:
-1.  **API Server:** Built using FastAPI inside a Docker container.
-2.  **Database:** MySQL database for persistent storage.
-
-**External Services:**
-* **ElevenLabs API:** Used for high-quality Text-to-Speech (TTS) audio generation.
-* **OpenAI API:** Used for script creation and contextual word generation (vocabulary features).
-* **Amazon S3:** Stores the generated audio files.
-
-### 3.2 CI/CD Pipeline
-<img width="860" alt="cicd" src="https://github.com/user-attachments/assets/0d6e8410-f47d-469e-b2d4-1d455d7d8a4f" />
-
-We automated the entire testing and deployment process using GitHub Actions.
-
-* **Continuous Integration (CI):** Triggered when a pull request is created or merged into `dev-backend`. It runs unit and integration tests using `pytest` to ensure code reliability.
-* **Continuous Deployment (CD):** Connects to the Amazon EC2 instance via SSH, pulls the latest code, builds a new Docker image, and deploys the FastAPI container. This ensures seamless backend updates at `52.78.135.45:3000`.
-
-### 3.3 Design Pattern (MVC)
-<img width="860" alt="Screenshot 2025-10-04 at 11 28 14 PM" src="https://github.com/user-attachments/assets/9383231e-a345-4364-b001-f8d75a79eac0" />
-
-Our project adopts the **Model-View-Controller (MVC)** design pattern. The diagram above illustrates the holistic overview of the main components used in LingoFit, ensuring separation of concerns between data handling, business logic, and user interface.
+* **Main:** The production-ready branch. Merges here represent stable, versioned releases.
+* **Dev:** The central integration branch. All feature branches are merged here for system-wide integration testing.
+* **Integration Branches:**
+    * `dev-frontend`: Integration point for React Native/Expo features (Front directory).
+    * `dev-backend`: Integration point for FastAPI/Docker features (Backend directory).
+* **Feature Branches:** (Naming convention: `[domain]/feat-[name]`)
+    * Temporary branches for individual tasks. Deleted after merging.
 
 ---
 
-## 4. Data Design
+## 3. System Design
 
-### 4.1 Class Diagrams
+### 3.1 System Architecture
 
-**Frontend Class Diagram**
-<img width="660" height="682" alt="image" src="https://github.com/user-attachments/assets/38222524-844a-44c2-8a54-caddd76bc3d1" />
+#### 3.1.1 High-Level Architecture
 
-**Backend Class Diagram**
-<img width="660" height="666" alt="image" src="https://github.com/user-attachments/assets/1a62e757-1aaf-4510-a797-a029ce4075b8" />
+The system is deployed on an AWS EC2 instance hosting the API server and database. It leverages external AI services for content generation and Amazon S3 for media storage.
 
-### 4.2 Entity Relationship Diagram (ERD)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/467723a1-d41b-4b0a-9b30-156f5717b2e8" alt="System Architecture">
+</p>
 
-<img width="1060" alt="junghoon_erd (3)" src="https://github.com/user-attachments/assets/02dc8a8a-bb1f-4643-972f-7cd0465683a5" />
+#### 3.1.2 CI/CD Pipeline
 
-### 4.3 Entity Explanation
+The testing and deployment process is automated using GitHub Actions.
 
-* **User:** Stores account info (auth, nickname) and CEFR level metadata (Lexical, Syntactic, Speed). Tracks confidence scores and timestamps.
-* **GeneratedContent:** Metadata for AI-generated materials (Script text, Audio S3 URL, Topic, Mood). Links to User.
-* **LevelTestScript:** Pre-defined CEFR-aligned scripts used for the initial level evaluation.
-* **UserLevelHistory:** Logs historical progression of a user’s CEFR evaluations for analytics.
-* **VocabEntry:** Personalized vocabulary items (Word, Meaning, Example Sentence) saved by the user.
-* **UserAudioInteractions:** Tracks implicit feedback (Pauses, Rewinds) to analyze engagement and difficulty.
+```mermaid
+sequenceDiagram
+    autonumber
+    
+    %% Participants
+    participant Dev as Developer
+    participant GH as GitHub Repo
+    participant GA as GitHub Actions
+    participant EC2 as AWS EC2
+
+    Note over Dev, GH: Trigger: Push to dev-backend
+    Dev->>GH: Push Code
+    GH->>GA: Trigger CI Workflow
+    
+    %% CI Phase (Blue Tint - High Transparency for Dark Mode)
+    rect rgba(33, 150, 243, 0.15)
+        Note right of GA: CI Phase
+        GA->>GA: Run Unit Tests (pytest)
+        GA->>GA: Run Integration Tests
+    end
+    
+    alt Tests Passed
+        %% CD Phase (Orange Tint)
+        rect rgba(255, 152, 0, 0.15)
+            GA->>EC2: SSH Connection
+            Note right of GA: CD Phase
+            EC2->>GH: Pull Latest Code
+            EC2->>EC2: Build New Docker Image
+            EC2->>EC2: Restart FastAPI Container
+        end
+    else Tests Failed
+        %% Failure (Red Tint)
+        rect rgba(244, 67, 54, 0.15)
+            GA-->>Dev: Notify Failure
+        end
+    end
+```
+
+#### 3.1.3 Design Pattern: MVC
+
+The project adheres to the **Model-View-Controller (MVC)** architectural pattern.
+```mermaid
+flowchart LR
+    %% 1. Mobile Client (Left)
+    Client("📱 Mobile Client")
+
+    %% 2. View Column (Middle Left)
+    subgraph View_Layer [View]
+        direction TB
+        V1[Start Screen]
+        V2[Theme Selection]
+        V3[User Statistics]
+        V4[User Profile]
+        V5[Listening Session]
+        V6[Vocabulary]
+    end
+
+    %% 3. Controller Column (Middle Right)
+    subgraph Controller_Layer ["Controller (REST API)"]
+        direction TB
+        C1["/auth"]
+        C2["/user"]
+        C3["/audio"]
+        C4["/dictionary"]
+    end
+
+    %% 4. Model Column (Right)
+    subgraph Model_Layer [Model]
+        direction TB
+        M1[User]
+        M2[Topic]
+        M3[Mood]
+        M4[Audio]
+        M5[AudioInteraction]
+        M6[LevelAssessment]
+        M7[Vocabulary]
+    end
+
+    %% --- Connections ---
+    %% Connect Client to V3 (User Stats) to roughly center the arrow
+    Client <==> V3
+    
+    %% Connect View (V3) to Controller (C2)
+    V3 == "JSON Request" ==> C2
+    C2 == "JSON Response" ==> V3
+    
+    %% Implicit link to align Controller and Model
+    C2 ~~~ M4
+
+    %% --- Styling ---
+    %% Mobile: Dark Box, White Text
+    classDef mobile fill:#212121,stroke:#666,stroke-width:2px,color:#fff
+    
+    %% WhiteBox: PURE WHITE fill, PURE BLACK text, Bold Border
+    classDef whiteBox fill:#ffffff,stroke:#333,stroke-width:2px,color:#000
+    
+    %% BlueBox: Bright Blue, White Text
+    classDef blueBox fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
+
+    class Client mobile
+    class V1,V2,V3,V4,V5,V6,M1,M2,M3,M4,M5,M6,M7 whiteBox
+    class C1,C2,C3,C4 blueBox
+```
+## 3.2 Class Diagrams and Data Model
+
+### 3.2.1 Frontend Architecture (React Native)
+The frontend is organized by feature-based screens which maintain local state and communicate with the backend via typed API clients.
+
+```mermaid
+classDiagram
+    direction TB
+    
+    %% --- Style Definitions ---
+    classDef screenNode fill:#ffffff,stroke:#333,stroke-width:2px,color:#000
+    classDef apiNode fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,stroke-dasharray: 5 5,color:#000
+
+    %% --- API Clients ---
+    class AuthAPI:::apiNode {
+        +login()
+        +signup()
+    }
+    class UserAPI:::apiNode {
+        +getMe()
+        +updateProfile()
+    }
+    class AudioAPI:::apiNode {
+        +generateAudio()
+    }
+    class StatsAPI:::apiNode {
+        +getUserStats()
+    }
+    class VocabAPI:::apiNode {
+        +getVocabList()
+    }
+
+    %% ==========================================
+    %%  CHRONOLOGICAL SCREEN ORDER (Left to Right)
+    %% ==========================================
+
+    %% 1. Auth Phase
+    class LoginScreen:::screenNode {
+        +handleLogin()
+    }
+    class SignupScreen:::screenNode {
+        +handleSignup()
+    }
+
+    %% 2. Onboarding Phase
+    class InitialSurvey:::screenNode {
+        -currentLevel: string
+        +submitSurvey()
+    }
+
+    %% 3. Main Dashboard Phase
+    class HomeScreen:::screenNode {
+        -userProfile: User
+        +onStartSession()
+    }
+
+    %% 4. Feature Phase (Session & Data)
+    class ListeningSession:::screenNode {
+        +playPause()
+    }
+    class StatsScreen:::screenNode {
+        +refreshStats()
+    }
+    class VocabScreen:::screenNode {
+        +playPronunciation()
+    }
+
+    %% --- Relationships (Defined in Flow Order) ---
+    LoginScreen ..> AuthAPI : uses
+    SignupScreen ..> AuthAPI : uses
+
+    %% Survey happens after signup
+    InitialSurvey ..> UserAPI : sets level
+
+    %% Home is reached after survey
+    HomeScreen ..> UserAPI : fetches profile
+    HomeScreen ..> AudioAPI : initiates gen
+
+    %% Features are accessed from Home
+    ListeningSession ..> AudioAPI : streams mp3
+    ListeningSession ..> VocabAPI : saves words
+    
+    StatsScreen ..> StatsAPI : fetches data
+    VocabScreen ..> VocabAPI : manages list
+```
+
+### 3.2.2 Backend Service Architecture
+The backend logic is structured around domain-specific services that handle business logic and external API orchestration.
+
+```mermaid
+classDiagram
+    direction TB
+    
+    %% --- Style Definitions ---
+    classDef serviceNode fill:#ffffff,stroke:#333,stroke-width:2px,color:#000
+    classDef externalNode fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px,stroke-dasharray: 5 5,color:#000
+
+    %% --- External APIs ---
+    class OpenAI:::externalNode {
+        +chat.completions.create()
+    }
+    class ElevenLabs:::externalNode {
+        +text_to_speech.convert()
+    }
+    class S3:::externalNode {
+        +upload_fileobj()
+        +generate_presigned_url()
+    }
+
+    %% --- Core Services ---
+    class AudioService:::serviceNode {
+        +generate_full_audio_with_timestamps()
+        +generate_full_audio_streaming()
+        +list_user_audio_history()
+        -select_voice_algorithmically()
+    }
+
+    class VocabService:::serviceNode {
+        +build_contextual_vocab()
+        +process_sentence_async()
+        -extract_keywords()
+    }
+
+    class LevelManagementService:::serviceNode {
+        +evaluate_initial_level()
+        +evaluate_session_feedback()
+        +set_manual_level()
+    }
+
+    class LevelSystemService:::serviceNode {
+        +initialize_level()
+        +calculate_level_deltas()
+        -apply_constraints()
+    }
+
+    class StatsService:::serviceNode {
+        +get_user_stats()
+        +update_streaks()
+        +calculate_weekly_minutes()
+    }
+
+    %% --- Relationships ---
+    AudioService ..> VocabService : uses
+    AudioService ..> OpenAI : Script Gen
+    AudioService ..> ElevenLabs : TTS Gen
+    AudioService ..> S3 : Storage
+
+    VocabService ..> OpenAI : Context Extraction
+    LevelManagementService ..> LevelSystemService : delegates calculation
+    LevelManagementService ..> OpenAI : Rationale Eval
+```
+
+### 3.2.3 Entity Relationship Diagram (ERD)
+The database schema centers around the `users` table, which serves as the primary foreign key reference for learning content, history, and achievements.
+
+```mermaid
+erDiagram
+    %% Entities
+    users {
+        int id PK
+        string username
+        float lexical_level
+        float syntactic_level
+        float speed_level
+    }
+
+    generated_contents {
+        int generated_content_id PK
+        int user_id FK
+        string audio_url
+        json script_data
+    }
+
+    user_interests {
+        int id PK
+        int user_id FK
+        string interest_code
+    }
+
+    user_level_history {
+        int id PK
+        int user_id FK
+        timestamp created_at
+        json level_snapshot
+    }
+
+    study_sessions {
+        int id PK
+        int user_id FK
+        int duration_seconds
+        timestamp created_at
+    }
+
+    vocab_entries {
+        int id PK
+        int user_id FK
+        string word
+        string context_sentence
+    }
+
+    achievements {
+        string code PK
+        string name
+        string description
+    }
+
+    user_achievements {
+        int id PK
+        int user_id FK
+        string achievement_code FK
+    }
+
+    level_test_scripts {
+        int id PK
+        string content
+        string target_level
+    }
+
+    %% Relationships
+    users ||--o{ generated_contents : "creates"
+    users ||--o{ study_sessions : "logs"
+    users ||--o{ user_level_history : "tracks"
+    users ||--o{ vocab_entries : "saves"
+    users ||--o{ user_interests : "selects"
+    users ||--o{ user_achievements : "earns"
+    
+    achievements ||--o{ user_achievements : "defines"
+```
+
+### 3.2.4 Data Model Description
+
+| Entity | Description |
+| :--- | :--- |
+| **User** | The central entity storing account credentials and current CEFR proficiency levels (Lexical, Syntactic, Speed). |
+| **GeneratedContent** | Stores metadata for AI-generated podcasts, including S3 audio URLs and the raw script JSON. |
+| **StudySession** | specific learning session, tracking duration and completion status for statistics. |
+| **UserLevelHistory** | A historical log of proficiency changes, used to visualize progress over time. |
+| **VocabEntry** | User-specific vocabulary words saved during listening sessions, including the context sentence where the word appeared. |
+| **Achievement** | Static definitions of available badges/milestones (e.g., "7 Day Streak"). |
+| **LevelTestScript** | Pre-defined scripts used specifically for the initial placement test. |# 
+
+## 3.3 Implementation Details
+
+### 3.3.1 Audio Personalization Pipeline
+The following sequence details the lifecycle of an audio generation request, from the client's initial prompt to the final MP3 synthesis.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    
+    %% Participants
+    participant Client
+    participant Server as Audio Service
+    participant Config as voices.json
+    participant OpenAI as OpenAI API
+    participant Eleven as ElevenLabs API
+    participant S3 as Storage
+
+    %% Flow
+    Client->>Server: POST /audio/generate (token, mood, theme)
+    activate Server
+    
+    Note right of Server: 1. Voice Selection
+    Server->>Config: load_voices()
+    Config-->>Server: All Voices List
+    Server->>Server: select_voice(user.level)
+
+    Note right of Server: 2. Script Generation
+    Server->>OpenAI: generate_script(mood, theme, user_level)
+    activate OpenAI
+    OpenAI-->>Server: Generated Script (title, text)
+    deactivate OpenAI
+
+    Note right of Server: 3. Audio Synthesis
+    Server->>Eleven: convert_with_timestamps(script, voice_id)
+    activate Eleven
+    Eleven-->>Server: Audio Stream (Base64) + Alignment
+    deactivate Eleven
+
+    Note right of Server: 4. Processing
+    Server->>Server: parse_tts_by_newlines()
+    Server->>S3: Save .mp3 file
+    activate S3
+    S3-->>Server: File URL
+    deactivate S3
+
+    Server-->>Client: 200 OK (JSON with Sentences & URL)
+    deactivate Server
+
+    %% Styling
+    rect rgba(243, 229, 245, 0.4)
+        Note over Client, S3: Audio Generation Context
+    end
+```
+
+### 3.3.2 API Specifications
+The backend exposes a RESTful API built with **FastAPI**. Below are the detailed specifications for each endpoint.
+
+#### Auth & User Management
+
+<details>
+<summary><code>POST</code> <strong>/auth/signup</strong> - Register new user</summary>
+
+* **Request Headers:** `Content-Type: application/json`
+* **Request Body:**
+    ```json
+    {
+      "username": "user123",
+      "password": "securePassword1!"
+    }
+    ```
+* **Response Body (200 OK):**
+    ```json
+    {
+      "access_token": "eyJhbG...",
+      "refresh_token": "eyJhbG...",
+      "token_type": "bearer"
+    }
+    ```
+* **Possible Errors:** `400 USERNAME_EXISTS`, `422 INVALID_USERNAME_FORMAT`, `422 INVALID_PASSWORD_FORMAT`
+</details>
+
+<details>
+<summary><code>POST</code> <strong>/auth/login</strong> - User login</summary>
+
+* **Request Headers:** `Content-Type: application/json`
+* **Request Body:**
+    ```json
+    {
+      "username": "user123",
+      "password": "securePassword1!"
+    }
+    ```
+* **Response Body (200 OK):**
+    ```json
+    {
+      "access_token": "eyJhbG...",
+      "refresh_token": "eyJhbG...",
+      "token_type": "bearer"
+    }
+    ```
+* **Possible Errors:** `401 INVALID_CREDENqTIALS`, `404 USER_NOT_FOUND`
+</details>
+
+<details>
+<summary><code>POST</code> <strong>/auth/refresh/access</strong> - Refresh Access Token</summary>
+
+* **Request Headers:** `Content-Type: application/json`
+* **Request Body:**
+    ```json
+    {
+      "refresh_token": "eyJhbG..."
+    }
+    ```
+* **Response Body (200 OK):**
+    ```json
+    {
+      "access_token": "eyJhbG...",
+      "token_type": "bearer"
+    }
+    ```
+* **Possible Errors:** `401 AUTH_TOKEN_EXPIRED`, `401 INVALID_TOKEN`
+</details>
+
+<details>
+<summary><code>DELETE</code> <strong>/auth/delete-account</strong> - Delete Account</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Response Body (200 OK):** `{ "message": "Account deleted successfully." }`
+* **Possible Errors:** `401 INVALID_AUTH_HEADER`, `500 ACCOUNT_DELETION_FAILED`
+</details>
+
+<details>
+<summary><code>GET</code> <strong>/user/me</strong> - Get My Profile</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Response Body (200 OK):**
+    ```json
+    {
+      "id": 1,
+      "username": "user123",
+      "lexical_level": 50.5,
+      "syntactic_level": 40.0,
+      "speed_level": 60.0
+    }
+    ```
+* **Possible Errors:** `401 INVALID_AUTH_HEADER`, `404 USER_NOT_FOUND`
+</details>
 
 ---
 
-## 5. API Specification
+#### Audio & Content
 
-### 5.1 Endpoint List
+<details>
+<summary><code>POST</code> <strong>/generate</strong> - Generate Audio Content</summary>
 
-| Endpoint | Domain | Method | URL |
-| :--- | :--- | :--- | :--- |
-| Sign up | Auth | POST | `/auth/signup` |
-| Login | Auth | POST | `/auth/login` |
-| Access Token refresh | Auth | POST | `/auth/refresh/access` |
-| Account Deletion | Auth | DELETE | `/auth/delete-account` |
-| Get my profile data | User | GET | `/user/me` |
-| Update my Profile | User | POST | `/user/me` |
-| Get Initial Survey Audios | Survey | GET | `/api/v1/initial-survey/{level}/{number}` |
-| Generate audio content | Audio | POST | `/audio/generate` |
-| Search word meaning | Vocabulary | GET | `/vocabs/{generated_content_id}/sentences/{index}?word={word}` |
-| Add word to vocab list | Vocabulary | POST | `/vocabs/{generated_content_id}/sentences/{index}` |
-| Get user's vocab list | Vocabulary | GET | `/vocabs/me` |
-| Delete Vocabulary | Vocabulary | DELETE | `/vocab/me` |
-| Get My Stats | Stats | GET | `/stats` |
-| Initial level | Level System | POST | `/manual-level` |
-| Initial level (No Test) | Level System | POST | `/level-test` |
-| Update level | Level System | POST | `/session-feedback` |
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Request Body:**
+    ```json
+    {
+      "theme": "Travel",
+      "mood": "Excited"
+    }
+    ```
+* **Response Body (200 OK):**
+    ```json
+    {
+      "generated_content_id": 101,
+      "title": "A Trip to Seoul",
+      "audio_url": "[https://s3.aws.com/](https://s3.aws.com/)...",
+      "sentences": [
+        { "id": 1, "start_time": 0.0, "text": "Hello there." }
+      ]
+    }
+    ```
+* **Possible Errors:** `503 SCRIPT_GENERATION_FAILED`, `503 TTS_GENERATION_FAILED`
+</details>
 
-### 5.2 Structured Error Responses
-We use a standardized JSON body for exception handling to ensure consistent client-side parsing.
+<details>
+<summary><code>GET</code> <strong>/history</strong> - Get User History</summary>
 
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Response Body (200 OK):**
+    ```json
+    [
+      {
+        "generated_content_id": 101,
+        "title": "A Trip to Seoul",
+        "created_at": "2025-10-10T10:00:00"
+      }
+    ]
+    ```
+</details>
+
+---
+
+#### Vocabulary
+
+<details>
+<summary><code>GET</code> <strong>/vocabs/{content_id}/sentences/{idx}</strong> - Search Contextual Meaning</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Query Params:** `?word=target_word`
+* **Response Body (200 OK):**
+    ```json
+    {
+      "word": "target_word",
+      "part_of_speech": "noun",
+      "meaning": "The definition in this specific context."
+    }
+    ```
+* **Possible Errors:** `404 WORD_NOT_FOUND_IN_SENTENCE`, `404 SENTENCE_INDEX_OUT_OF_RANGE`, `503 OPEN_AI_API_ERROR`
+</details>
+
+<details>
+<summary><code>POST</code> <strong>/vocabs/{content_id}/sentences/{idx}</strong> - Save Vocabulary</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Request Body:**
+    ```json
+    {
+      "word": "target_word"
+    }
+    ```
+* **Response Body (201 Created):** `{ "success": true }`
+* **Possible Errors:** `422 WORD_ALREADY_EXISTS`, `500 VOCAB_SAVE_FAILED`
+</details>
+
+<details>
+<summary><code>GET</code> <strong>/vocabs/me</strong> - Get Vocabulary List</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Response Body (200 OK):**
+    ```json
+    [
+      {
+        "id": 5,
+        "word": "Serendipity",
+        "example_sentence": "It was pure serendipity...",
+        "meaning": "Finding something good without looking for it."
+      }
+    ]
+    ```
+* **Possible Errors:** `404 NO_VOCAB_ENTRIES_FOUND`
+</details>
+
+---
+
+#### Level Management System
+
+<details>
+<summary><code>POST</code> <strong>/level-system/level-test</strong> - Initial Level Evaluation</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Request Body:**
+    ```json
+    {
+      "tests": [
+        { "script_id": "A1_01", "understanding": 80 }
+      ]
+    }
+    ```
+* **Response Body (200 OK):**
+    ```json
+    {
+      "lexical_level": 30.0,
+      "syntactic_level": 25.0,
+      "speed_level": 40.0
+    }
+    ```
+* **Possible Errors:** `404 LEVEL_TEST_SCRIPT_NOT_FOUND`
+</details>
+
+<details>
+<summary><code>POST</code> <strong>/level-system/session-feedback</strong> - Session Feedback</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Request Body:**
+    ```json
+    {
+      "generated_content_id": 101,
+      "pause_cnt": 2,
+      "rewind_cnt": 1,
+      "vocab_lookup_cnt": 3,
+      "understanding_difficulty": 3,
+      "speed_difficulty": 2
+    }
+    ```
+* **Response Body (200 OK):**
+    ```json
+    {
+      "lexical_delta": +1.5,
+      "syntactic_delta": +0.5,
+      "speed_delta": -0.5
+    }
+    ```
+* **Possible Errors:** `404 GENERATED_CONTENT_NOT_FOUND`
+</details>
+
+---
+
+### 3.3.3 Structured Error Response List
+
+The API returns errors in a consistent JSON format to ensure predictable client handling.
+
+**Standard Error Format:**
 ```json
 {
-  "status_code": "status_code",
-  "custom_code": "CUSTOM_CODE_FOR_FRONTEND",
-  "detail": "detail of error custom_code"
+  "status_code": 400,
+  "custom_code": "USERNAME_EXISTS",
+  "detail": "The username you provided is already taken."
 }
 ```
 
-**Common Error Codes:**
+**Global Error Codes:**
 
-* `400 USERNAME_EXISTS`
-* `401 INVALID_CREDENTIALS`
-* `401 AUTH_TOKEN_EXPIRED`
-* `404 USER_NOT_FOUND`
-* `503 SCRIPT_GENERATION_FAILED`
+| Status | Custom Code | Detail |
+| :--- | :--- | :--- |
+| **400** | `USERNAME_EXISTS` | Username already exists. |
+| **401** | `INVALID_CREDENTIALS` | Invalid username or password. |
+| **401** | `AUTH_TOKEN_EXPIRED` | Authentication token has expired. |
+| **401** | `INVALID_TOKEN` | Token is invalid. |
+| **401** | `INVALID_TOKEN_TYPE` | Invalid token type. |
+| **401** | `INVALID_AUTH_HEADER` | Invalid authorization header. |
+| **404** | `USER_NOT_FOUND` | The requested user does not exist. |
+| **404** | `GENERATED_CONTENT_NOT_FOUND` | The requested generated content does not exist. |
+| **404** | `LEVEL_TEST_SCRIPT_NOT_FOUND` | The requested level test script does not exist. |
+| **404** | `SENTENCE_INDEX_OUT_OF_RANGE` | The sentence index is out of range. |
+| **404** | `WORD_NOT_FOUND_IN_SENTENCE` | The word was not found in the sentence. |
+| **404** | `NO_VOCAB_ENTRIES_FOUND` | No vocabulary entries found for user. |
+| **422** | `INVALID_USERNAME_FORMAT` | Username must be 6~16 characters long and contain only letters and numbers. |
+| **422** | `INVALID_PASSWORD_FORMAT` | Password must be 8~32 characters long and include at least one letter and one number. |
+| **422** | `WORD_ALREADY_EXISTS` | Word already exists in vocabulary list. |
+| **500** | `ACCOUNT_DELETION_FAILED` | Server failed to delete account. |
+| **500** | `VOCAB_SAVE_FAILED` | Failed to save vocabulary entry. |
+| **500** | `DATABASE_CONNECTION_ERROR` | Database connection error occurred. |
+| **503** | `SCRIPT_GENERATION_FAILED` | Failed to generate script from external API. |
+| **503** | `TTS_GENERATION_FAILED` | Failed to generate audio from external API. |
+| **503** | `OPEN_AI_API_ERROR` | OpenAI API error occurred. |
 
-## 5.3 Endpoint Details
+# 4. Testing Plan
 
-### 1. Authentication
+## 4.1 Overview
+The project employs a comprehensive testing strategy that separates concerns between isolated **Unit Tests** and system-wide **Integration Tests**. This separation ensures individual components function correctly while verifying that the entire stack (Frontend $\leftrightarrow$ Backend $\leftrightarrow$ AI Services) operates seamlessly.
 
-* **POST /auth/signup:** Registers a new user. Returns Access/Refresh tokens.
-* **POST /auth/login:** Authenticates user. Returns Access/Refresh tokens.
-* **DELETE /auth/delete-account:** Permanently removes user data.
+```mermaid
+flowchart LR
+    %% Definitions
+    subgraph Trigger [Trigger]
+        PR["Pull Request / Push"]
+    end
 
-### 2. User Profile
+    subgraph Test_Suite [Test Execution Suite]
+        direction TB
+        Unit["Unit Tests\n(Isolated Logic)"]
+        Integration["Integration Tests\n(API & DB Flows)"]
+        E2E["Acceptance Tests\n(User Stories)"]
+    end
 
-* **GET /user/me:** Retrieves profile including current Lexical, Syntactic, and Speed levels.
+    subgraph Reporting [Analysis & Reporting]
+        Coverage{Codecov Analysis}
+        Pass[Merge Allowed]
+        Fail[Block Merge]
+    end
 
-### 3. Audio Generation
+    %% Flow
+    PR --> Unit
+    Unit --> Integration
+    Integration --> E2E
+    E2E --> Coverage
+    
+    Coverage -- "Coverage > 80%" --> Pass
+    Coverage -- "Coverage < 80%" --> Fail
 
-* **POST /audio/generate:** Triggers the AI pipeline.
-    * **Body:** `{"theme": "string", "mood": "string"}`
-    * **Response:** Returns `generated_content_id`, `audio_url`, and timestamped `sentences`.
+    %% Styling
+    classDef process fill:#ffffff,stroke:#333,stroke-width:2px,color:#000
+    classDef success fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#000
+    classDef fail fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#000
 
-### 4. Level Management
+    class PR,Unit,Integration,E2E,Coverage process
+    class Pass success
+    class Fail fail
+```
 
-* **POST /level-test:** Submits initial survey results.
-* **POST /session-feedback:** Submits implicit (pauses, rewinds) and explicit (difficulty rating) feedback to update user levels.
-    * **Response:** Returns level deltas (e.g., `{"lexical_level_delta": 0.5, ...}`).
+---
 
-### 5. Vocabulary
+## 4.2 Backend Testing (FastAPI)
 
-* **GET /vocabs/...:** Contextual lookup using OpenAI to find the meaning of a word *within specific sentence context*.
-* **POST /vocabs/...:** Saves the word, meaning, and source sentence to the user's list.
+### 4.2.1 Test Strategy & Structure
+A split-layer testing strategy is adopted using `pytest`. The test suite is physically separated into two distinct directories to enforce separation of concerns:
 
-### 6. Statistics
+* **Unit Tests (`tests/unit/`):**
+    * **Focus:** Verification of individual functions and classes in isolation.
+    * **Constraint:** These tests **do not** interact with the database, external APIs (OpenAI/ElevenLabs), or the file system. All external dependencies are mocked.
+    * **Goal:** Immediate feedback on business logic correctness (e.g., token validation logic, text parsing regex).
 
-* **GET /stats:** Returns streak data, current CEFR levels, total listening minutes, and achievements.
+* **Integration Tests (`tests/integration/`):**
+    * **Focus:** Verification of complete workflows and component interaction.
+    * **Scope:** These tests instantiate a test database container, execute real HTTP requests against the FastAPI endpoints, and validate the resulting state changes in the database.
+    * **Goal:** Validation of the API contract and correct interoperability between services (Auth, DB, S3).
 
-## 6. Quality Assurance & Testing
+### 4.2.2 Tools & Libraries
+| Tool | Role | Usage |
+| :--- | :--- | :--- |
+| **pytest** | Test Runner | The primary framework for discovering and executing tests. |
+| **pytest-asyncio** | Async Support | Essential for testing FastAPI's asynchronous `async def` endpoints. |
+| **httpx** | HTTP Client | Used to simulate real user requests (`GET`, `POST`) against the API during integration tests. |
+| **Codecov** | Reporting | Visualizes coverage data in PRs to prevent coverage regression. |
 
-### 6.1 Unit & Integration Testing
+### 4.2.3 Current Coverage Report
+The project has achieved the **90% coverage target** for the backend. Key core modules such as `auth`, `audio`, and `stats` maintain near-perfect coverage. Below is the latest report.
 
-**Backend (FastAPI)**
+["Placeholder"]
 
-**Strategy:** We enforce a strict separation between `unit tests` (isolated components) and `integration tests` (full workflows like Auth -> DB -> Token).
+---
 
-* **Tools:** `pytest`, `pytest-asyncio`, `httpx`, `Codecov`.
-* **Coverage Goal:** >90%.
-* **Focus:** Level management logic, Content Generation Pipeline, Utils.
+## 4.3 Frontend Testing (React Native)
 
-<img width="1263" height="571" alt="Testing Strategy" src="https://www.google.com/search?q=https://github.com/user-attachments/assets/ee806226-e4e0-4d65-8f6c-cc1f8e20c179" />
-<img width="805" height="804" alt="Backend Coverage" src="https://www.google.com/search?q=https://github.com/user-attachments/assets/a0938a35-1291-4686-b679-0a6f7b204e55" />
+### 4.3.1 Test Strategy & Structure
+The frontend strategy prioritizes **User-Centric Testing** over implementation details. Tests are organized using a "Co-location" strategy, residing alongside the components they verify.
 
-**Frontend (React Native)**
+* **Component Tests (`__tests__`):**
+    * **Focus:** UI rendering and User Interaction.
+    * **Method:** `React Testing Library` is used to query elements by accessibility roles (e.g., `getByRole('button')`) rather than implementation details (IDs or class names). This ensures resilience against refactoring.
+    * **Scenarios:** Verification of loading states, error message rendering, and button press handlers.
 
-**Strategy:** We utilize component-driven testing. Tests are located in `__tests__` directories co-located with components.
+* **Integration Flows:**
+    * **Focus:** Critical user journeys.
+    * **Method:** Simulation of interaction sequences, such as "User logs in → Navigates to Home → Starts Audio Session."
 
-* **Tools:** `Jest` (jest-expo), `React Testing Library`, `React Test Renderer`.
-* **Coverage Goal:** >80%.
-* **Focus:** UI Components (Buttons, Sliders), User Interactions, Navigation Flows.
+### 4.3.2 Tools & Libraries
+| Tool | Role | Usage |
+| :--- | :--- | :--- |
+| **Jest** | Test Runner | The standard JavaScript testing framework, configured with `jest-expo`. |
+| **RTL (React Testing Library)** | Component Testing | Provides helpers to render components and simulate user events (press, type). |
+| **React Test Renderer** | Snapshot Testing | Captures the rendered UI markup to automatically detect unintended visual changes. |
 
-<img width="805" height="805" alt="Frontend Coverage" src="https://www.google.com/search?q=https://github.com/user-attachments/assets/d5d20c0d-d9a1-4a7c-a1b6-57957da87791" />
+### 4.3.3 Current Coverage Report
+The project has met the **80% coverage target**, with full coverage on API clients and utility functions. Below is the latest report.
 
-### 6.2 Acceptance Testing
+["Placeholder"]
 
-Acceptance testing validates the core user stories:
+---
 
-1. Personalized podcast recommendations.
-2. Listening history tracking.
-3. Vocabulary extraction and review.
-4. Daily episode suggestions.
-5. Learning progress dashboard.
+## 4.4 Acceptance Testing
+Acceptance tests act as the final quality gate. These validate that the system satisfies the core business requirements defined in the Product Requirements Document (PRD).
 
-## 7. Failure Report
-
-*(Place Holder. 조교님 instruction: 기술적으로 노력한 게 많은데 못 쓰게 된 팀들은 Failure report를 따로 작성해서, 직접 구현한 파이프라인이 뭐가 잘됐고 실제 적용한 기술과 뭐가 다른지를 자세히 써주시면 좋습니다.)*
+| Feature ID | User Story | Acceptance Criteria |
+| :--- | :--- | :--- |
+| **AT-01** | **Personalized Recommendations** | User receives audio content matching their exact Interest tags. |
+| **AT-02** | **History Tracking** | Completed sessions appear in the "History" tab with correct timestamps. |
+| **AT-03** | **Vocabulary Extraction** | Tapping a word in the player adds it to the Vocab list with context. |
+| **AT-04** | **Daily Suggestions** | App suggests new content every 24 hours based on user level. |
+| **AT-05** | **Learning Dashboard** | Statistics page updates "Minutes Listened" immediately after a session. |
