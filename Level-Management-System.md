@@ -1,6 +1,3 @@
-#Level Management System
-
-
 ## 1. Motivation and Requirements
 ### 1.1 What is the Level Management System?
 The Level Management System is a framework designed to continuously evaluate and update a user’s English listening ability. This system forms the foundation of our personalized content pipeline. Only by understanding the user’s current proficiency, we can generate audio content that matches their level. Because our target users are casual learners who prefer light, low-effort daily listening experiences, maintaining an accurate proficiency level is essential for providing content that feels neither too easy nor too difficult.
