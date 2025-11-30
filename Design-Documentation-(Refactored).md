@@ -114,68 +114,9 @@ sequenceDiagram
 #### 3.1.3 Design Pattern: MVC
 
 The project adheres to the **Model-View-Controller (MVC)** architectural pattern.
-```mermaid
-flowchart LR
-    %% 1. Mobile Client (Left)
-    Client("📱 Mobile Client")
-
-    %% 2. View Column (Middle Left)
-    subgraph View_Layer [View]
-        direction TB
-        V1[Start Screen]
-        V2[Theme Selection]
-        V3[User Statistics]
-        V4[User Profile]
-        V5[Listening Session]
-        V6[Vocabulary]
-    end
-
-    %% 3. Controller Column (Middle Right)
-    subgraph Controller_Layer ["Controller (REST API)"]
-        direction TB
-        C1["/auth"]
-        C2["/user"]
-        C3["/audio"]
-        C4["/dictionary"]
-    end
-
-    %% 4. Model Column (Right)
-    subgraph Model_Layer [Model]
-        direction TB
-        M1[User]
-        M2[Topic]
-        M3[Mood]
-        M4[Audio]
-        M5[AudioInteraction]
-        M6[LevelAssessment]
-        M7[Vocabulary]
-    end
-
-    %% --- Connections ---
-    %% Connect Client to V3 (User Stats) to roughly center the arrow
-    Client <==> V3
-    
-    %% Connect View (V3) to Controller (C2)
-    V3 == "JSON Request" ==> C2
-    C2 == "JSON Response" ==> V3
-    
-    %% Implicit link to align Controller and Model
-    C2 ~~~ M4
-
-    %% --- Styling ---
-    %% Mobile: Dark Box, White Text
-    classDef mobile fill:#212121,stroke:#666,stroke-width:2px,color:#fff
-    
-    %% WhiteBox: PURE WHITE fill, PURE BLACK text, Bold Border
-    classDef whiteBox fill:#ffffff,stroke:#333,stroke-width:2px,color:#000
-    
-    %% BlueBox: Bright Blue, White Text
-    classDef blueBox fill:#2196F3,stroke:#1565C0,stroke-width:2px,color:#fff
-
-    class Client mobile
-    class V1,V2,V3,V4,V5,V6,M1,M2,M3,M4,M5,M6,M7 whiteBox
-    class C1,C2,C3,C4 blueBox
-```
+<p align="center">
+<img width="561" height="382" alt="Untitled Diagram drawio" src="https://github.com/user-attachments/assets/cab33409-ec87-4ea2-b50b-52308b44558c" />
+</p>
 ## 3.2 Class Diagrams and Data Model
 
 ### 3.2.1 Frontend Architecture (React Native)
@@ -897,7 +838,13 @@ A split-layer testing strategy is adopted using `pytest`. The test suite is phys
 ### 4.2.3 Current Coverage Report
 The project has achieved the **90% coverage target** for the backend. Key core modules such as `auth`, `audio`, and `stats` maintain near-perfect coverage. Below is the latest report.
 
-["Placeholder"]
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ad3347d9-3b2a-4345-adaf-e4541dd6bec2" width="45%" />
+  <img src="https://github.com/user-attachments/assets/a56bf596-d2e6-4cea-9b6a-221f58d3ba4d" width="45%" />
+  <br>
+  <img src="https://github.com/user-attachments/assets/89694ad1-c711-4372-ad75-e1a48f2f9498" width="45%" />
+  <img src="https://github.com/user-attachments/assets/77bc1079-66bf-41b1-8b65-18ef5f4bbcc3" width="45%" />
+</p>
 
 ---
 
@@ -925,7 +872,9 @@ The frontend strategy prioritizes **User-Centric Testing** over implementation d
 ### 4.3.3 Current Coverage Report
 The project has met the **80% coverage target**, with full coverage on API clients and utility functions. Below is the latest report.
 
-["Placeholder"]
+<p align="center">
+<img width="849" height="868" alt="image" src="https://github.com/user-attachments/assets/dae95cef-c785-4d8f-8f58-ee5690e4f9d6" />
+</p>
 
 ---
 
