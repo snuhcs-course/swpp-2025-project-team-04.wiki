@@ -1,4 +1,4 @@
-# Project: LingoFit Requirements & Specifications
+# Project: LingoFit
 
 ---
 
@@ -10,6 +10,7 @@
 | **V 1.1** | 2025-10-18 | Iteration 2: User Interface requirements update. |
 | **V 1.2** | 2025-11-02 | Iteration 3: User Interface requirements update. |
 | **V 1.3** | 2025-11-16 | Iteration 4: UI/UX revisions following heuristic evaluation. |
+| **V 1.4** | 2025-11-30 | Iteration 5: Unification of Diagram Design and Tone. |
 
 ---
 
