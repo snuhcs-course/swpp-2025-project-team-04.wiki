@@ -74,6 +74,11 @@ The system is deployed on an AWS EC2 instance hosting the API server and databas
 
 The testing and deployment process is automated using GitHub Actions.
 
+For the CD pipeline, the workflow connects to the Amazon EC2 instance via SSH, pulls the latest code from GitHub, and builds a new Docker image. The updated image is then deployed as a FastAPI container, enabling seamless backend updates without manual intervention.
+
+This CI/CD setup ensures continuous testing, integration, and automated deployment for the backend server hosted at 52.78.135.45:3000.
+
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -112,7 +117,7 @@ sequenceDiagram
     end
 ```
 
-#### 3.1.3 Design Pattern: MVC
+#### 3.1.3 Architectural Pattern: MVC
 
 The project adheres to the **Model-View-Controller (MVC)** architectural pattern.
 <p align="center">
