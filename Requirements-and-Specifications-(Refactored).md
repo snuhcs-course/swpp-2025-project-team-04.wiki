@@ -72,7 +72,7 @@ Standard dictionaries look up the "base form" (lemma) of a word (e.g., clicking 
 The following diagram illustrates the complete user navigation path through the application, detailing the transitions between the Authentication, Onboarding, and Main Application layers.
 
 <p align="center">
-  <img src="INSERT_OVERALL_FLOW_IMAGE_LINK_HERE" alt="Overall UI Flow" width="600">
+  <img src="https://github.com/user-attachments/assets/eb95a7c7-50cb-4d3e-84bb-ca0485377c95" alt="Overall UI Flow" width="600">
 </p>
 <br>
 
@@ -89,7 +89,7 @@ The following diagram illustrates the complete user navigation path through the 
 The login interface serves as the primary entry point for registered users. It includes logic for persistent session management, enabling auto-login for users with valid tokens.
 
 <p align="center">
-  <img src="INSERT_LOGIN_IMAGE_LINK_HERE" alt="Login Screen" width="250">
+  <img src="https://github.com/user-attachments/assets/3cb343a4-3251-49be-8c96-cb32cae0313a" alt="Login Screen" width="250">
 </p>
 <br>
 
@@ -108,20 +108,22 @@ The login interface serves as the primary entry point for registered users. It i
 The registration interface allows new users to create an account. It performs client-side validation before submitting data to the server.
 
 <p align="center">
-  <img src="INSERT_SIGNUP_IMAGE_LINK_HERE" alt="Signup Screen" width="250">
+  <img src="https://github.com/user-attachments/assets/6e00326d-5556-4959-a0c7-03b75c74a92d" alt="Signup Screen" width="250">
 </p>
+
 <br>
 
-* **Functionality:** Registers a new user account with a unique username.
-* **UI Components & Interactions:**
-    * **Username Input:** Text field (alphanumeric validation).
-    * **Password Input:** Masked text field (min 8 chars).
-    * **Confirm Password:** Must match the Password Input.
+* **Functionality:** Registers a new user account with a unique username (`/api/v1/auth/signup`).
+* **User Inputs:**
+    * **Nickname:** Display name for personalization.
+    * **Username:** Unique identifier (alphanumeric).
+    * **Password:** Masked text field (min 8 chars, must include numbers).
+    * **Confirm Password:** Must match the Password Input exactly.
     * **Sign Up Button:** Submits the registration form.
-* **Error Handling:**
-    * *Username Taken:* Displays "Username already taken."
-    * *Password Mismatch:* Displays "Passwords do not match."
-* **State Transition:**
+* **Failure Case:**
+    * If username exists, show: *"Username already taken."*
+    * If passwords do not match, show: *"Passwords do not match."*
+* **Transitions:**
     * On Success $\rightarrow$ **Login Page** $\rightarrow$ **Home Screen**
 
 ---
@@ -132,15 +134,15 @@ The registration interface allows new users to create an account. It performs cl
 This multi-step wizard initializes the user's profile. It captures the user's self-assessed CEFR level to seed the initial algorithm.
 
 <p align="center">
-  <img src="INSERT_SURVEY_1_LINK_HERE" alt="Survey Welcome" width="220">
+  <img src="https://github.com/user-attachments/assets/6c03b56a-d6da-4a06-8ed3-313210961c18" alt="Survey Welcome" width="220">
   &nbsp;&nbsp;&nbsp;
-  <img src="INSERT_SURVEY_2_LINK_HERE" alt="Level Selection" width="220">
+  <img src="https://github.com/user-attachments/assets/3fa896c5-f77d-4f1d-a5cc-5c8e7ab9e355" alt="Level Selection" width="220">
 </p>
 <br>
 
 * **Functionality:** Presents the application value proposition and captures the initial listening proficiency.
-* **UI Components:**
-    * **Radio Group (5 Levels):** Options ranging from "Beginner" to "Native Speaker".
+* **User Inputs:**
+    * **Radio Group (5 Levels):** Options ranging from "Beginner (A1)" to "Native Speaker (C2)".
     * **Navigation Buttons:** `Start` and `Next`.
 * **Validation:**
     * Users cannot proceed without selecting a level option (Show toast: *"Please select a level"*).
@@ -149,103 +151,116 @@ This multi-step wizard initializes the user's profile. It captures the user's se
 An optional but recommended step where users listen to a sample audio track to verify their actual comprehension level.
 
 <p align="center">
-  <img src="INSERT_SURVEY_3_LINK_HERE" alt="Test Consent" width="220">
+  <img src="https://github.com/user-attachments/assets/38ffd694-faeb-467c-824e-74b9b69d8add" alt="Test Consent" width="220">
   &nbsp;&nbsp;&nbsp;
-  <img src="INSERT_SURVEY_4_LINK_HERE" alt="Listening Test" width="220">
+  <img src="https://github.com/user-attachments/assets/44b97746-e555-4272-a446-a4cab158bd27" alt="Listening Test" width="220">
 </p>
 <br>
 
 * **Functionality:** Plays a standard audio clip corresponding to the selected level. The user rates their understanding using a slider.
-* **UI Components:**
-    * **Audio Player Controls:** Play/Pause.
-    * **Comprehension Slider:** Continuous slider (0-100%).
-    * **Action Buttons:** `Take Test` or `Skip`.
-* **Error Handling:**
-    * *Audio Load Fail:* Displays "Audio failed to load. Please check network."
-* **State Transition:**
+* **User Inputs:**
+    * **Audio Player:** Simple Play/Pause controls for the sample track.
+    * **Comprehension Slider:** Continuous slider (0-100%) visualizing the user's confidence.
+    * **Action Buttons:** `Take Test` to start or `Skip` to bypass.
+* **Failure Case:**
+    * If audio fails to load, show: *"Audio failed to load. Please check network."*
+* **Transitions:**
     * Steps n through n+1 (Test progression).
 
 ### 6.3.3 Topic Preference
 The final step of onboarding where users select themes to personalize their daily content generation.
-
 <p align="center">
-  <img src="INSERT_SURVEY_9_LINK_HERE" alt="Topic Selection" width="250">
+  <img src="https://github.com/user-attachments/assets/12a43ac7-3fe4-474d-a0f2-cf6b1a6afef4" alt="Topic Selection" width="250">
+
 </p>
 <br>
 
-* **Functionality:** Updates the user's interest vector in the database.
-* **UI Components:**
-    * **Multi-Select Chips:** Grid of topics (e.g., Travel, Business, Daily Life).
+* **Functionality:** Updates the user's interest vector in the database (`/api/v1/user/me/interests`).
+* **User Inputs:**
+    * **Multi-Select Chips:** Grid of topics categorized by "Personal Stories", "Lifestyle", "Culture", and "News".
+    * **Selection Counter:** Visual indicator (e.g., "0/3 Selected").
     * **Complete Button:** Finalizes onboarding.
-* **State Transition:**
+* **Transitions:**
     * On Complete $\rightarrow$ **Home Screen**
 
 ---
 
 ## 6.4 Main Application Features
 
-### 6.4.1 Home Screen (Dashboard)
+### 6.4.1 Home Screen
 The central hub providing access to the core features and navigation tabs.
 
 <p align="center">
-  <img src="INSERT_HOME_IMAGE_LINK_HERE" alt="Home Screen" width="250">
+  <img src="https://github.com/user-attachments/assets/2ad4530c-50c4-4217-a255-d0ad20edfdca" alt="Home Screen" width="250">
 </p>
 <br>
 
 * **Functionality:** Displays the user's current status and provides the primary call-to-action for learning.
-* **UI Components:**
-    * **"Create My Audio" Button:** Triggers the AI generation pipeline.
-    * **Bottom Navigation Bar:** Tabs for `Vocabulary`, `Statistics`, and `Profile`.
-* **Error Handling:**
-    * *Generation Error:* Displays a retry modal if the AI service is unavailable.
-* **State Transition:**
+* **User Inputs:**
+    * **Topic/Style Selectors:** Users pick the specific theme (e.g., Philosophy) and Tone (e.g., Speech) for the *current* session.
+    * **"Create My Audio" Button:** Triggers the AI generation pipeline via WebSocket.
+    * **Bottom Navigation:** Access to History, Vocabulary, and Settings.
+* **Failure Case:**
+    * If generation service is down (503), show a Retry Modal.
+* **Transitions:**
     * "Create Audio" $\rightarrow$ **Listening Session**
 
-### 6.4.2 Listening Session (Player)
+### 6.4.2 Listening Session (Player) & Exit
 The core learning interface featuring synchronized audio and text.
 
 <p align="center">
-  <img src="INSERT_LISTENING_IMAGE_LINK_HERE" alt="Listening Screen" width="250">
+  <img src="https://github.com/user-attachments/assets/d480f699-22df-423a-99fc-1b53f42c53e1" alt="Listening Screen" width="250">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/444cd33c-f652-49bb-b41c-2736695353a2" alt="Exit Confirmation" width="250">
 </p>
 <br>
 
-* **Functionality:** Streams the AI-generated MP3 while displaying the interactive transcript. The currently spoken sentence is visually highlighted to aid tracking.
-* **UI Components:**
+* **Functionality:** Streams the AI-generated audio content while displaying the interactive transcript. The currently spoken sentence is highlighted.
+* **User Inputs:**
     * **Interactive Text:** Tappable words for dictionary lookup.
     * **Player Controls:** Play, Pause, Seek bar.
-    * **Add Button (+):** Quick-save current word to vocabulary.
-* **State Transition:**
-    * On Completion $\rightarrow$ **Feedback Screen**
+    * **Back Button:** Triggers the Exit Confirmation Modal.
+* **Exit Logic:**
+    * **Exit Modal:** Warns the user "Progress will not be saved."
+    * **Destructive Action:** "Exit" (Red) discards the session.
+    * **Cancel Action:** "Continue" (White) returns to the player.
 
-### 6.4.3 Contextual Dictionary (Pop-up)
-A modal interface that appears when a user interacts with the transcript.
+### 6.4.3 Contextual Dictionary (Lookup & Save)
+A modal interface that appears when a user interacts with the transcript to bridge lexical gaps.
 
 <p align="center">
-  <img src="INSERT_POPUP_IMAGE_LINK_HERE" alt="Dictionary Popup" width="250">
+  <img src="https://github.com/user-attachments/assets/fcd06683-924b-4149-b145-be679214c694" alt="Dictionary Popup" width="250">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/987ad871-d51f-438a-a747-7a9ccfe66713" alt="Vocab Save State" width="250">
 </p>
 <br>
 
 * **Functionality:** Pauses audio playback and fetches the definition of the tapped word. It provides the translation relevant to the *specific context* of the sentence.
-* **UI Components:**
+* **User Inputs:**
     * **Definition Card:** Shows word, part of speech, and meaning.
-    * **"Save Word" Button:** Commits the word and context sentence to the database.
-* **Error Handling:**
-    * *Lookup Fail:* Displays "Word details unavailable."
+    * **Bookmark Icon:** Tapping this saves the word and the *entire current sentence* to the vocabulary list.
+    * **Visual Feedback:** The icon turns blue to indicate the word is saved.
+* **Failure Case:**
+    * If lookup fails (404/500), show: *"Word details unavailable."*
 
-### 6.4.4 Session Feedback
-A mandatory post-session screen to collect user sentiment for the Reinforcement Learning model.
+### 6.4.4 Session Feedback & History
+After completion, the system closes the feedback loop to refine the user's proficiency model.
 
 <p align="center">
-  <img src="INSERT_FEEDBACK_IMAGE_LINK_HERE" alt="Feedback Screen" width="250">
+  <img src="https://github.com/user-attachments/assets/2b71aeec-29f1-4752-9339-fb627391d633" alt="Feedback Screen" width="250">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/054662af-9bf9-459a-81bf-bae245868121" alt="History Screen" width="250">
 </p>
 <br>
 
-* **Functionality:** Collects explicit signals on difficulty and comprehension to update the user's proficiency level.
-* **UI Components:**
+* **Functionality:**
+    * **Feedback Form:** Collects explicit signals on difficulty (Comprehension/Speed) to update the user's level via the Level Management System.
+    * **History List:** Displays a log of all previously generated audios, allowing users to replay past content.
+* **User Inputs:**
     * **Likert Scale:** 5-point rating for difficulty.
-    * **Submit Button:** Posts feedback to the API.
-* **State Transition:**
-    * On Submit $\rightarrow$ **Home Screen**
+    * **Play Button (History):** Re-opens the player with the selected old session.
+* **Transitions:**
+    * On Feedback Submit $\rightarrow$ **Home Screen** (Level Updated)
 
 ---
 
@@ -255,47 +270,43 @@ A mandatory post-session screen to collect user sentiment for the Reinforcement 
 A repository of all saved learning materials.
 
 <p align="center">
-  <img src="INSERT_VOCAB_IMAGE_LINK_HERE" alt="Vocabulary Screen" width="250">
+  <img src="https://github.com/user-attachments/assets/1b42af9a-75ab-4b8a-8f06-37f292dab76b" alt="Vocabulary Screen" width="250">
 </p>
 <br>
 
 * **Functionality:** Lists saved words with their definitions and the original example sentences from the audio.
-* **UI Components:**
-    * **Search Bar:** Filters the list by keyword.
-    * **Sort Controls:** Toggles between A-Z, Newest, and Oldest.
-    * **List Items:** Expandable cards showing detailed word info.
+* **User Inputs:**
+    * **Context Playback:** "Listen to Example" button plays the specific sentence audio.
+    * **Delete:** Trash icon removes the word from the list.
+* **Failure Case:**
+    * If list fails to load, show: *"Error loading vocabulary."*
 
 ### 6.5.2 Statistics Screen
-The user's progress report and achievement tracker.
+The gamification hub designed to drive retention through visual progress tracking.
 
 <p align="center">
-  <img src="INSERT_STATS_IMAGE_LINK_HERE" alt="Stats Screen" width="250">
+  <img src="https://github.com/user-attachments/assets/6a04fe91-5fa9-4fb8-93ff-8b97aef266cf" alt="Stats Screen" width="250">
   &nbsp;&nbsp;&nbsp;
-  <img src="INSERT_BADGE_IMAGE_LINK_HERE" alt="Badge Detail" width="250">
+  <img src="https://github.com/user-attachments/assets/ddf21193-2837-4d82-a6be-3b08ffa18529" alt="Level Update" width="250">
 </p>
 <br>
 
-* **Functionality:** Visualizes learning metrics (Total Minutes, Streak) and gamification elements (Badges).
-* **UI Components:**
-    * **Status Cards:** Read-only displays for numerical data.
-    * **Badge Grid:** Tappable icons that open a detail modal explaining the achievement criteria.
+* **Functionality:**
+    * **Proficiency Radar:** Displays the user's current CEFR level (e.g., B1) across three dimensions: Vocabulary, Grammar, Listening.
+    * **Weekly Activity:** Bar chart showing study time (minutes per day).
+    * **Badges:** Grid of unlocked achievements.
+    * **Level Update Modal:** Appears after feedback to show exact point gains (e.g., $\uparrow$ 7.4).
 
 ### 6.5.3 Profile & Settings
-Account management and security settings.
+Central management for account security and data privacy.
 
 <p align="center">
-  <img src="INSERT_PROFILE_IMAGE_LINK_HERE" alt="Profile Screen" width="220">
-  &nbsp;&nbsp;
-  <img src="INSERT_CHANGE_PW_LINK_HERE" alt="Change Password" width="220">
-  &nbsp;&nbsp;
-  <img src="INSERT_DELETE_LINK_HERE" alt="Delete Account" width="220">
+  <img src="https://github.com/user-attachments/assets/43d8a3a1-974d-4705-831d-6b5629e61660" alt="Profile Screen" width="250">
 </p>
 <br>
 
 * **Functionality:** Provides access to authentication management and data deletion.
-* **UI Components:**
-    * **Change Password:** Form with validation for current vs. new password.
-    * **Logout:** Triggers a confirmation modal before clearing local tokens.
-    * **Delete Account:** Triggers a high-friction confirmation modal before permanently removing user data.
-* **Error Handling:**
-    * *Deletion Fail:* Displays "Failed to delete account. Please try again."
+* **User Inputs:**
+    * **Change Password:** Navigates to password update form.
+    * **Logout:** Triggers confirmation modal before clearing tokens.
+    * **Delete Account:** High-friction action to permanently remove user data (`/api/v1/auth/delete-account`).
