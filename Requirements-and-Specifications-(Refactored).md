@@ -36,9 +36,9 @@ The following analysis contrasts LingoFit's architecture against key competitors
 
 | Technical Feature | EBS Smart Listening | Duolingo | Speak | **LingoFit** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Decoupled Proficiency**<br>*(Lexical vs. Syntactic)* | ❌<br><small>(Single Grade Level)</small> | ❌<br><small>(Linear Progression)</small> | $\Delta$<br><small>(Adaptive but unified)</small> | ✅<br><small>(Can mix C1 Vocab + A2 Grammar)</small> |
+| **Decoupled Level Evaluation**<br>*(Lexical vs. Syntactic)* | ❌<br><small>(Single Grade Level)</small> | ❌<br><small>(Linear Progression)</small> | ⚠️<br><small>(Adaptive but unified)</small> | ✅<br><small>(Can mix C1 Vocab + A2 Grammar)</small> |
 | **Implicit Adaptation**<br>*(Pause/Rewind Analysis)* | ❌<br><small>(Explicit Quiz Scores only)</small> | ❌<br><small>(Right/Wrong answers)</small> | ❌<br><small>(Speech accuracy)</small> | ✅<br><small>(Adapts to behavioral friction)</small> |
-| **Context-Locked Dictionary**<br>*(LLM-generated Definition)* | $\Delta$<br><small>(Generic Lemma Lookup)</small> | $\Delta$<br><small>(Generic Translation)</small> | $\Delta$<br><small>(Context-aware translation)</small> | ✅<br><small>(Definitions generated for *specific* sentence)</small> |
+| **Context-Locked Dictionary**<br>*(LLM-generated Definition)* | ⚠️<br><small>(Generic Lemma Lookup)</small> | ⚠️<br><small>(Generic Translation)</small> | ⚠️<br><small>(Context-aware translation)</small> | ✅<br><small>(Definitions generated for *specific* sentence)</small> |
 | **Passive-First Design**<br>*(Hands-Free)* | ⚠️<br><small>(Requires focus)</small> | ❌<br><small>(Requires screen interaction)</small> | ❌<br><small>(Requires active speaking)</small> | ✅<br><small>(Full narrative audio)</small> |
 
 ### Core Differentiators (Technical Breakdown)
