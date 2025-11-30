@@ -1,4 +1,4 @@
-# Project: LingoFit Design Documentation
+# Project: LingoFit
 
 ---
 
@@ -10,6 +10,7 @@
 | **V 1.1** | 2025-10-18 | Iteration 2: User Interface requirements update. |
 | **V 1.2** | 2025-11-02 | Iteration 3: User Interface requirements update. |
 | **V 1.3** | 2025-11-16 | Iteration 3: UI/UX and API revisions following Heuristic Evaluation. |
+| **V 1.4** | 2025-11-30 | Iteration 5: Unification of Diagram Design and Tone. |
 
 ---
 
@@ -117,6 +118,7 @@ The project adheres to the **Model-View-Controller (MVC)** architectural pattern
 <p align="center">
 <img width="561" height="382" alt="Untitled Diagram drawio" src="https://github.com/user-attachments/assets/cab33409-ec87-4ea2-b50b-52308b44558c" />
 </p>
+
 ## 3.2 Class Diagrams and Data Model
 
 ### 3.2.1 Frontend Architecture (React Native)
