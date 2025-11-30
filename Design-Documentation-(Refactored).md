@@ -472,14 +472,13 @@ sequenceDiagram
 ```
 
 ### 3.3.2 API Specifications
-The backend exposes a RESTful API built with **FastAPI**. Below are the detailed specifications for each endpoint.
+The backend exposes a RESTful API built with **FastAPI**. All endpoints are prefixed with `/api/v1`.
 
 #### Auth & User Management
 
 <details>
-<summary><code>POST</code> <strong>/auth/signup</strong> - Register new user</summary>
+<summary><code>POST</code> <strong>/api/v1/auth/signup</strong> - Register new user</summary>
 
-* **Request Headers:** `Content-Type: application/json`
 * **Request Body:**
     ```json
     {
@@ -495,13 +494,11 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
       "token_type": "bearer"
     }
     ```
-* **Possible Errors:** `400 USERNAME_EXISTS`, `422 INVALID_USERNAME_FORMAT`, `422 INVALID_PASSWORD_FORMAT`
 </details>
 
 <details>
-<summary><code>POST</code> <strong>/auth/login</strong> - User login</summary>
+<summary><code>POST</code> <strong>/api/v1/auth/login</strong> - User login</summary>
 
-* **Request Headers:** `Content-Type: application/json`
 * **Request Body:**
     ```json
     {
@@ -517,13 +514,25 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
       "token_type": "bearer"
     }
     ```
-* **Possible Errors:** `401 INVALID_CREDENqTIALS`, `404 USER_NOT_FOUND`
 </details>
 
 <details>
-<summary><code>POST</code> <strong>/auth/refresh/access</strong> - Refresh Access Token</summary>
+<summary><code>POST</code> <strong>/api/v1/auth/change-password</strong> - Change Password</summary>
 
-* **Request Headers:** `Content-Type: application/json`
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Request Body:**
+    ```json
+    {
+      "current_password": "oldPassword",
+      "new_password": "newPassword"
+    }
+    ```
+* **Response Body (200 OK):** `{ "message": "Password updated successfully" }`
+</details>
+
+<details>
+<summary><code>POST</code> <strong>/api/v1/auth/refresh/access</strong> - Refresh Access Token</summary>
+
 * **Request Body:**
     ```json
     {
@@ -537,19 +546,17 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
       "token_type": "bearer"
     }
     ```
-* **Possible Errors:** `401 AUTH_TOKEN_EXPIRED`, `401 INVALID_TOKEN`
 </details>
 
 <details>
-<summary><code>DELETE</code> <strong>/auth/delete-account</strong> - Delete Account</summary>
+<summary><code>DELETE</code> <strong>/api/v1/auth/delete-account</strong> - Delete Account</summary>
 
 * **Request Headers:** `Authorization: Bearer {token}`
 * **Response Body (200 OK):** `{ "message": "Account deleted successfully." }`
-* **Possible Errors:** `401 INVALID_AUTH_HEADER`, `500 ACCOUNT_DELETION_FAILED`
 </details>
 
 <details>
-<summary><code>GET</code> <strong>/user/me</strong> - Get My Profile</summary>
+<summary><code>GET</code> <strong>/api/v1/user/me</strong> - Get My Profile</summary>
 
 * **Request Headers:** `Authorization: Bearer {token}`
 * **Response Body (200 OK):**
@@ -562,7 +569,19 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
       "speed_level": 60.0
     }
     ```
-* **Possible Errors:** `401 INVALID_AUTH_HEADER`, `404 USER_NOT_FOUND`
+</details>
+
+<details>
+<summary><code>PUT</code> <strong>/api/v1/user/me/interests</strong> - Update Interests</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Request Body:**
+    ```json
+    {
+      "interests": ["Technology", "Travel"]
+    }
+    ```
+* **Response Body (200 OK):** `{ "success": true }`
 </details>
 
 ---
@@ -570,14 +589,14 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
 #### Audio & Content
 
 <details>
-<summary><code>POST</code> <strong>/generate</strong> - Generate Audio Content</summary>
+<summary><code>POST</code> <strong>/api/v1/audio/generate</strong> - Generate Audio Content</summary>
 
 * **Request Headers:** `Authorization: Bearer {token}`
 * **Request Body:**
     ```json
     {
-      "theme": "Travel",
-      "mood": "Excited"
+      "style": "podcast",
+      "theme": "sports"
     }
     ```
 * **Response Body (200 OK):**
@@ -591,11 +610,27 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
       ]
     }
     ```
-* **Possible Errors:** `503 SCRIPT_GENERATION_FAILED`, `503 TTS_GENERATION_FAILED`
 </details>
 
 <details>
-<summary><code>GET</code> <strong>/history</strong> - Get User History</summary>
+<summary><code>GET</code> <strong>/api/v1/audio/content/{id}</strong> - Get Audio Content By ID</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Response Body (200 OK):**
+    ```json
+    {
+      "generated_content_id": 101,
+      "title": "A Trip to Seoul",
+      "audio_url": "[https://s3.aws.com/](https://s3.aws.com/)...",
+      "sentences": [
+        { "id": 1, "start_time": 0.0, "text": "Hello there." }
+      ]
+    }
+    ```
+</details>
+
+<details>
+<summary><code>GET</code> <strong>/api/v1/audio/history</strong> - Get User History</summary>
 
 * **Request Headers:** `Authorization: Bearer {token}`
 * **Response Body (200 OK):**
@@ -610,42 +645,18 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
     ```
 </details>
 
+<details>
+<summary><code>GET</code> <strong>/api/v1/audio/files/{filename}</strong> - Serve Audio File</summary>
+
+* **Summary:** Directly serves the static MP3 file from storage (used by the player).
+</details>
+
 ---
 
 #### Vocabulary
 
 <details>
-<summary><code>GET</code> <strong>/vocabs/{content_id}/sentences/{idx}</strong> - Search Contextual Meaning</summary>
-
-* **Request Headers:** `Authorization: Bearer {token}`
-* **Query Params:** `?word=target_word`
-* **Response Body (200 OK):**
-    ```json
-    {
-      "word": "target_word",
-      "part_of_speech": "noun",
-      "meaning": "The definition in this specific context."
-    }
-    ```
-* **Possible Errors:** `404 WORD_NOT_FOUND_IN_SENTENCE`, `404 SENTENCE_INDEX_OUT_OF_RANGE`, `503 OPEN_AI_API_ERROR`
-</details>
-
-<details>
-<summary><code>POST</code> <strong>/vocabs/{content_id}/sentences/{idx}</strong> - Save Vocabulary</summary>
-
-* **Request Headers:** `Authorization: Bearer {token}`
-* **Request Body:**
-    ```json
-    {
-      "word": "target_word"
-    }
-    ```
-* **Response Body (201 Created):** `{ "success": true }`
-* **Possible Errors:** `422 WORD_ALREADY_EXISTS`, `500 VOCAB_SAVE_FAILED`
-</details>
-
-<details>
-<summary><code>GET</code> <strong>/vocabs/me</strong> - Get Vocabulary List</summary>
+<summary><code>GET</code> <strong>/api/v1/vocabs/me</strong> - Get My Vocabulary</summary>
 
 * **Request Headers:** `Authorization: Bearer {token}`
 * **Response Body (200 OK):**
@@ -654,28 +665,59 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
       {
         "id": 5,
         "word": "Serendipity",
-        "example_sentence": "It was pure serendipity...",
-        "meaning": "Finding something good without looking for it."
+        "meaning": "Finding something good without looking for it.",
+        "example_sentence": "It was pure serendipity..."
       }
     ]
     ```
-* **Possible Errors:** `404 NO_VOCAB_ENTRIES_FOUND`
+</details>
+
+<details>
+<summary><code>GET</code> <strong>/api/v1/vocabs/{id}</strong> - Get Vocabs from Script</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Response Body (200 OK):** `["serendipity", "tranquility", "ephemeral"]`
+</details>
+
+<details>
+<summary><code>GET</code> <strong>/api/v1/vocabs/{id}/sentences/{idx}</strong> - Get Contextual Word</summary>
+
+* **Query Params:** `?word=target`
+* **Response Body (200 OK):**
+    ```json
+    {
+      "word": "target",
+      "part_of_speech": "noun",
+      "meaning": "The definition in this specific context."
+    }
+    ```
+</details>
+
+<details>
+<summary><code>POST</code> <strong>/api/v1/vocabs/{id}/sentences/{idx}</strong> - Save Word</summary>
+
+* **Request Body:** `{ "word": "target" }`
+* **Response Body (201 Created):** `{ "success": true }`
+</details>
+
+<details>
+<summary><code>DELETE</code> <strong>/api/v1/vocabs/me/{entry_id}</strong> - Delete Vocab Entry</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Response Body (200 OK):** `{ "success": true }`
 </details>
 
 ---
 
-#### Level Management System
+#### Level System & Survey
 
 <details>
-<summary><code>POST</code> <strong>/level-system/level-test</strong> - Initial Level Evaluation</summary>
+<summary><code>POST</code> <strong>/api/v1/level-system/level-test</strong> - Evaluate Level Test</summary>
 
-* **Request Headers:** `Authorization: Bearer {token}`
 * **Request Body:**
     ```json
     {
-      "tests": [
-        { "script_id": "A1_01", "understanding": 80 }
-      ]
+      "tests": [ { "script_id": "A1_01", "understanding": 80 } ]
     }
     ```
 * **Response Body (200 OK):**
@@ -686,13 +728,11 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
       "speed_level": 40.0
     }
     ```
-* **Possible Errors:** `404 LEVEL_TEST_SCRIPT_NOT_FOUND`
 </details>
 
 <details>
-<summary><code>POST</code> <strong>/level-system/session-feedback</strong> - Session Feedback</summary>
+<summary><code>POST</code> <strong>/api/v1/level-system/session-feedback</strong> - Submit Feedback</summary>
 
-* **Request Headers:** `Authorization: Bearer {token}`
 * **Request Body:**
     ```json
     {
@@ -700,6 +740,7 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
       "pause_cnt": 2,
       "rewind_cnt": 1,
       "vocab_lookup_cnt": 3,
+      "vocab_save_cnt": 1,
       "understanding_difficulty": 3,
       "speed_difficulty": 2
     }
@@ -707,15 +748,43 @@ The backend exposes a RESTful API built with **FastAPI**. Below are the detailed
 * **Response Body (200 OK):**
     ```json
     {
-      "lexical_delta": +1.5,
-      "syntactic_delta": +0.5,
-      "speed_delta": -0.5
+      "lexical_level_delta": +1.5,
+      "syntactic_level_delta": +1.0,
+      "speed_level_delta": -1.0
     }
     ```
-* **Possible Errors:** `404 GENERATED_CONTENT_NOT_FOUND`
+</details>
+
+<details>
+<summary><code>POST</code> <strong>/api/v1/level-system/manual-level</strong> - Set Manual Level</summary>
+
+* **Request Body:** `{ "level": "B1" }`
+* **Response Body (200 OK):** `{ "success": true }`
+</details>
+
+<details>
+<summary><code>GET</code> <strong>/api/v1/initial-survey/{level}/{number}</strong> - Get Survey Audio</summary>
+
+* **Summary:** Retrieves the static audio file for the initial placement test questions.
 </details>
 
 ---
+
+#### Statistics
+
+<details>
+<summary><code>GET</code> <strong>/api/v1/stats</strong> - Get User Statistics</summary>
+
+* **Request Headers:** `Authorization: Bearer {token}`
+* **Response Body (200 OK):**
+    ```json
+    {
+      "streak": { "current": 5, "best": 12 },
+      "total_minutes": 120,
+      "level_history": [...]
+    }
+    ```
+</details>
 
 ### 3.3.3 Structured Error Response List
 
