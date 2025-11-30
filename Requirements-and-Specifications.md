@@ -1,402 +1,313 @@
-# LingoFit Project Documentation
-AI시대에서 살아남고 싶은 컴공생 모임 (Team 4)
+# Project: LingoFit
 
 ---
 
-# 1. Document Revision History
+## 1. Document Revision History
 
 | Version | Date | Description |
+| :---: | :---: | :--- |
+| **V 1.0** | 2025-10-05 | Initial release of requirements specification. |
+| **V 1.1** | 2025-10-18 | Iteration 2: User Interface requirements update. |
+| **V 1.2** | 2025-11-02 | Iteration 3: User Interface requirements update. |
+| **V 1.3** | 2025-11-16 | Iteration 4: UI/UX revisions following heuristic evaluation. |
+| **V 1.4** | 2025-11-30 | Iteration 5: Unification of Diagram Design and Tone. |
+
+---
+
+## 2. Project Abstract
+
+### 2.1 Context & Motivation
+The landscape of **English education in South Korea** is shifting from a traditional focus on grammar and reading toward **practical communication skills**. This transition is driven by the Ministry of Education's **2025 revised curriculum**, which emphasizes communicative competence and increases the weight of speaking assessments. Consequently, there is a growing demand for effective listening and speaking practice tools.
+
+### 2.2 The LingoFit Solution
+LingoFit leverages the widespread adoption of mobile learning and AI personalization to address the gap in foundational listening skills. By providing **AI-generated audio content** tailored to the user's proficiency level and interests, LingoFit offers a **low-pressure, non-intrusive** learning experience. This approach allows users to practice daily during commutes or downtime, directly supporting the national goal of enhanced communicative competence.
+
+---
+
+## 3. Customer Segments
+
+| Segment | Description | Needs & Goals |
 | :--- | :--- | :--- |
-| **V 1.0** | 2025-10-05 | Initial version |
-| **V 1.1** | 2025-10-18 | Iter.2 User Interface Requirements fix |
-| **V 1.2** | 2025-11-02 | Iter.3 User Interface Requirements fix |
-| **V 1.3** | 2025-11-16 | Iter.4 User Interface Requirements fix |
----
+| **Casual Learner** | Students or professionals with limited dedicated study time. | **Needs:** Flexible, bite-sized practice tools.<br>**Goal:** Maintain or improve basic listening skills during daily "downtime" (commutes, breaks). |
+| **Dedicated Learner** | Individuals preparing for exams (TOEFL/IELTS) or career advancement. | **Needs:** High-relevance, industry-specific content.<br>**Goal:** Intensive, focused practice to achieve measurable proficiency gains. |
 
-# 2. Project Abstract
+## 4. Competitive Landscape
 
-The landscape of **English education in South Korea** is shifting significantly, moving away from a traditional focus on grammar and reading comprehension toward **practical English communication skills**. This change is driven by the Ministry of Education's **2025 revised curriculum**, which formalizes the goal to strengthen communicative competence by increasing the weighting of **English speaking assessments** in schools.
+The following analysis contrasts LingoFit's architecture against key competitors in the Korean market. While services like **Speak** utilize high-end AI, they focus on *Output (Speaking)*. LingoFit dominates the **Input (Listening)** niche by utilizing granular, implicit signals that standard apps ignore.
 
-This national pivot is also evident in elite educational trends, such as the rise of one-on-one native speaker tutoring and English debate programs.
+| Technical Feature | EBS Smart Listening | Duolingo | Speak | **LingoFit** |
+| :--- | :---: | :---: | :---: | :---: |
+| **Decoupled Level Evaluation**<br>*(Lexical vs. Syntactic)* | ❌<br><small>(Single Grade Level)</small> | ❌<br><small>(Linear Progression)</small> | ⚠️<br><small>(Adaptive but unified)</small> | ✅<br><small>(Can mix C1 Vocab + A2 Grammar)</small> |
+| **Implicit Adaptation**<br>*(Pause/Rewind Analysis)* | ❌<br><small>(Explicit Quiz Scores only)</small> | ❌<br><small>(Right/Wrong answers)</small> | ❌<br><small>(Speech accuracy)</small> | ✅<br><small>(Adapts to behavioral friction)</small> |
+| **Context-Locked Dictionary**<br>*(LLM-generated Definition)* | ⚠️<br><small>(Generic Lemma Lookup)</small> | ⚠️<br><small>(Generic Translation)</small> | ⚠️<br><small>(Context-aware translation)</small> | ✅<br><small>(Definitions generated for *specific* sentence)</small> |
+| **Passive-First Design**<br>*(Hands-Free)* | ⚠️<br><small>(Requires focus)</small> | ❌<br><small>(Requires screen interaction)</small> | ❌<br><small>(Requires active speaking)</small> | ✅<br><small>(Full narrative audio)</small> |
 
-### The LingoFit Solution
+### Core Differentiators (Technical Breakdown)
 
-Capitalizing on two key facts—that **over 60% of students utilize online platforms** and that **AI-based personalized learning is rapidly expanding**—our application, **LingoFit**, directly addresses the need for foundational listening skills.
+#### 1. Dual-Targeting Generation Pipeline
+Most competitors use a single "Difficulty" metric (e.g., "Intermediate"). LingoFit's **Generation Pipeline** explicitly decouples **Lexical (Vocabulary)** and **Syntactic (Grammar)** levels.
+* **The Advantage:** We can generate content with **"Advanced Vocabulary (C1)"** but **"Simple Sentence Structures (A2)"**. This allows users to acquire high-level industry terms without getting lost in complex grammar—a nuance impossible in standard linear curriculums.
+* **Implementation:** The LLM prompt injects strict statistical tables (Average Sentence Length & Word Frequency %) to force adherence to specific CEFR targets.
 
-LingoFit provides:
-* **AI-generated, personalized** English listening audios.
-* Content **tailored** to the user's proficiency level and specific interests.
-* A **low-pressure** method of practice.
+#### 2. Implicit Behavioral Feedback Loop
+Standard apps rely on explicit user input (e.g., "Was this hard?" or quiz scores). LingoFit captures **implicit friction signals** during the passive listening session.
+* **The Advantage:** Users often overestimate their ability or skip feedback. By tracking **Pause Counts** (processing difficulty) and **Rewind Counts** (missed information) separately, our **6x3 Weight Matrix** adjusts the specific difficulty dimension (Speed vs. Syntax) that caused the struggle, without user intervention.
 
-By offering content that users can listen to daily and lightly (e.g., during commutes or short breaks), LingoFit uniquely focuses on improving **listening comprehension** in a non-intrusive way, directly supporting the national goal of achieving stronger overall communicative competence.
+#### 3. Context-Locked Dictionary
+Standard dictionaries look up the "base form" (lemma) of a word (e.g., clicking "running" shows "run").
+* **The Advantage:** LingoFit saves the **Exact Form** and generates a definition specific to that **exact sentence context** (e.g., distinguishing "Bank" as a river edge vs. a financial institution). This prevents the "dictionary disconnect" often found in generic translation tools.
 
----
+## 5. Functional Requirements (User Stories)
 
-# 3. Customer Segments
+| ID | Role | Feature | User Story / Rationale | Acceptance Criteria |
+| :--- | :--- | :--- | :--- | :--- |
+| **FR-01** | Learner | **Personalized Audio** | **As a learner**, I want personalized AI audio tracks daily so that my practice stays relevant.<br>*(Rationale: Consistency depends on relevance.)* | 1. User sets level/interests.<br>2. Daily refresh generates new track.<br>3. Audio matches user profile. |
+| **FR-02** | Growing User | **Level Adjustment** | **As a growing user**, I want to update my level/interests so the content evolves with me.<br>*(Rationale: Adapting to user growth.)* | 1. Navigate to 'Statistics'.<br>2. Retake placement test.<br>3. System updates profile immediately. |
+| **FR-03** | User | **Interactive Transcript** | **As a user**, I want to tap words for definitions so I can learn without leaving the app.<br>*(Rationale: Unbroken immersion.)* | 1. Tap word in transcript.<br>2. Audio pauses.<br>3. Pop-up shows definition & example. |
+| **FR-04** | Active Learner | **Vocabulary Saving** | **As a learner**, I want to save words with context so I can review them later.<br>*(Rationale: Context aids retention.)* | 1. Tap "Save" on word pop-up.<br>2. Word appears in Vocab tab.<br>3. Entry includes original sentence. |
+| **FR-05** | Motivated User | **Progress Tracking** | **As a user**, I want to see my study streaks so I stay motivated.<br>*(Rationale: Visualizing effort.)* | 1. Dashboard shows total minutes.<br>2. Streak counter increments daily. |
 
-### General Audience
+# 6. User Interface Specifications
 
-The general audience is the South Korean population seeking to improve English listening skills through flexible, low-pressure methods.
+## 6.1 Overall UI Flow
+The following diagram illustrates the complete user navigation path through the application, detailing the transitions between the Authentication, Onboarding, and Main Application layers.
 
-### Specific Types
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/eb95a7c7-50cb-4d3e-84bb-ca0485377c95" alt="Overall UI Flow" width="600">
+</p>
+<br>
 
-#### 1. Casual Learner
-Casual Learners are individuals who need foundational listening practice but lack dedicated time for intensive study due to academic demands. They seek a low-pressure, flexible tool to use during commutes, short breaks, or other daily "downtime" to strengthen basic comprehension.
-
-#### 2. Dedicated Learner
-Dedicated Learners are individuals committed to specific career advancement or preparing for international exams (TOEFL/IELTS). They require a highly relevant and effective tool for practicing industry-specific or high-level English listening after work, seeking high value from a low-commitment, focused practice session.
-
-
----
-# 4. Competitive Landscape
-# Competitive Analysis: LingoFit vs. Market
-
-This table compares LingoFit against key competitors based on core functional requirements.
-
-| Feature | Duolingo Max | Babbel | Langua | Talkpal | LingoFit |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Listening-Focused Content** | $\Delta$ | X | X | X | O |
-| **AI Personalization (level)** | O | $\Delta$ (course / Scenario based) | O | O | O |
-| **AI Personalization (interest)** | $\Delta$ (in lesson) | $\Delta$ (course topics) | O | O | O |
-| **Low-pressure (passive learning)** | $\Delta$ (short lessons) | X | X (requires active chat) | X (requires active chat) | O |
-| **AI-generated daily audio** | X | X | X | X | O |
-
----
-### Key
-* **O (Circle):** Fully supports the feature.
-* **$\Delta$ (Triangle):** Supports the feature partially or with significant limitations.
-* **X (Cross):** Does not support the feature.
+**Global Failure Handling:**
+* **Authentication Failure:** If login or signup requests return a 401/400 error, the system displays a distinct error message (e.g., *"Login failed. Please check your username or password."*).
+* **Generation Failure:** If the AI service fails to generate audio (503 error), a modal appears: *"Audio generation failed. Please try again."* with a retry action.
+* **Network Interruptions:** If the internet connection drops during playback, the player pauses automatically and displays a toast notification: *"Connection lost. Attempting to reconnect…"*
 
 ---
 
-# 5. Functional Requirements (User Stories)
+## 6.2 Authentication Module
 
-These requirements outline the specific functions LingoFit must perform to meet user needs.
+### 6.2.1 Login Page
+The login interface serves as the primary entry point for registered users. It includes logic for persistent session management, enabling auto-login for users with valid tokens.
 
-## Personalized Audio Generation
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3cb343a4-3251-49be-8c96-cb32cae0313a" alt="Login Screen" width="250">
+</p>
+<br>
 
-| Role | Goal | Rationale |
-| :--- | :--- | :--- |
-| **As a learner** | I want to receive a new, **personalized AI-generated audio track daily** | so that my practice is consistently relevant to my level and interests. |
+* **Functionality:** Authenticates the user against the backend API. Upon success, stores the Access/Refresh tokens securely.
+* **UI Components & Interactions:**
+    * **Username Input:** Text field for user ID entry.
+    * **Password Input:** Masked text field for secure password entry.
+    * **Login Button:** Triggers the validation and API request.
+* **Error Handling:**
+    * *Invalid Credentials:* Displays "Incorrect username or password."
+    * *Server Unreachable:* Displays "Unable to connect. Please try again later."
+* **State Transition:**
+    * On Success $\rightarrow$ **Home Screen**
 
-**Acceptance Criteria:**
-* **Given** the user has set their level and interests,
-* **When** the user creates the audio (or logs in after the daily refresh),
-* **Then** a new audio track, suitable for their proficiency level and incorporating their chosen interests, should be available.
+### 6.2.2 Signup Page
+The registration interface allows new users to create an account. It performs client-side validation before submitting data to the server.
 
-## Level and Interest Customization
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6e00326d-5556-4959-a0c7-03b75c74a92d" alt="Signup Screen" width="250">
+</p>
 
-| Role | Goal | Rationale |
-| :--- | :--- | :--- |
-| **As a growing user** | I want to **easily change my saved level and interest settings** | so that the AI content adjusts to match my current skill growth and preferences. |
+<br>
 
-**Acceptance Criteria:**
-* **Given** the user wants to have their levels rechecked,
-* **When** the user navigates to the “statistics” tab,
-* **Then** the user should be able to take the placement test they took at the beginning again to have their levels rechecked.
-
-## Interactive Transcript and Vocabulary Access
-
-| Role | Goal | Rationale |
-| :--- | :--- | :--- |
-| **As a comprehension-focused user** | I want to **tap any word in the transcript for an instant definition** | so that I can quickly clarify vocabulary without breaking immersion. |
-
-**Acceptance Criteria:**
-* **Given** the interactive transcript is displayed,
-* **When** the user taps an unfamiliar word,
-* **Then** the audio should pause, and a pop-up should display the word's definition and a simple example sentence.
-
-## Vocabulary Saving and Review
-
-| Role | Goal | Rationale |
-| :--- | :--- | :--- |
-| **As an active learner** | I want to save words from the transcript to a vocabulary list that includes the definition and the original sentence context | so that I can easily review and reinforce new words for better retention. |
-
-**Acceptance Criteria:**
-* **Given** the user is viewing the transcript and has tapped an unfamiliar word,
-* **When** the user selects the **"Save to Vocabulary"** option from the definition pop-up and then navigates to the Vocabulary Tab,
-* **Then** the word should be displayed in the list along with its definition and the exact sentence from the transcript where it appeared.
-
-## Progress Tracking
-
-| Role | Goal | Rationale |
-| :--- | :--- | :--- |
-| **As a motivated user** | I want to view a dashboard showing my **total listening minutes and practice streak** | so that I can track my consistency and overall effort. |
-
-**Acceptance Criteria:**
-* **Given** the user completes audio tracks,
-* **When** the user views the progress dashboard,
-* **Then** their accumulated listening time should be displayed and their consecutive practice streak should be accurate.
+* **Functionality:** Registers a new user account with a unique username (`/api/v1/auth/signup`).
+* **User Inputs:**
+    * **Nickname:** Display name for personalization.
+    * **Username:** Unique identifier (alphanumeric).
+    * **Password:** Masked text field (min 8 chars, must include numbers).
+    * **Confirm Password:** Must match the Password Input exactly.
+    * **Sign Up Button:** Submits the registration form.
+* **Failure Case:**
+    * If username exists, show: *"Username already taken."*
+    * If passwords do not match, show: *"Passwords do not match."*
+* **Transitions:**
+    * On Success $\rightarrow$ **Login Page** $\rightarrow$ **Home Screen**
 
 ---
 
-# 6. Non-Functional Requirements (Performance & Quality)
+## 6.3 Onboarding Survey Module
 
-These requirements define the criteria used to judge the operation of the system, rather than specific behaviors.
+### 6.3.1 Welcome & Level Assessment
+This multi-step wizard initializes the user's profile. It captures the user's self-assessed CEFR level to seed the initial algorithm.
 
-| Requirement | Metric / Constraint | Rationale |
-| :--- | :--- | :--- |
-| **AI Audio Generation Latency** | The time from the user's initial setup/request to the delivery of the daily personalized audio track must not exceed **5 seconds**. | Ensures a feeling of instant, reliable content availability for the user's daily session. |
-| **Playback Responsiveness** | The time required to start or pause the audio playback (from user tap) must be instantaneous, with a maximum latency of **100 milliseconds**. | Supports passive, interruption-free listening, especially important during commutes or short breaks. |
-| **Vocabulary Pop-up Latency** | The definition pop-up (upon tapping a word in the transcript) must appear within **300 milliseconds**. | Ensures vocabulary clarification is fast and minimally intrusive to the learning flow. |
-| **AI Content Quality** | The AI-generated audio must be **fully grammatically correct** and use **natural, human-like voice synthesis**. | Prevents confusion, poor habit formation, and learner frustration, ensuring high-quality input. |
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6c03b56a-d6da-4a06-8ed3-313210961c18" alt="Survey Welcome" width="220">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/3fa896c5-f77d-4f1d-a5cc-5c8e7ab9e355" alt="Level Selection" width="220">
+</p>
+<br>
 
-# 7. User Interface Requirements
+* **Functionality:** Presents the application value proposition and captures the initial listening proficiency.
+* **User Inputs:**
+    * **Radio Group (5 Levels):** Options ranging from "Beginner (A1)" to "Native Speaker (C2)".
+    * **Navigation Buttons:** `Start` and `Next`.
+* **Validation:**
+    * Users cannot proceed without selecting a level option (Show toast: *"Please select a level"*).
 
-## 7.1 Overall UI Flow
-<img width="596" height="766" alt="image" src="https://github.com/user-attachments/assets/b20543fd-8b16-4e63-b067-f6bbe2ccfc82" />
+### 6.3.2 Diagnostic Listening Test
+An optional but recommended step where users listen to a sample audio track to verify their actual comprehension level.
 
-**Failure Handling Overview:**
-- If login/signup fails (e.g., invalid credentials, network issue):  
-  → Error message shown: *“Login failed. Please check your username or password.”*  
-- If AI audio generation fails:  
-  → Pop-up shown: *“Audio generation failed. Please try again.”* with retry button.  
-- If the internet connection drops during playback:  
-  → Playback pauses automatically with message *“Connection lost. Attempting to reconnect…”*  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/38ffd694-faeb-467c-824e-74b9b69d8add" alt="Test Consent" width="220">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/44b97746-e555-4272-a446-a4cab158bd27" alt="Listening Test" width="220">
+</p>
+<br>
 
----
+* **Functionality:** Plays a standard audio clip corresponding to the selected level. The user rates their understanding using a slider.
+* **User Inputs:**
+    * **Audio Player:** Simple Play/Pause controls for the sample track.
+    * **Comprehension Slider:** Continuous slider (0-100%) visualizing the user's confidence.
+    * **Action Buttons:** `Take Test` to start or `Skip` to bypass.
+* **Failure Case:**
+    * If audio fails to load, show: *"Audio failed to load. Please check network."*
+* **Transitions:**
+    * Steps n through n+1 (Test progression).
 
-## 7.2 Login / Signup Page
+### 6.3.3 Topic Preference
+The final step of onboarding where users select themes to personalize their daily content generation.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/12a43ac7-3fe4-474d-a0f2-cf6b1a6afef4" alt="Topic Selection" width="250">
 
-### 7.2.1 Login Page
-- **Functionality:**  
-  Users log in with their username and password. Automatic login occurs after the first successful attempt.
-- **User Inputs:**  
-  - Text fields: `username`, `password`  
-  - Button: `Login`
-- **Failure Case:**  
-  - If credentials are incorrect, show: *“Incorrect username or password.”*  
-  - If server unreachable, show: *“Unable to connect. Please try again later.”*
-- **Transitions:**  
-  `Login Page → Home Screen` (on success)
+</p>
+<br>
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/8d1f2ebd-c612-4cef-88aa-cd45cccc4736" />
-
----
-
-### 7.2.2 Signup Page
-- **Functionality:**  
-  New users create an account with a unique username and password.
-- **User Inputs:**  
-  - Text fields: `username`, `password`, `confirm password`
-  - Button: `Sign Up`
-- **Failure Case:**  
-  - If username already exists, show: *“Username already taken.”*  
-  - If password confirmation fails, show: *“Passwords do not match.”*
-- **Transitions:**  
-  `Signup Page → Login Page → Home Screen`
-
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/dc7311fa-faf4-4ee0-9d00-7a56994f4513" />
+* **Functionality:** Updates the user's interest vector in the database (`/api/v1/user/me/interests`).
+* **User Inputs:**
+    * **Multi-Select Chips:** Grid of topics categorized by "Personal Stories", "Lifestyle", "Culture", and "News".
+    * **Selection Counter:** Visual indicator (e.g., "0/3 Selected").
+    * **Complete Button:** Finalizes onboarding.
+* **Transitions:**
+    * On Complete $\rightarrow$ **Home Screen**
 
 ---
 
-## 7.3 Initial user survey
+## 6.4 Main Application Features
 
-### Survey Page 1 (Welcome & Instructions)
-- **Functionality:** Welcomes the user to the LingoFit application and presents a brief overview of the survey's purpose.
-- **User Inputs:** - Button: `시작하기` to proceed to the next survey page.
-- **Failure Case:** - None.
-- **Transitions:** `Login Page / Signup Page → Survey Page 1` / `Survey Page 1 → Survey Page 2`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/f785df94-a94f-444e-89a2-b26e717c9806" />
+### 6.4.1 Home Screen
+The central hub providing access to the core features and navigation tabs.
 
-### Survey Page 2 (Listening Level Assessment)
-- **Functionality:** Assesses the user's self-reported **English listening skill level**. Users select one option from five levels.
-- **User Inputs:** - **Radio Buttons (5 options):** `초보자`, `기본 이해`, `일상 대화 가능`, `자연스러운 대화 가능`, `원어민 수준`
-  - Button: `다음`
-- **Failure Case:** - If no option is selected, show: *“레벨을 하나 선택해 주세요”*
-- **Transitions:** `Survey Page 2 → Survey Page 3`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/2fadd989-e37a-4aa8-a051-7a1cb7ef01cf" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2ad4530c-50c4-4217-a255-d0ad20edfdca" alt="Home Screen" width="250">
+</p>
+<br>
 
-### Survey Page 3 (Listening Test Consent)
-- **Functionality:**  
-  Asks the user whether they wish to take a short **listening test** to better assess their level.
-- **User Inputs:**  
-  - **Buttons:** `테스트 진행하기`, `건너뛰기`
-- **Failure Case:**  
-  - None.
-- **Transitions:**  
-  - If `테스트 진행하기`: `Survey Page 3 → Survey Page 4` (begin test)  
-  - If `건너뛰기`: `Survey Page 3 → Survey Page 9` (skip to topic preference)
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/b7a377df-f508-4f6f-a1fc-56f20687bcfe" />
+* **Functionality:** Displays the user's current status and provides the primary call-to-action for learning.
+* **User Inputs:**
+    * **Topic/Style Selectors:** Users pick the specific theme (e.g., Philosophy) and Tone (e.g., Speech) for the *current* session.
+    * **"Create My Audio" Button:** Triggers the AI generation pipeline via WebSocket.
+    * **Bottom Navigation:** Access to History, Vocabulary, and Settings.
+* **Failure Case:**
+    * If generation service is down (503), show a Retry Modal.
+* **Transitions:**
+    * "Create Audio" $\rightarrow$ **Listening Session**
 
+### 6.4.2 Listening Session (Player) & Exit
+The core learning interface featuring synchronized audio and text.
 
-### Survey Page 4-8 (Actual Listening Test)
-- **Functionality:** Presents a short, mandatory **Listening Test** to objectively gauge comprehension. Users listen to audio and rate their understanding with a slider.
-- **User Inputs:** - Control buttons: **Play/Pause** for `오디오 1`
-  - **Slider:** To select the percentage of understanding
-  - Button: `다음`
-- **Failure Case:** - If audio fails to load, show: *“오디오 로딩에 실패했습니다. 네트워크 연결 상태가 좋지 않습니다 확인 후 다시 시도해 주세요”*
-- **Transitions:** `Survey Page n → Survey Page n+1`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/ecb482b1-fb52-47bb-92bf-89be4ff777a3" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d480f699-22df-423a-99fc-1b53f42c53e1" alt="Listening Screen" width="250">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/444cd33c-f652-49bb-b41c-2736695353a2" alt="Exit Confirmation" width="250">
+</p>
+<br>
 
+* **Functionality:** Streams the AI-generated audio content while displaying the interactive transcript. The currently spoken sentence is highlighted.
+* **User Inputs:**
+    * **Interactive Text:** Tappable words for dictionary lookup.
+    * **Player Controls:** Play, Pause, Seek bar.
+    * **Back Button:** Triggers the Exit Confirmation Modal.
+* **Exit Logic:**
+    * **Exit Modal:** Warns the user "Progress will not be saved."
+    * **Destructive Action:** "Exit" (Red) discards the session.
+    * **Cancel Action:** "Continue" (White) returns to the player.
 
-### Survey Page 9 (Topic/Theme Preference)
-- **Functionality:** Gathers the user's **preferred topics or themes** for their listening sessions. Users can select multiple options.
-- **User Inputs:** - **Selection Chips (Multiple Choice):**
-  - Button:`완료`
-- **Failure Case:** - None.
-- **Transitions:** `Survey Page 9 → Home Screen` (after saving preferences)
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/414fece6-033e-475c-bb6d-737baa2aa922" />
+### 6.4.3 Contextual Dictionary (Lookup & Save)
+A modal interface that appears when a user interacts with the transcript to bridge lexical gaps.
 
----
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fcd06683-924b-4149-b145-be679214c694" alt="Dictionary Popup" width="250">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/987ad871-d51f-438a-a747-7a9ccfe66713" alt="Vocab Save State" width="250">
+</p>
+<br>
 
-## 7.4 Home Screen
-- **Functionality:**  
-  Welcomes the user to the LingoFit application and provides entry to main features.
-- **User Inputs:**  
-  - Button: `나만의 오디오 만들기` to proceed to the Listening Screen.
-  - Bottom navigation tabs: `Vocabulary`, `Statistics`, `Profile`
-- **Transitions:**  
-  `Home Screen → Listening Screen` (when “나만의 오디오 만들기” pressed)  
-  `Home Screen ↔ Vocabulary / Statistics / Profile` (via bottom tabs)
-- **Failure Case:**  
-  - If AI audio fails to generate, show: *“Audio generation failed. Please try again.”*
+* **Functionality:** Pauses audio playback and fetches the definition of the tapped word. It provides the translation relevant to the *specific context* of the sentence.
+* **User Inputs:**
+    * **Definition Card:** Shows word, part of speech, and meaning.
+    * **Bookmark Icon:** Tapping this saves the word and the *entire current sentence* to the vocabulary list.
+    * **Visual Feedback:** The icon turns blue to indicate the word is saved.
+* **Failure Case:**
+    * If lookup fails (404/500), show: *"Word details unavailable."*
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/22423dc3-ed63-4c57-94d8-4bc0bfd2289a" />
----
+### 6.4.4 Session Feedback & History
+After completion, the system closes the feedback loop to refine the user's proficiency model.
 
-## 7.5 Listening Screen
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2b71aeec-29f1-4752-9339-fb627391d633" alt="Feedback Screen" width="250">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/054662af-9bf9-459a-81bf-bae245868121" alt="History Screen" width="250">
+</p>
+<br>
 
-### Main listening screen
-- **Functionality:**  
-  Displays AI-generated audio and transcript. The currently read sentence is highlighted.  
-  Users can tap words to view definitions and save them to their vocabulary list.
-- **User Inputs:**  
-  - Tap word → show definition pop-up  
-  - Press “+” → save word  
-  - Control buttons: play / pause
-- **Transitions:**  
-  `Listening Screen → Feedback Screen` (when session ends)
-- **Failure Case:**  
-  - If definition lookup fails, show: *“Unable to fetch word meaning. Please try again later.”*
-
-
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/4dc05c9d-42eb-4374-9a05-32010ea3bb00" />
----
-
-### Main listening screen - word pressed
-- **Functionality:**  
-  Displays a pop-up with the selected word’s meaning and translation.  
-  Users can save the word directly to their vocabulary.
-- **User Inputs:**  
-  - Button: `단어 저장` (Save Word)  
-- **Transitions:**  
-  - `Pop-up → Listening Screen` (on close)
-- **Failure Case:**  
-  - If dictionary data unavailable, show: *“Word details unavailable. Please try again later.”*
-
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/0995db22-f79f-4b45-90c3-8290ee6e685c" />
+* **Functionality:**
+    * **Feedback Form:** Collects explicit signals on difficulty (Comprehension/Speed) to update the user's level via the Level Management System.
+    * **History List:** Displays a log of all previously generated audios, allowing users to replay past content.
+* **User Inputs:**
+    * **Likert Scale:** 5-point rating for difficulty.
+    * **Play Button (History):** Re-opens the player with the selected old session.
+* **Transitions:**
+    * On Feedback Submit $\rightarrow$ **Home Screen** (Level Updated)
 
 ---
 
-## 7.6 Feedback screen
-- **Functionality:**  
-  Collects user feedback on the listening session to improve AI recommendations. Users rate the audio difficulty.
-- **User Inputs:**  
-  - Rate difficulty (1 of 5 options)  
-  - Button: `제출하기` (Submit)
-- **Transitions:**  
-  `Feedback Screen → Home Screen` (after submission)  
-  `Feedback Screen → Listening Screen` (if user revisits session)
-- **Failure Case:**  
-  - If feedback submission fails, show: *“Failed to submit feedback. Please try again.”*
+## 6.5 Data & Settings Modules
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/7d018ede-d3b3-4897-bc68-585280f290f4" />
+### 6.5.1 Vocabulary Screen
+A repository of all saved learning materials.
 
----
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1b42af9a-75ab-4b8a-8f06-37f292dab76b" alt="Vocabulary Screen" width="250">
+</p>
+<br>
 
-## 7.7 Vocabulary Screen
-- **Functionality:**  
-  Displays all words saved by the user, with definitions and example sentences.  
-  Provides sorting and searching capabilities.
-- **User Inputs:**  
-  - Search bar (filter by keyword)  
-  - Sort buttons: “A–Z”, “Newest”, “Oldest”
-- **Transitions:**  
-  `Vocabulary Screen ↔ Listening / Home / Statistics / Profile`
-- **Failure Case:**  
-  - If vocabulary data fails to load, show: *“Error loading vocabulary. Please refresh.”*
+* **Functionality:** Lists saved words with their definitions and the original example sentences from the audio.
+* **User Inputs:**
+    * **Context Playback:** "Listen to Example" button plays the specific sentence audio.
+    * **Delete:** Trash icon removes the word from the list.
+* **Failure Case:**
+    * If list fails to load, show: *"Error loading vocabulary."*
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/4f8e47fa-85c9-49d7-a673-ed5e8b702260" />
+### 6.5.2 Statistics Screen
+The gamification hub designed to drive retention through visual progress tracking.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6a04fe91-5fa9-4fb8-93ff-8b97aef266cf" alt="Stats Screen" width="250">
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/ddf21193-2837-4d82-a6be-3b08ffa18529" alt="Level Update" width="250">
+</p>
+<br>
 
----
+* **Functionality:**
+    * **Proficiency Radar:** Displays the user's current CEFR level (e.g., B1) across three dimensions: Vocabulary, Grammar, Listening.
+    * **Weekly Activity:** Bar chart showing study time (minutes per day).
+    * **Badges:** Grid of unlocked achievements.
+    * **Level Update Modal:** Appears after feedback to show exact point gains (e.g., $\uparrow$ 7.4).
 
-## 7.8 Statistics Screen
-### Main statistics screen
-- **Functionality:**  
-  Displays learning progress, such as level, total study time and streak days.
-- **User Inputs:**  
-  - None (read-only display)
-- **Transitions:**  
-  `Statistics Screen ↔ Home / Vocabulary / Profile`
-- **Failure Case:**  
-  - If data unavailable, show: *“Unable to load statistics. Please reconnect.”*
+### 6.5.3 Profile & Settings
+Central management for account security and data privacy.
 
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/72089a39-57d3-4aac-90ae-f7b8c5eaa791" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/43d8a3a1-974d-4705-831d-6b5629e61660" alt="Profile Screen" width="250">
+</p>
+<br>
 
-
-### Main statistics screen - badge pressed
-- **Functionality:**  
-  When the user taps a badge, detailed information about the achievement appears (e.g., date earned, criteria).
-- **User Inputs:**  
-  - Button: `닫기` (Close)
-- **Transitions:**  
-  `Badge Detail → Statistics Screen`
-- **Failure Case:**  
-  - None.
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/af9339d7-8a26-49b9-9fcc-73dd4d5710e4" />
-
-
----
-
-## 7.8 Profile Screen
-### Main profile screen
-- **Functionality:**  
-  Displays user information (username, name) and access to settings such as change password, log out and delete account.
-- **User Inputs:**  
-  - Buttons: “Change Password”, “Log Out”, “Delete Account”
-- **Transitions:**  
-  `Profile Screen ↔ Home / Vocabulary / Statistics`
-- **Failure Case:**  
-  - If profile data fails to load, show: *“Failed to fetch profile information.”*
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/03bba8cc-8581-478b-b3c3-ecf0a5e917b7" />
-
-### Main Profile Screen – Change Password
-- **Functionality:**  
-  Allows the user to change their current password.
-- **User Inputs:**  
-  - Text fields: `Current Password`, `New Password`, `Confirm Password`  
-  - Button: `Change Password`
-- **Failure Case:**  
-  - If current password is incorrect, show: *“Incorrect current password.”*  
-  - If new passwords don’t match, show: *“Passwords do not match.”*
-- **Transitions:**  
-  `Change Password → Profile Screen`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/d4ff7484-ee38-44f5-9ba8-f1cc0215cdaf" />
-
-### Main Profile Screen – Logout
-- **Functionality:**  
-  Logs the user out of the application and clears local session data.
-- **User Inputs:**  
-  - Confirmation pop-up: “현재 기기에서 로그아웃 하시겠어요?”  
-  - Buttons: `로그아웃`, `취소`
-- **Failure Case:**  
-  - If logout fails, show: *“Logout failed. Please try again.”*
-- **Transitions:**  
-  `Profile Screen → Login Page`
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/7f3b9303-ebca-4c2f-926b-19d782d80315" />
-
-
-### Main Profile Screen – Delete Account
-- **Functionality:**  
-  Permanently deletes the user’s account and all associated data after confirmation.
-- **User Inputs:**  
-  - Confirmation pop-up: “계정을 삭제하시겠어요?”  
-  - Buttons: `계정 삭제`, `취소`
-- **Failure Case:**  
-  - If deletion fails, show: *“Failed to delete account. Please try again later.”*
-- **Transitions:**  
-  `Profile Screen → Signup Page` (after successful deletion)
-<img width="250" alt="image" src="https://github.com/user-attachments/assets/4764c729-e4dc-4911-99c1-e4b8df3b3afe" />
-
+* **Functionality:** Provides access to authentication management and data deletion.
+* **User Inputs:**
+    * **Change Password:** Navigates to password update form.
+    * **Logout:** Triggers confirmation modal before clearing tokens.
+    * **Delete Account:** High-friction action to permanently remove user data (`/api/v1/auth/delete-account`).
