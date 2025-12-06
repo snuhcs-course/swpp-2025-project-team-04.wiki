@@ -73,7 +73,7 @@ Standard dictionaries look up the "base form" (lemma) of a word (e.g., clicking 
 The following diagram illustrates the complete user navigation path through the application, detailing the transitions between the Authentication, Onboarding, and Main Application layers.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/eb95a7c7-50cb-4d3e-84bb-ca0485377c95" alt="Overall UI Flow" width="600">
+  <img width="600" alt="LingoFit" src="https://github.com/user-attachments/assets/06cb506a-9123-4ecc-8a3f-6692afc750ae" />
 </p>
 <br>
 
@@ -155,6 +155,8 @@ An optional but recommended step where users listen to a sample audio track to v
   <img width="250" alt="diagnostic_start-portrait" src="https://github.com/user-attachments/assets/a90750a6-452e-424b-aaec-ccdcbbb7a71d" />
   &nbsp;&nbsp;&nbsp;
   <img width="250" alt="diagnostic_test-portrait" src="https://github.com/user-attachments/assets/b32de0d5-cc60-4c42-b5ea-402b93f771f9" />
+  &nbsp;&nbsp;&nbsp;
+  <img width="250" alt="diagnostic result" src="https://github.com/user-attachments/assets/b04d290e-dd40-416b-b5c8-14a3563f3058" />
 </p>
 <br>
 
@@ -172,6 +174,9 @@ An optional but recommended step where users listen to a sample audio track to v
 The final step of onboarding where users select themes to personalize their daily content generation.
 <p align="center">
   <img width="250" alt="topic-portrait" src="https://github.com/user-attachments/assets/d6a5b371-be94-4cb3-b8bd-b9859f3ef1cb" />
+  &nbsp;&nbsp;&nbsp;
+  <img width="250" alt="walkthrough page" src="https://github.com/user-attachments/assets/4905d0e8-bd6a-41c7-8a31-b2a56d4e102a" />
+
 </p>
 <br>
 
