@@ -880,7 +880,7 @@ The frontend employs a layered testing strategy organized by test type and co-lo
 | :--- | :--- | :--- |
 | **Jest** | Test Runner | The standard JavaScript testing framework, configured with `jest-expo`. |
 | **React Testing Library** | Component Testing | Provides helpers to render components and simulate user events (press, type). |
-| **@testing-library/jest-native Native** | Native Matchers | Adds custom matchers for React Native (e.g., toHaveTextContent, toBeDisabled).  |
+| **@testing-library/jest-native** | Native Matchers | Adds custom matchers for React Native (e.g., toHaveTextContent, toBeDisabled).  |
 | **@tanstack/react-query** | State Management Testing | QueryClient instances are created per test with retry: false for deterministic behavior. |
 
 ### 4.3.3 Current Coverage Report
