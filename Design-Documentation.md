@@ -875,7 +875,24 @@ The frontend employs a layered testing strategy organized by test type and co-lo
     * **Scope:** Tests render entire screens with necessary providers and validate end-to-end feature correctness.
     * **Goal:** Validation of API contract and cross-component integration.
 
-### 4.3.2 Tools & Libraries
+### 4.3.2 Frontend Integration Tests
+The frontend has **9 integration test suites** located in `frontend/__tests__/integration/`.
+
+---
+
+| No. | Test Suite File | Description | Key Features Tested |
+| :---: | :--- | :--- | :--- |
+| 1 | **Audio History** (`audioHistory.integration.test.tsx`) | Tests the audio playback history functionality. | * Loading state display<br>* Successful audio history list rendering<br>* Empty state when no history exists |
+| 2 | **Authentication Routing** (`auth-routing.integration.test.tsx`) | Tests navigation logic based on user authentication state. | * Redirect to initial survey when user hasn't completed initial level test<br>* No redirect when initial level test is completed<br>* No redirect for unauthenticated users<br>* No redirect during loading state<br>* Dynamic redirect after user data loads |
+| 3 | **Feedback** (`feedback.integration.test.tsx`) | Tests the post-session feedback screen. | * Title and section display<br>* Understanding difficulty level options (**매우 낮음** to **매우 높음**)<br>* Submit button rendering<br>* Speed options appearing after selecting understanding level |
+| 4 | **Initial Survey** (`initialSurvey.integration.test.tsx`) | Tests the initial level assessment flow. | * Survey start and level selection (A1-C2)<br>* Navigation between survey steps (back button)<br>* Validation preventing navigation without level selection |
+| 5 | **Login** (`login.integration.test.tsx`) | Tests user authentication. | * Successful login with token storage and navigation to home<br>* Error display on invalid credentials<br>* Input validation before submission<br>* Form disabled state during mutation<br>* Navigation to signup screen |
+| 6 | **Profile** (`profile.integration.test.tsx`) | Tests the user profile screen. | * Loading state<br>* Display of logout button, account deletion, privacy, help, and about options |
+| 7 | **Signup** (`signup.integration.test.tsx`) | Tests user registration. | * Successful signup and navigation to login<br>* Password mismatch validation<br>* Required field validation<br>* API error handling<br>* Navigation back to login<br>* Incomplete form button disabling |
+| 8 | **Stats** (`stats.integration.test.tsx`) | Tests the statistics/progress screen. | * Loading state<br>* Level information display (**어휘력**, **문법**)<br>* Streak information (**연속 학습일**, **누적 학습일**)<br>* Total study time<br>* Weekly activity chart with days of week<br>* Achievements/badges section<br>* Error state handling |
+| 9 | **Vocabulary** (`vocab.integration.test.tsx`) | Tests the vocabulary list feature. | * Loading state<br>* Successful vocab list display<br>* Empty state messaging<br>* Error state with retry functionality<br>* Vocab details display (word, meaning, example sentences) |
+
+### 4.3.3 Tools & Libraries
 | Tool | Role | Usage |
 | :--- | :--- | :--- |
 | **Jest** | Test Runner | The standard JavaScript testing framework, configured with `jest-expo`. |
@@ -883,11 +900,11 @@ The frontend employs a layered testing strategy organized by test type and co-lo
 | **@testing-library/jest-native** | Native Matchers | Adds custom matchers for React Native (e.g., toHaveTextContent, toBeDisabled).  |
 | **@tanstack/react-query** | State Management Testing | QueryClient instances are created per test with retry: false for deterministic behavior. |
 
-### 4.3.3 Current Coverage Report
+### 4.3.4 Current Coverage Report
 The project has achieved 96% overall coverage, exceeding the 80% target set in project requirements:
 <img width="781" height="557" alt="image" src="https://github.com/user-attachments/assets/6122f5ed-fafe-4160-89d1-4b324ffabd8a" />
 
-### 4.3.4 Running Tests:
+### 4.3.5 Running Tests:
 ### Running Tests
 
   ```bash
