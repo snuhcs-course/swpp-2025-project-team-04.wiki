@@ -90,7 +90,7 @@ The following diagram illustrates the complete user navigation path through the 
 The login interface serves as the primary entry point for registered users. It includes logic for persistent session management, enabling auto-login for users with valid tokens.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/3cb343a4-3251-49be-8c96-cb32cae0313a" alt="Login Screen" width="250">
+  <img width="250" alt="login-portrait" src="https://github.com/user-attachments/assets/78ce30cf-e7b0-4bc1-9b2e-99b12c19a036" />
 </p>
 <br>
 
@@ -109,7 +109,7 @@ The login interface serves as the primary entry point for registered users. It i
 The registration interface allows new users to create an account. It performs client-side validation before submitting data to the server.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/6e00326d-5556-4959-a0c7-03b75c74a92d" alt="Signup Screen" width="250">
+  <img width="250" alt="signup-portrait" src="https://github.com/user-attachments/assets/34143519-c366-4851-8297-a02e929b351c" />
 </p>
 
 <br>
@@ -135,9 +135,9 @@ The registration interface allows new users to create an account. It performs cl
 This multi-step wizard initializes the user's profile. It captures the user's self-assessed CEFR level to seed the initial algorithm.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/6c03b56a-d6da-4a06-8ed3-313210961c18" alt="Survey Welcome" width="220">
+  <img width="250" alt="welcome-portrait" src="https://github.com/user-attachments/assets/c42b4863-62c0-4adb-bd9e-beba0c88f0f3" />
   &nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/3fa896c5-f77d-4f1d-a5cc-5c8e7ab9e355" alt="Level Selection" width="220">
+  <img width="250" alt="level_assessment-portrait" src="https://github.com/user-attachments/assets/aed562bb-3886-45b6-a754-550cfe92171a" />
 </p>
 <br>
 
@@ -152,9 +152,9 @@ This multi-step wizard initializes the user's profile. It captures the user's se
 An optional but recommended step where users listen to a sample audio track to verify their actual comprehension level.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/38ffd694-faeb-467c-824e-74b9b69d8add" alt="Test Consent" width="220">
+  <img width="250" alt="diagnostic_start-portrait" src="https://github.com/user-attachments/assets/a90750a6-452e-424b-aaec-ccdcbbb7a71d" />
   &nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/44b97746-e555-4272-a446-a4cab158bd27" alt="Listening Test" width="220">
+  <img width="250" alt="diagnostic_test-portrait" src="https://github.com/user-attachments/assets/b32de0d5-cc60-4c42-b5ea-402b93f771f9" />
 </p>
 <br>
 
@@ -171,8 +171,7 @@ An optional but recommended step where users listen to a sample audio track to v
 ### 6.3.3 Topic Preference
 The final step of onboarding where users select themes to personalize their daily content generation.
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/12a43ac7-3fe4-474d-a0f2-cf6b1a6afef4" alt="Topic Selection" width="250">
-
+  <img width="250" alt="topic-portrait" src="https://github.com/user-attachments/assets/d6a5b371-be94-4cb3-b8bd-b9859f3ef1cb" />
 </p>
 <br>
 
@@ -192,7 +191,7 @@ The final step of onboarding where users select themes to personalize their dail
 The central hub providing access to the core features and navigation tabs.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2ad4530c-50c4-4217-a255-d0ad20edfdca" alt="Home Screen" width="250">
+  <img width="250" alt="home-screen" src="https://github.com/user-attachments/assets/77bdea8b-8c89-461d-9750-0f535def4aa8" />
 </p>
 <br>
 
@@ -210,9 +209,11 @@ The central hub providing access to the core features and navigation tabs.
 The core learning interface featuring synchronized audio and text.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d480f699-22df-423a-99fc-1b53f42c53e1" alt="Listening Screen" width="250">
+  <img width="250" alt="listening screen" src="https://github.com/user-attachments/assets/4848982f-27c9-4b63-92a2-8b5a0a9fd496" />
   &nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/444cd33c-f652-49bb-b41c-2736695353a2" alt="Exit Confirmation" width="250">
+  <img width="250" alt="exit confirmation" src="https://github.com/user-attachments/assets/ca45cf23-095e-4c65-9e3c-cddae2be1d96" />
+  &nbsp;&nbsp;&nbsp;
+  <img width="250" alt="session completed" src="https://github.com/user-attachments/assets/5d1ae892-fd20-4f30-a762-96625c108fa6" />
 </p>
 <br>
 
@@ -230,9 +231,9 @@ The core learning interface featuring synchronized audio and text.
 A modal interface that appears when a user interacts with the transcript to bridge lexical gaps.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/fcd06683-924b-4149-b145-be679214c694" alt="Dictionary Popup" width="250">
+  <img width="250" alt="dictionary pop-up" src="https://github.com/user-attachments/assets/2ade6fb0-b2fa-4a3d-a0ed-900169bcf2d8" />
   &nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/987ad871-d51f-438a-a747-7a9ccfe66713" alt="Vocab Save State" width="250">
+  <img width="250" alt="vocab saved" src="https://github.com/user-attachments/assets/bd0bb923-aa59-4052-9742-5113ccf31776" />
 </p>
 <br>
 
@@ -248,9 +249,9 @@ A modal interface that appears when a user interacts with the transcript to brid
 After completion, the system closes the feedback loop to refine the user's proficiency model.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2b71aeec-29f1-4752-9339-fb627391d633" alt="Feedback Screen" width="250">
+  <img width="250" alt="feedback screen" src="https://github.com/user-attachments/assets/6a70ec3c-970d-4021-a8e0-bd714aa377b8" />
   &nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/054662af-9bf9-459a-81bf-bae245868121" alt="History Screen" width="250">
+  <img width="250" alt="history screen" src="https://github.com/user-attachments/assets/6004c9b0-d499-45e8-9689-790cdfa2ffe8" />
 </p>
 <br>
 
@@ -271,7 +272,7 @@ After completion, the system closes the feedback loop to refine the user's profi
 A repository of all saved learning materials.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/1b42af9a-75ab-4b8a-8f06-37f292dab76b" alt="Vocabulary Screen" width="250">
+  <img width="250" alt="vocabulary screen" src="https://github.com/user-attachments/assets/f39db59d-9f48-4c52-bbe5-a5e7b0528623" />
 </p>
 <br>
 
@@ -286,9 +287,9 @@ A repository of all saved learning materials.
 The gamification hub designed to drive retention through visual progress tracking.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/6a04fe91-5fa9-4fb8-93ff-8b97aef266cf" alt="Stats Screen" width="250">
+  <img width="250" alt="level update" src="https://github.com/user-attachments/assets/e763e7c1-cd94-4ffe-b126-40320e8476e4" />
   &nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/ddf21193-2837-4d82-a6be-3b08ffa18529" alt="Level Update" width="250">
+  <img width="250" alt="stats screen" src="https://github.com/user-attachments/assets/c83479bc-07d2-40ba-b8fb-d0577244440c" />
 </p>
 <br>
 
@@ -302,7 +303,7 @@ The gamification hub designed to drive retention through visual progress trackin
 Central management for account security and data privacy.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/43d8a3a1-974d-4705-831d-6b5629e61660" alt="Profile Screen" width="250">
+  <img width="250" alt="profile screen" src="https://github.com/user-attachments/assets/c31eb4b7-b2dd-45fd-a7ce-47656d46b13d" />
 </p>
 <br>
 
