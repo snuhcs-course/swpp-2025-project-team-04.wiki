@@ -858,31 +858,52 @@ The project has achieved the **90% coverage target** for the backend. Key core m
 ## 4.3 Frontend Testing (React Native)
 
 ### 4.3.1 Test Strategy & Structure
-The frontend strategy prioritizes **User-Centric Testing** over implementation details. Tests are organized using a "Co-location" strategy, residing alongside the components they verify.
+The frontend employs a layered testing strategy organized by test type and co-located with source files. Tests are structured to validate user-facing behavior while maintaining confidence in implementation details.
 
-* **Component Tests (`__tests__`):**
+* **Unit Tests (co-located in __tests__/ directories):**
+    * **Focus:** Verification of individual functions, utilities, and custom hooks in isolation.
+    * **Constraint:** All external dependencies (APIs, storage, native modules) are mocked.
+    * **Goal:** Fast feedback on business logic correctness (e.g., token management, validation logic, utility functions).
+
+* **Component Tests (co-located in __tests__/ directories):**
     * **Focus:** UI rendering and User Interaction.
-    * **Method:** `React Testing Library` is used to query elements by accessibility roles (e.g., `getByRole('button')`) rather than implementation details (IDs or class names). This ensures resilience against refactoring.
+    * **Method:** React Testing Library is used to query elements by accessibility roles (e.g., getByRole('button')) rather than implementation details (IDs or class names). This ensures resilience against refactoring.
     * **Scenarios:** Verification of loading states, error message rendering, and button press handlers.
 
-* **Integration Flows:**
-    * **Focus:** Critical user journeys.
-    * **Method:** Simulation of interaction sequences, such as "User logs in → Navigates to Home → Starts Audio Session."
+* **Integration Flows (__tests__/integration/):**
+    * **Focus:** Complete user workflows and cross-component interaction.
+    * **Scope:** Tests render entire screens with necessary providers and validate end-to-end feature correctness.
+    * **Goal:** Validation of API contract and cross-component integration.
 
 ### 4.3.2 Tools & Libraries
 | Tool | Role | Usage |
 | :--- | :--- | :--- |
 | **Jest** | Test Runner | The standard JavaScript testing framework, configured with `jest-expo`. |
-| **RTL (React Testing Library)** | Component Testing | Provides helpers to render components and simulate user events (press, type). |
-| **React Test Renderer** | Snapshot Testing | Captures the rendered UI markup to automatically detect unintended visual changes. |
+| **React Testing Library** | Component Testing | Provides helpers to render components and simulate user events (press, type). |
+| **@testing-library/jest-native Native** | Native Matchers | Adds custom matchers for React Native (e.g., toHaveTextContent, toBeDisabled).  |
+| **@tanstack/react-query** | State Management Testing | QueryClient instances are created per test with retry: false for deterministic behavior. |
 
 ### 4.3.3 Current Coverage Report
-The project has met the **80% coverage target**, with full coverage on API clients and utility functions. Below is the latest report.
+The project has achieved 96% overall coverage, exceeding the 80% target set in project requirements:
+<img width="781" height="557" alt="image" src="https://github.com/user-attachments/assets/6122f5ed-fafe-4160-89d1-4b324ffabd8a" />
 
-<p align="center">
-<img width="849" height="868" alt="image" src="https://github.com/user-attachments/assets/dae95cef-c785-4d8f-8f58-ee5690e4f9d6" />
-</p>
+### 4.3.4 Running Tests:
+### Running Tests
 
+  ```bash
+  # Run all tests
+  npm test
+
+  # Generate coverage report
+  npm run test:coverage
+
+  # Run unit tests only (excludes integration)
+  npm run test:unit
+
+  # Run integration tests only
+  npm run test:integration
+  ```
+  CI/CD Integration: Tests run automatically on pull requests via GitHub Actions with coverage validation.
 ---
 
 ## 4.4 Acceptance Testing
