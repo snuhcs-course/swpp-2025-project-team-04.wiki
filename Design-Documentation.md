@@ -11,6 +11,7 @@
 | **V 1.2** | 2025-11-02 | Iteration 3: User Interface requirements update. |
 | **V 1.3** | 2025-11-16 | Iteration 3: UI/UX and API revisions following Heuristic Evaluation. |
 | **V 1.4** | 2025-11-30 | Iteration 5: Unification of Diagram Design and Tone. |
+| **V 1.5** | 2025-12-07 | Buffer Iteration: Update Frontend Class Diagram. |
 
 ---
 
@@ -131,83 +132,141 @@ The frontend is organized by feature-based screens which maintain local state an
 
 ```mermaid
 classDiagram
-    direction TB
-    
-    %% --- Style Definitions ---
-    classDef screenNode fill:#ffffff,stroke:#333,stroke-width:2px,color:#000
-    classDef apiNode fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,stroke-dasharray: 5 5,color:#000
+  %% Core app shell
+  class RootLayout {
+    +setupPlayerOnce()
+    +RootNavigation()
+  }
+  class RootNavigation {
+    +Stack.Protected authGuard
+  }
+  class QueryProvider {
+    +queryClient: QueryClient
+  }
+  class QueryClient
 
-    %% --- API Clients ---
-    class AuthAPI:::apiNode {
-        +login()
-        +signup()
-    }
-    class UserAPI:::apiNode {
-        +getMe()
-        +updateProfile()
-    }
-    class AudioAPI:::apiNode {
-        +generateAudio()
-    }
-    class StatsAPI:::apiNode {
-        +getUserStats()
-    }
-    class VocabAPI:::apiNode {
-        +getVocabList()
-    }
+  RootLayout --> QueryProvider
+  QueryProvider --> QueryClient
+  RootLayout --> RootNavigation
+  RootNavigation --> useUser
 
-    %% ==========================================
-    %%  CHRONOLOGICAL SCREEN ORDER (Left to Right)
-    %% ==========================================
+  %% Networking & auth
+  class customFetch {
+    +getBaseUrl()
+    +refreshAccessToken()
+    +parseErrorResponse()
+  }
+  class tokenManager {
+    +setAccessToken()
+    +getAccessToken()
+    +saveRefreshToken()
+    +getRefreshToken()
+    +deleteRefreshToken()
+  }
+  customFetch --> tokenManager
+  customFetch --> QueryClient : clear cache on auth failure
 
-    %% 1. Auth Phase
-    class LoginScreen:::screenNode {
-        +handleLogin()
-    }
-    class SignupScreen:::screenNode {
-        +handleSignup()
-    }
+  %% API layer
+  class AuthAPI {
+    +signup()
+    +login()
+    +changePassword()
+    +deleteAccount()
+  }
+  class UserAPI {
+    +getMe()
+    +updateInterests()
+  }
+  class AudioAPI { +generateAudio() }
+  class AudioHistoryAPI { +getAudioHistory() }
+  class VocabAPI {
+    +getVocab()
+    +addVocab()
+    +getMyVocab()
+    +deleteMyVocab()
+  }
+  class StatsAPI { +getStats() }
+  class FeedbackAPI { +submitFeedback() }
+  class InitialSurveyAPI {
+    +submitLevelTest()
+    +submitManualLevel()
+    +mapLevelIdToCEFR()
+  }
 
-    %% 2. Onboarding Phase
-    class InitialSurvey:::screenNode {
-        -currentLevel: string
-        +submitSurvey()
-    }
+  AuthAPI --> customFetch
+  UserAPI --> customFetch
+  AudioAPI --> customFetch
+  AudioHistoryAPI --> customFetch
+  VocabAPI --> customFetch
+  StatsAPI --> customFetch
+  FeedbackAPI --> customFetch
+  InitialSurveyAPI --> customFetch
 
-    %% 3. Main Dashboard Phase
-    class HomeScreen:::screenNode {
-        -userProfile: User
-        +onStartSession()
-    }
+  %% Hooks
+  class useSignup
+  class useLogin
+  class useLogout
+  class useChangePassword
+  class useDeleteAccount
+  useSignup --> AuthAPI
+  useSignup --> tokenManager
+  useSignup --> QueryClient
+  useLogin --> AuthAPI
+  useLogin --> UserAPI
+  useLogin --> tokenManager
+  useLogout --> tokenManager
+  useLogout --> QueryClient
+  useChangePassword --> AuthAPI
+  useDeleteAccount --> AuthAPI
 
-    %% 4. Feature Phase (Session & Data)
-    class ListeningSession:::screenNode {
-        +playPause()
-    }
-    class StatsScreen:::screenNode {
-        +refreshStats()
-    }
-    class VocabScreen:::screenNode {
-        +playPronunciation()
-    }
+  class useUser
+  useUser --> UserAPI
 
-    %% --- Relationships (Defined in Flow Order) ---
-    LoginScreen ..> AuthAPI : uses
-    SignupScreen ..> AuthAPI : uses
+  class useGenerateAudio
+  class useAudioHistory
+  class useAddVocab
+  class useVocab
+  class useMyVocab
+  class useDeleteMyVocab
+  class useStats
+  class useSubmitLevelTest
+  class useSubmitManualLevel
+  class useUpdateInterests
 
-    %% Survey happens after signup
-    InitialSurvey ..> UserAPI : sets level
+  useGenerateAudio --> AudioAPI
+  useAudioHistory --> AudioHistoryAPI
+  useAddVocab --> VocabAPI
+  useVocab --> VocabAPI
+  useMyVocab --> VocabAPI
+  useDeleteMyVocab --> VocabAPI
+  useStats --> StatsAPI
+  useSubmitLevelTest --> InitialSurveyAPI
+  useSubmitManualLevel --> InitialSurveyAPI
+  useUpdateInterests --> UserAPI
 
-    %% Home is reached after survey
-    HomeScreen ..> UserAPI : fetches profile
-    HomeScreen ..> AudioAPI : initiates gen
+  %% Screens
+  class HomeScreen
+  class HistoryScreen
+  class AudioPlayerScreen
+  class FeedbackScreen
+  class LevelResultScreen
+  class InitialSurveyScreen
+  class WalkthroughScreen
+  class AuthScreens
 
-    %% Features are accessed from Home
-    ListeningSession ..> AudioAPI : streams mp3
-    ListeningSession ..> VocabAPI : saves words
-    
-    StatsScreen ..> StatsAPI : fetches data
-    VocabScreen ..> VocabAPI : manages list
+  HomeScreen --> useGenerateAudio
+  HomeScreen --> useUser
+  HistoryScreen --> useAudioHistory
+  AudioPlayerScreen --> useAddVocab
+  AudioPlayerScreen --> useVocab
+  AudioPlayerScreen --> FeedbackScreen : route params
+  FeedbackScreen --> FeedbackAPI
+  LevelResultScreen --> FeedbackScreen : params -> results
+  InitialSurveyScreen --> useSubmitLevelTest
+  InitialSurveyScreen --> useSubmitManualLevel
+  AuthScreens --> useSignup
+  AuthScreens --> useLogin
+
 ```
 
 ### 3.2.2 Backend Service Architecture
