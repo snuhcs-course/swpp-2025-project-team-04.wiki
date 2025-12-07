@@ -73,12 +73,12 @@ LingoFit uses a "success range" based on these findings to generate audio at a s
 
 | Level | WPM |
 |---|---|
-| A1 | 110-130 (0.7) |
-| A2 | 120-140 (0.85) |
-| B1 | 130-150 (1.0) |
-| B2 | 150-175 (1.1) |
-| C1 | 175-190 (1.2) |
-| C2 | 180+ (1.2) |
+| A1 | 90-140 (0.7) |
+| A2 | 100-160 (0.85) |
+| B1 | 110-180 (1.0) |
+| B2 | 130-200 (1.1) |
+| C1 | 160-240 (1.2) |
+| C2 | 160+ (1.2) |
 
 ### 2.2 Level Update Logic
 #### Four Interaction Logs and Two Explicit Feedback Inputs
@@ -236,12 +236,12 @@ This rule is tied to the user's {syntactic_cefr_str} level.
         **Ground Truth (ASL Range)**
         | CEFR Level | ASL "Success Range" | (Reference Avg.) |
         | :--- | :--- | :--- |
-        | **A1** | 6.7 ~ 8.7 words | (7.7) |
-        | **A2** | 9.9 ~ 11.9 words | (10.9) |
-        | **B1** | 13.7 ~ 16.7 words | (15.2) |
-        | **B2** | 16.5 ~ 19.5 words | (18.0) |
-        | **C1** | 17.5 ~ 20.5 words | (19.0) |
-        | **C2** | 17.7 ~ 20.7 words | (19.2) |
+        | **A1** | 4.0 ~ 10.0 words | (7.7) |
+        | **A2** | 8.0 ~ 14.0 words | (10.9) |
+        | **B1** | 11.0 ~ 19.0 words | (15.2) |
+        | **B2** | 14.0 ~ 22.0 words | (18.0) |
+        | **C1** | 15.0 ~ 25.0 words | (19.0) |
+        | **C2** | 15.0 ~ 25.0 words | (19.2) |
         (Note: For B2-C2 levels, complexity is defined more by the **Lexical Profile** (Metric 1) than by ASL, as their ASL values naturally converge.)
 ```
 
