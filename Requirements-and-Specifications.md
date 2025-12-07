@@ -314,6 +314,5 @@ Central management for account security and data privacy.
 
 * **Functionality:** Provides access to authentication management and data deletion.
 * **User Inputs:**
-    * **Change Password:** Navigates to password update form.
     * **Logout:** Triggers confirmation modal before clearing tokens.
     * **Delete Account:** High-friction action to permanently remove user data (`/api/v1/auth/delete-account`).
